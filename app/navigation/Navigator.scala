@@ -16,7 +16,7 @@
 
 package navigation
 
-import models.TrusteeType._
+import models.TrusteeType.*
 import models.{Mode, NormalMode, UserAnswers}
 import navigation.leadtrustee.LeadTrusteeNavigator
 import navigation.trustee.TrusteeNavigator

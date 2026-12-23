@@ -33,7 +33,7 @@ class PassportOrIdCardDetailsYesNoController @Inject() (
   val controllerComponents: MessagesControllerComponents
 )() extends FrontendBaseController with I18nSupport {
 
-  private def route()(implicit request: TrusteeNameRequest[AnyContent]) =
+  private def route()(using request: TrusteeNameRequest[AnyContent]) =
     request.userAnswers.get(IndexPage) match {
       case Some(index) =>
         Redirect(amend.routes.CheckDetailsController.onPageLoadUpdated(index))

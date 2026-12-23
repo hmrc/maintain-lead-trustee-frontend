@@ -17,9 +17,9 @@
 package utils.print.checkYourAnswers
 
 import base.SpecBase
-import controllers.leadtrustee.organisation.routes._
+import controllers.leadtrustee.organisation.routes.*
 import models.{NonUkAddress, UkAddress}
-import pages.leadtrustee.organisation._
+import pages.leadtrustee.organisation.*
 import play.twirl.api.Html
 import viewmodels.{AnswerRow, AnswerSection}
 

@@ -16,7 +16,7 @@
 
 package controllers.leadtrustee.organisation
 
-import controllers.actions._
+import controllers.actions.*
 import forms.BusinessNameFormProvider
 import javax.inject.Inject
 import navigation.Navigator
@@ -37,7 +37,7 @@ class NameController @Inject() (
   formProvider: BusinessNameFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: NameView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider.withPrefix("leadtrustee.organisation.name")

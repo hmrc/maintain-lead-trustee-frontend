@@ -16,11 +16,11 @@
 
 package mapping.mappers.trustee
 
-import models._
+import models.*
 import pages.QuestionPage
-import pages.trustee.organisation._
-import pages.trustee.organisation.add._
-import play.api.libs.functional.syntax._
+import pages.trustee.organisation.*
+import pages.trustee.organisation.add.*
+import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsSuccess, Reads}
 
 import java.time.LocalDate

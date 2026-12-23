@@ -14,8 +14,8 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.govukfrontend.views.html.components._
-@import uk.gov.hmrc.govukfrontend.views.Implicits._
+@import uk.gov.hmrc.govukfrontend.views.html.components.*
+@import uk.gov.hmrc.govukfrontend.views.Implicits.*
 
 @this(govukTextarea : GovukTextarea)
 
@@ -27,7 +27,7 @@
         labelClass: Option[String] = None,
         hint: Option[String] = None,
         rows: Int = 5
-)(implicit messages: Messages)
+)(using messages: Messages)
 
 @govukTextarea(Textarea(
     id = field.id,

@@ -40,7 +40,7 @@ class RemoveTrusteeController @Inject() (
   view: RemoveIndexView,
   val outOfBoundsView: OutOfBoundsPageNotFoundView,
   val errorHandler: ErrorHandler
-)(implicit val ec: ExecutionContext)
+)(using val ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging with IndexAndGenericExceptionRecovery {
 
   private def formRoute(index: Int): Call =
@@ -69,7 +69,7 @@ class RemoveTrusteeController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           trust.getTrustee(request.userAnswers.identifier, index).map { trustee =>
             val trusteeName = trustee match {
               case lti: TrusteeIndividual   => lti.name.displayName

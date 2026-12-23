@@ -42,10 +42,10 @@ class UtrController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: UtrView,
   trustsService: TrustService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
-  private def form(utrs: List[String])(implicit request: LeadTrusteeNameRequest[AnyContent]): Form[String] =
+  private def form(utrs: List[String])(using request: LeadTrusteeNameRequest[AnyContent]): Form[String] =
     formProvider.apply("leadtrustee.organisation.utr", request.userAnswers.identifier, utrs)
 
   def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async {
@@ -73,7 +73,7 @@ class UtrController @Inject() (
       form(utrs)
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, request.leadTrusteeName))),
+          (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, request.leadTrusteeName))),
           value =>
             for {
               updatedAnswers <- Future.fromTry(request.userAnswers.set(UtrPage, value))

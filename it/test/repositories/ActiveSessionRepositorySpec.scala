@@ -17,6 +17,7 @@
 package repositories
 
 import models.UtrSession
+import org.mongodb.scala.SingleObservableFuture
 import org.mongodb.scala.bson.BsonDocument
 import org.mongodb.scala.model.Indexes.ascending
 import org.mongodb.scala.model.{IndexModel, IndexOptions}
@@ -41,7 +42,9 @@ class ActiveSessionRepositorySpec
 
   override def beforeEach() = await(repository.collection.deleteMany(BsonDocument()).toFuture())
 
-  lazy val repository: ActiveSessionRepositoryImpl = new ActiveSessionRepositoryImpl(mongoComponent, config)(global)
+  lazy val repository: ActiveSessionRepositoryImpl = new ActiveSessionRepositoryImpl(mongoComponent, config)(using
+    global
+  )
 
   "a session repository" should {
 

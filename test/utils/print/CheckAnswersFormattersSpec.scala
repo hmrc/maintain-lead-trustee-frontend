@@ -45,7 +45,7 @@ class CheckAnswersFormattersSpec extends SpecBase with ScalaCheckPropertyChecks 
       "in English mode" must {
         "format date in English" in {
 
-          val result: Html = checkAnswersFormatters.formatDate(date)(messages("en"))
+          val result: Html = checkAnswersFormatters.formatDate(date)(using messages("en"))
           result mustBe Html("3 February 1996")
         }
       }
@@ -53,7 +53,7 @@ class CheckAnswersFormattersSpec extends SpecBase with ScalaCheckPropertyChecks 
       "in Welsh mode" must {
         "format date in Welsh" in {
 
-          val result: Html = checkAnswersFormatters.formatDate(date)(messages("cy"))
+          val result: Html = checkAnswersFormatters.formatDate(date)(using messages("cy"))
           result mustBe Html("3 Chwefror 1996")
         }
       }
@@ -84,13 +84,13 @@ class CheckAnswersFormattersSpec extends SpecBase with ScalaCheckPropertyChecks 
 
             "number 4 digits or more" in {
               val passportOrIdCard = CombinedPassportOrIdCard("FR", "1234567890", date)
-              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(messages("en"))
+              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(using messages("en"))
               result mustBe Html("France<br />Number ending 7890<br />3 February 1996")
             }
 
             "number less than 4 digits" in {
               val passportOrIdCard = CombinedPassportOrIdCard("FR", "1", date)
-              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(messages("en"))
+              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(using messages("en"))
               result mustBe Html("France<br />Number ending 1<br />3 February 1996")
             }
           }
@@ -99,13 +99,13 @@ class CheckAnswersFormattersSpec extends SpecBase with ScalaCheckPropertyChecks 
 
             "number 4 digits or more" in {
               val passportOrIdCard = CombinedPassportOrIdCard("FR", "1234567890", date)
-              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(messages("cy"))
+              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(using messages("cy"))
               result mustBe Html("Ffrainc<br />Rhif sy’n gorffen gyda 7890<br />3 Chwefror 1996")
             }
 
             "number less than 4 digits" in {
               val passportOrIdCard = CombinedPassportOrIdCard("FR", "1", date)
-              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(messages("cy"))
+              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(using messages("cy"))
               result mustBe Html("Ffrainc<br />Rhif sy’n gorffen gyda 1<br />3 Chwefror 1996")
             }
           }
@@ -118,14 +118,14 @@ class CheckAnswersFormattersSpec extends SpecBase with ScalaCheckPropertyChecks 
           "English" in
             forAll(arbitrary[DetailsType].suchThat(_ != Combined)) { detailsType =>
               val passportOrIdCard = CombinedPassportOrIdCard("FR", "1234567890", date, detailsType)
-              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(messages("en"))
+              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(using messages("en"))
               result mustBe Html("France<br />1234567890<br />3 February 1996")
             }
 
           "Welsh" in
             forAll(arbitrary[DetailsType].suchThat(_ != Combined)) { detailsType =>
               val passportOrIdCard = CombinedPassportOrIdCard("FR", "1234567890", date, detailsType)
-              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(messages("cy"))
+              val result           = checkAnswersFormatters.formatPassportOrIdCardDetails(passportOrIdCard)(using messages("cy"))
               result mustBe Html("Ffrainc<br />1234567890<br />3 Chwefror 1996")
             }
         }

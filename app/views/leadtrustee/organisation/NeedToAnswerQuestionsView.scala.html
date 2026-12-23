@@ -23,7 +23,7 @@
     submitButton: SubmitButton
 )
 
-@(leadTrusteeName: String)(implicit request: RequestHeader, messages: Messages)
+@(leadTrusteeName: String)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages("answerNewQuestions.title"),

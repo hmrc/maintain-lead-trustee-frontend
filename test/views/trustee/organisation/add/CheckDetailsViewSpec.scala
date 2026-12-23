@@ -16,8 +16,8 @@
 
 package views.trustee.organisation.add
 
-import play.twirl.api.HtmlFormat
-import viewmodels.AnswerSection
+import play.twirl.api.{Html, HtmlFormat}
+import viewmodels.{AnswerRow, AnswerSection}
 import views.behaviours.ViewBehaviours
 import views.html.trustee.organisation.add.CheckDetailsView
 
@@ -30,13 +30,35 @@ class CheckDetailsViewSpec extends ViewBehaviours {
     val view = viewFor[CheckDetailsView](Some(emptyUserAnswers))
 
     def applyView(): HtmlFormat.Appendable =
-      view.apply(AnswerSection(None, Seq()))(fakeRequest, messages)
+      view.apply(AnswerSection(None, Seq()))(using fakeRequest, messages)
 
     behave like normalPage(applyView(), messageKeyPrefix)
 
     behave like pageWithBackLink(applyView())
 
     behave like pageWithASubmitButton(applyView())
+
+    "render the supplied answer section through the generated template methods" in {
+      val answers         = AnswerSection(None, Seq(AnswerRow("Organisation name", Html("Example Ltd"), Some("/change"))))
+      val request         = fakeRequest
+      val requestMessages = messages
+      val rendered        = Seq(
+        view.apply(answers)(using request, requestMessages),
+        view.render(answers, request, requestMessages),
+        view.f(answers)(request, requestMessages)
+      )
+
+      rendered.foreach { html =>
+        val doc = asDocument(html)
+        doc.select(".govuk-summary-list__key").text()             mustBe "Organisation name"
+        doc.select(".govuk-summary-list__value").text()           mustBe "Example Ltd"
+        doc.select(".govuk-summary-list__actions a").attr("href") mustBe "/change"
+      }
+    }
+
+    "return the same view from its generated reference" in {
+      view.ref must be theSameInstanceAs view
+    }
   }
 
 }

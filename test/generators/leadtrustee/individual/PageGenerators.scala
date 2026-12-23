@@ -17,7 +17,7 @@
 package generators.leadtrustee.individual
 
 import org.scalacheck.Arbitrary
-import pages.leadtrustee.individual._
+import pages.leadtrustee.individual.*
 
 trait PageGenerators {
 

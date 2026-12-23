@@ -27,7 +27,7 @@ import pages.leadtrustee.individual.{NamePage, UkAddressPage}
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import views.html.leadtrustee.individual.UkAddressView
 
@@ -68,7 +68,7 @@ class UkAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, name.displayName)(request, messages).toString
+        view(form, name.displayName)(using request, messages).toString
 
       application.stop()
     }
@@ -86,7 +86,7 @@ class UkAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(UkAddress("value 1", "value 2", None, None, "AB1 1AB")), name.displayName)(
+        view(form.fill(UkAddress("value 1", "value 2", None, None, "AB1 1AB")), name.displayName)(using
           request,
           messages
         ).toString
@@ -137,7 +137,7 @@ class UkAddressControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, name.displayName)(request, messages).toString
+        view(boundForm, name.displayName)(using request, messages).toString
 
       application.stop()
     }

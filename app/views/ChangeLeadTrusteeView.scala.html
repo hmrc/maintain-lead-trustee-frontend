@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.trustee.routes._
+@import controllers.trustee.routes.*
 @import views.html.components.{Heading, SubmitButton}
 
 @this(
@@ -24,7 +24,7 @@
     submitButton: SubmitButton
 )
 
-@()(implicit request: RequestHeader, messages: Messages)
+@()(using request: RequestHeader, messages: Messages)
 
 @mainTemplate(
     title = messages("changeLeadTrustee.title"),

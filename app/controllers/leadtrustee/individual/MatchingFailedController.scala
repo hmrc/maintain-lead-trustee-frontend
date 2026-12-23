@@ -36,7 +36,7 @@ class MatchingFailedController @Inject() (
   view: MatchingFailedView,
   errorHandler: ErrorHandler,
   service: TrustsIndividualCheckService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private def actions() =

@@ -17,10 +17,10 @@
 package navigation.leadtrustee
 
 import base.SpecBase
-import models.IndividualOrBusiness._
+import models.IndividualOrBusiness.*
 import navigation.Navigator
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.leadtrustee._
+import pages.leadtrustee.*
 
 class LeadTrusteeNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {
 

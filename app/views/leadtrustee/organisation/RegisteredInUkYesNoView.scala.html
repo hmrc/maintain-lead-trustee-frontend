@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.leadtrustee.organisation.routes._
+@import controllers.leadtrustee.organisation.routes.*
 @import views.html.components.{ErrorSummary, InputYesNo, SubmitButton}
 
 @this(
@@ -25,7 +25,7 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_])(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?])(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("leadtrustee.organisation.registeredInUkYesNo.title")}",

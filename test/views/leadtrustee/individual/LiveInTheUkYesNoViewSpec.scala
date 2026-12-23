@@ -33,8 +33,8 @@ class LiveInTheUkYesNoViewSpec extends YesNoViewBehaviours {
 
     val view = viewFor[LiveInTheUkYesNoView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, "Lead Trustee")(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, "Lead Trustee")(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView(form), messageKeyPrefix, "Lead Trustee")
 

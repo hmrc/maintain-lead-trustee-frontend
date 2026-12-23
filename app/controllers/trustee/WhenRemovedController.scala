@@ -41,7 +41,7 @@ class WhenRemovedController @Inject() (
   val outOfBoundsView: OutOfBoundsPageNotFoundView,
   trustService: TrustService,
   val errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging with IndexAndGenericExceptionRecovery {
 
   def onPageLoad(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>

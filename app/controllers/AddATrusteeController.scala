@@ -51,7 +51,7 @@ class AddATrusteeController @Inject() (
   val appConfig: FrontendAppConfig,
   trustStoreConnector: TrustsStoreConnector,
   errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val addAnotherForm: Form[AddATrustee] = addAnotherFormProvider()
@@ -89,7 +89,7 @@ class AddATrusteeController @Inject() (
     yesNoForm
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => BadRequest(yesNoView(formWithErrors)),
+        (formWithErrors: Form[?]) => BadRequest(yesNoView(formWithErrors)),
         addNow =>
           if (addNow) {
             Redirect(controllers.routes.LeadTrusteeOrTrusteeController.onPageLoad())
@@ -104,7 +104,7 @@ class AddATrusteeController @Inject() (
       addAnotherForm
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) => {
+          (formWithErrors: Form[?]) => {
 
             val trusteeRows = new AddATrusteeViewHelper(trustees).groupedRows
 

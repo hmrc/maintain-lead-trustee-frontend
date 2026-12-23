@@ -23,7 +23,7 @@ import java.time.LocalDate
 
 case class IdMatchRequest(id: String, nino: String, surname: String, forename: String, birthDate: String) {
 
-  def isBirthDateAcceptable(implicit config: FrontendAppConfig): Boolean =
+  def isBirthDateAcceptable(using config: FrontendAppConfig): Boolean =
     !LocalDate.parse(birthDate).isBefore(config.minLeadTrusteeDob)
 
 }

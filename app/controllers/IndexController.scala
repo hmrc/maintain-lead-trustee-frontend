@@ -37,7 +37,7 @@ class IndexController @Inject() (
   cacheRepository: PlaybackRepository,
   connector: TrustConnector,
   trustsStoreService: TrustsStoreService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   def onPageLoad(identifier: String): Action[AnyContent] =

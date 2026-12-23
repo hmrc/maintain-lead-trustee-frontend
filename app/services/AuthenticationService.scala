@@ -21,15 +21,15 @@ import connectors.TrustAuthConnector
 import models.requests.DataRequest
 import models.{TrustAuthAgentAllowed, TrustAuthAllowed, TrustAuthDenied}
 import play.api.Logging
-import play.api.mvc.Results._
-import play.api.mvc._
+import play.api.mvc.Results.*
+import play.api.mvc.*
 import scala.concurrent.{ExecutionContext, Future}
 import uk.gov.hmrc.http.HeaderCarrier
 
-class AuthenticationServiceImpl @Inject() (trustAuthConnector: TrustAuthConnector)(implicit ec: ExecutionContext)
+class AuthenticationServiceImpl @Inject() (trustAuthConnector: TrustAuthConnector)(using ec: ExecutionContext)
     extends AuthenticationService with Logging {
 
-  override def authenticateAgent()(implicit hc: HeaderCarrier): Future[Either[Result, String]] =
+  override def authenticateAgent()(using hc: HeaderCarrier): Future[Either[Result, String]] =
     trustAuthConnector.agentIsAuthorised().flatMap {
       case TrustAuthAgentAllowed(arn)   =>
         Future.successful(Right(arn))
@@ -44,7 +44,7 @@ class AuthenticationServiceImpl @Inject() (trustAuthConnector: TrustAuthConnecto
 
   override def authenticateForUtr[A](
     utr: String
-  )(implicit request: DataRequest[A], hc: HeaderCarrier): Future[Either[Result, DataRequest[A]]] =
+  )(using request: DataRequest[A], hc: HeaderCarrier): Future[Either[Result, DataRequest[A]]] =
     trustAuthConnector.authorisedForUtr(utr).flatMap {
       case _: TrustAuthAllowed          =>
         Future.successful(Right(request))
@@ -61,10 +61,10 @@ class AuthenticationServiceImpl @Inject() (trustAuthConnector: TrustAuthConnecto
 
 trait AuthenticationService {
 
-  def authenticateAgent()(implicit hc: HeaderCarrier): Future[Either[Result, String]]
+  def authenticateAgent()(using hc: HeaderCarrier): Future[Either[Result, String]]
 
   def authenticateForUtr[A](
     utr: String
-  )(implicit request: DataRequest[A], hc: HeaderCarrier): Future[Either[Result, DataRequest[A]]]
+  )(using request: DataRequest[A], hc: HeaderCarrier): Future[Either[Result, DataRequest[A]]]
 
 }

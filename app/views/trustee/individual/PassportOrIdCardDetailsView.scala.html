@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.trustee.individual.routes._
+@import controllers.trustee.individual.routes.*
 @import utils.InputOption
 @import views.html.components.{Heading, ErrorSummary, InputSelect, InputText, InputDate, SubmitButton, InputHidden}
 
@@ -30,7 +30,7 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_], mode: Mode, name: String, countryOptions:Seq[InputOption])(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?], mode: Mode, name: String, countryOptions:Seq[InputOption])(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("trustee.individual.passportOrIdCardDetails.title")}",

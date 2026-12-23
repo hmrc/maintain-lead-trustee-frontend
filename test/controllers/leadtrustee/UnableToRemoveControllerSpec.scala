@@ -25,7 +25,7 @@ import org.mockito.Mockito
 import org.mockito.Mockito.when
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustService
 import views.html.leadtrustee.UnableToRemoveView
 
@@ -51,7 +51,7 @@ class UnableToRemoveControllerSpec extends SpecBase {
         address = UkAddress("Test Line 1", "Test Line 2", None, None, "AB1 1BA")
       )
 
-      when(mockTrustService.getLeadTrustee(any())(any(), any())).thenReturn(Future.successful(Some(lt)))
+      when(mockTrustService.getLeadTrustee(any())(using any(), any())).thenReturn(Future.successful(Some(lt)))
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
         .overrides(bind[TrustService].toInstance(mockTrustService))
@@ -66,7 +66,7 @@ class UnableToRemoveControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(name)(request, messages).toString
+        view(name)(using request, messages).toString
 
       application.stop()
     }
@@ -75,7 +75,7 @@ class UnableToRemoveControllerSpec extends SpecBase {
 
       val mockTrustService = Mockito.mock(classOf[TrustService])
 
-      when(mockTrustService.getLeadTrustee(any())(any(), any())).thenReturn(Future.successful(None))
+      when(mockTrustService.getLeadTrustee(any())(using any(), any())).thenReturn(Future.successful(None))
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
         .overrides(

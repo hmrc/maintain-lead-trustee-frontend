@@ -16,7 +16,7 @@
 
 package controllers.leadtrustee.organisation
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.leadtrustee.actions.NameRequiredAction
 import forms.TelephoneNumberFormProvider
 import javax.inject.Inject
@@ -39,7 +39,7 @@ class TelephoneNumberController @Inject() (
   formProvider: TelephoneNumberFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: TelephoneNumberView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider.withPrefix("leadtrustee.organisation.telephoneNumber")

@@ -35,7 +35,7 @@ class MatchingLockedViewSpec extends LinkListViewBehaviours {
   val name: Name = Name("Joe", None, "Bloggs")
 
   def applyView: HtmlFormat.Appendable =
-    view.apply(name.toString)(fakeRequest, messages)
+    view.apply(name.toString)(using fakeRequest, messages)
 
   "MatchingLockedView" must {
 

@@ -23,7 +23,7 @@
     legendClass: Option[String] = None,
     legendAsHeading: Boolean = true,
     disabled: Boolean = false
-)(implicit messages: Messages)
+)(using messages: Messages)
 
 @govukRadios(Radios(
     idPrefix = Some("yes-no"),

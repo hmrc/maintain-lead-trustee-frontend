@@ -18,7 +18,7 @@ package services
 
 import config.FrontendAppConfig
 import connectors.TrustsIndividualCheckConnector
-import models._
+import models.*
 import pages.leadtrustee.individual.{NamePage, NationalInsuranceNumberPage, TrusteesDateOfBirthPage}
 import play.api.Logging
 import uk.gov.hmrc.http.HeaderCarrier
@@ -26,13 +26,13 @@ import uk.gov.hmrc.http.HeaderCarrier
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class TrustsIndividualCheckService @Inject() (connector: TrustsIndividualCheckConnector)(implicit
+class TrustsIndividualCheckService @Inject() (connector: TrustsIndividualCheckConnector)(using
   config: FrontendAppConfig
 ) extends Logging {
 
   def matchLeadTrustee(
     userAnswers: UserAnswers
-  )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[TrustsIndividualCheckServiceResponse] = {
+  )(using hc: HeaderCarrier, ec: ExecutionContext): Future[TrustsIndividualCheckServiceResponse] = {
 
     val body: Option[IdMatchRequest] = for {
       id   <- generateId(userAnswers.identifier)
@@ -65,7 +65,7 @@ class TrustsIndividualCheckService @Inject() (connector: TrustsIndividualCheckCo
     }
   }
 
-  def failedAttempts(identifier: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Int] =
+  def failedAttempts(identifier: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Int] =
 
     generateId(identifier) match {
       case Some(id) =>
@@ -74,7 +74,7 @@ class TrustsIndividualCheckService @Inject() (connector: TrustsIndividualCheckCo
         Future.failed(new Throwable("Failed to extract session ID from header carrier."))
     }
 
-  private def generateId(identifier: String)(implicit hc: HeaderCarrier): Option[String] =
+  private def generateId(identifier: String)(using hc: HeaderCarrier): Option[String] =
     hc.sessionId map { sessionId =>
       s"${sessionId.value}~$identifier"
     }

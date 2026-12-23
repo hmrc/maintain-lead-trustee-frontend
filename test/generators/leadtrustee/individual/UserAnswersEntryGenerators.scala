@@ -20,7 +20,7 @@ import generators.{Generators, ModelGenerators}
 import models.{Name, NonUkAddress, UkAddress}
 import org.scalacheck.Arbitrary
 import org.scalacheck.Arbitrary.arbitrary
-import pages.leadtrustee.individual._
+import pages.leadtrustee.individual.*
 import play.api.libs.json.{JsValue, Json}
 
 trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {

@@ -17,11 +17,11 @@
 package navigation.trustee
 
 import base.SpecBase
-import models.IndividualOrBusiness._
+import models.IndividualOrBusiness.*
 import models.{Mode, NormalMode}
 import navigation.Navigator
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.trustee._
+import pages.trustee.*
 
 class TrusteeNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {
 

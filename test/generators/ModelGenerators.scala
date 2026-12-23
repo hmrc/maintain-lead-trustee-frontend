@@ -16,9 +16,9 @@
 
 package generators
 
-import models.BpMatchStatus._
+import models.BpMatchStatus.*
 import models.DetailsType.DetailsType
-import models._
+import models.*
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.{Arbitrary, Gen}
 

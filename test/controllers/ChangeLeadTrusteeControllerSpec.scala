@@ -23,7 +23,7 @@ import org.mockito.Mockito
 import org.mockito.Mockito.when
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustService
 import views.html.ChangeLeadTrusteeView
 
@@ -82,7 +82,7 @@ class ChangeLeadTrusteeControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view()(request, messages).toString
+        view()(using request, messages).toString
 
       application.stop()
     }
@@ -97,7 +97,7 @@ class ChangeLeadTrusteeControllerSpec extends SpecBase {
 
           val allTrustees = AllTrustees(None, List(eligibleIndividual, eligibleOrganisation))
 
-          when(mockTrustService.getAllTrustees(any())(any(), any()))
+          when(mockTrustService.getAllTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(allTrustees))
 
           val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -124,7 +124,7 @@ class ChangeLeadTrusteeControllerSpec extends SpecBase {
 
           val allTrustees = AllTrustees(None, List(ineligibleIndividual))
 
-          when(mockTrustService.getAllTrustees(any())(any(), any()))
+          when(mockTrustService.getAllTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(allTrustees))
 
           val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -150,7 +150,7 @@ class ChangeLeadTrusteeControllerSpec extends SpecBase {
 
           val allTrustees = AllTrustees(None, List.empty)
 
-          when(mockTrustService.getAllTrustees(any())(any(), any()))
+          when(mockTrustService.getAllTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(allTrustees))
 
           val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -179,7 +179,7 @@ class ChangeLeadTrusteeControllerSpec extends SpecBase {
 
           val allTrustees = AllTrustees(None, List(eligibleIndividual, ineligibleIndividual))
 
-          when(mockTrustService.getAllTrustees(any())(any(), any()))
+          when(mockTrustService.getAllTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(allTrustees))
 
           val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -212,7 +212,7 @@ class ChangeLeadTrusteeControllerSpec extends SpecBase {
 
           val mockTrustService = Mockito.mock(classOf[TrustService])
 
-          when(mockTrustService.getAllTrustees(any())(any(), any()))
+          when(mockTrustService.getAllTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(allTrustees))
 
           val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))

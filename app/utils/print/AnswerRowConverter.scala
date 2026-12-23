@@ -17,7 +17,7 @@
 package utils.print
 
 import com.google.inject.Inject
-import models._
+import models.*
 import play.api.i18n.Messages
 import play.api.libs.json.Reads
 import play.twirl.api.{Html, HtmlFormat}
@@ -28,10 +28,10 @@ import java.time.LocalDate
 
 class AnswerRowConverter @Inject() (checkAnswersFormatters: CheckAnswersFormatters) {
 
-  def bind(userAnswers: UserAnswers, trusteeName: String)(implicit messages: Messages): Bound =
+  def bind(userAnswers: UserAnswers, trusteeName: String)(using messages: Messages): Bound =
     new Bound(userAnswers, trusteeName)
 
-  class Bound(userAnswers: UserAnswers, trusteeName: String)(implicit messages: Messages) {
+  class Bound(userAnswers: UserAnswers, trusteeName: String)(using messages: Messages) {
 
     def nameQuestion(
       query: Gettable[Name],
@@ -97,7 +97,7 @@ class AnswerRowConverter @Inject() (checkAnswersFormatters: CheckAnswersFormatte
       question(query, labelKey, format, changeUrl, canEdit)
     }
 
-    def addressQuestion[T <: Address](query: Gettable[T], labelKey: String, changeUrl: String)(implicit
+    def addressQuestion[T <: Address](query: Gettable[T], labelKey: String, changeUrl: String)(using
       reads: Reads[T]
     ): Option[AnswerRow] = {
       val format = (x: T) => checkAnswersFormatters.formatAddress(x)
@@ -144,7 +144,7 @@ class AnswerRowConverter @Inject() (checkAnswersFormatters: CheckAnswersFormatte
       changeUrl: String,
       enumPrefix: String,
       canEdit: Boolean = true
-    )(implicit messages: Messages, rds: Reads[T]): Option[AnswerRow] = {
+    )(using messages: Messages, rds: Reads[T]): Option[AnswerRow] = {
       val format = (x: T) => checkAnswersFormatters.formatEnum(enumPrefix, x)
       question(query, labelKey, format, changeUrl)
     }
@@ -155,7 +155,7 @@ class AnswerRowConverter @Inject() (checkAnswersFormatters: CheckAnswersFormatte
       format: T => Html,
       changeUrl: String,
       canEdit: Boolean = true
-    )(implicit rds: Reads[T]): Option[AnswerRow] =
+    )(using rds: Reads[T]): Option[AnswerRow] =
       userAnswers.get(query) map { x =>
         answer(labelKey, Some(changeUrl), canEdit, format(x))
       }
@@ -166,7 +166,7 @@ class AnswerRowConverter @Inject() (checkAnswersFormatters: CheckAnswersFormatte
       format: T => Html,
       changeUrl: Option[String],
       canEdit: Boolean
-    )(implicit rds: Reads[T]): Option[AnswerRow] =
+    )(using rds: Reads[T]): Option[AnswerRow] =
       userAnswers.get(query) map { x =>
         answer(labelKey, changeUrl, canEdit, format(x))
       }

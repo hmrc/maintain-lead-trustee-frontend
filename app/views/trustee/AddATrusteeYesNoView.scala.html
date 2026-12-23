@@ -14,7 +14,6 @@
  * limitations under the License.
  *@
 
-@import controllers.trustee.routes._
 @import views.html.components.{ErrorSummary, InputYesNo, SubmitButton}
 
 @this(
@@ -25,14 +24,14 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_])(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?])(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("addATrusteeYesNo.title")}",
     showBackLink = true
 ) {
 
-@formHelper(action = AddATrusteeController.submitOne(), Symbol("autoComplete") -> "off") {
+@formHelper(action = controllers.routes.AddATrusteeController.submitOne(), Symbol("autoComplete") -> "off") {
 
     @errorSummary(form.errors)
 

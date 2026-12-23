@@ -22,8 +22,8 @@ import forms.YesNoFormProvider
 import navigation.Navigator
 import pages.leadtrustee.individual.CountryOfResidenceInTheUkYesNoPage
 import play.api.data.Form
-import play.api.i18n._
-import play.api.mvc._
+import play.api.i18n.*
+import play.api.mvc.*
 import repositories.PlaybackRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.leadtrustee.individual.CountryOfResidenceInTheUkYesNoView
@@ -39,7 +39,7 @@ class CountryOfResidenceInTheUkYesNoController @Inject() (
   view: CountryOfResidenceInTheUkYesNoView,
   sessionRepository: PlaybackRepository,
   nameAction: NameRequiredAction
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[Boolean] = formProvider.withPrefix("leadtrustee.individual.countryOfResidenceInTheUkYesNo")

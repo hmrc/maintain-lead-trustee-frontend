@@ -18,9 +18,9 @@ package mapping.mappers.trustee
 
 import base.SpecBase
 import models.Constants.GB
-import models._
-import pages.trustee.organisation._
-import pages.trustee.organisation.add._
+import models.*
+import pages.trustee.organisation.*
+import pages.trustee.organisation.add.*
 
 import java.time.LocalDate
 

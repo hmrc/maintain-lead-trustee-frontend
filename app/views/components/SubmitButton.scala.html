@@ -14,13 +14,15 @@
  * limitations under the License.
  *@
 
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.button.{Button as ButtonViewModel}
+
 @this(
     button: GovukButton,
 )
 
-@(overrideMessage: Option[String] = None, submitClass: Option[String] = None)(implicit messages: Messages)
+@(overrideMessage: Option[String] = None, submitClass: Option[String] = None)(using messages: Messages)
 
-@button(Button(
+@button(ButtonViewModel(
     attributes = Map("id"->"submit"),
     classes = s"button ${submitClass.getOrElse("")}",
     content = if(overrideMessage.isEmpty) {

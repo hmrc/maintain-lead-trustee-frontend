@@ -23,7 +23,7 @@ import play.api.Logging
 import play.api.i18n.I18nSupport
 import play.api.mvc.{MessagesControllerComponents, RequestHeader, Result}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.OutOfBoundsPageNotFoundView
 
@@ -64,14 +64,14 @@ class IndexAndGenericExceptionRecoverySpec extends SpecBase with ScalaFutures {
       val result = pf(new IndexOutOfBoundsException("stale index"))
 
       status(result) mustEqual NOT_FOUND
-      contentAsString(result) mustEqual view()(rh, messages).toString
+      contentAsString(result) mustEqual view()(using rh, messages).toString
     }
 
     "return Internal Server Error on any other exception" in {
       val result = pf(new RuntimeException("something else"))
 
       status(result) mustEqual INTERNAL_SERVER_ERROR
-      contentAsString(result) mustEqual handler.internalServerErrorTemplate(rh).futureValue.toString
+      contentAsString(result) mustEqual handler.internalServerErrorTemplate(using rh).futureValue.toString
     }
   }
 

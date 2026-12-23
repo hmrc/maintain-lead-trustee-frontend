@@ -20,10 +20,10 @@ import base.SpecBase
 import models.Constants.GB
 import models.IndividualOrBusiness.Individual
 import models.YesNoDontKnow.Yes
-import models._
+import models.*
 import pages.trustee.IndividualOrBusinessPage
-import pages.trustee.individual._
-import pages.trustee.individual.amend._
+import pages.trustee.individual.*
+import pages.trustee.individual.amend.*
 
 import java.time.LocalDate
 

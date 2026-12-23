@@ -16,7 +16,7 @@
 
 package controllers.trustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.trustee.actions.NameRequiredAction
 import forms.YesNoFormProvider
 import models.Mode
@@ -41,7 +41,7 @@ class IdCardDetailsYesNoController @Inject() (
   formProvider: YesNoFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: IdCardDetailsYesNoView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[Boolean] = formProvider.withPrefix("trustee.individual.idCardDetailsYesNo")

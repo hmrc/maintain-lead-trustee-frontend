@@ -19,7 +19,7 @@ package controllers.leadtrustee.actions
 import controllers.leadtrustee
 import javax.inject.Inject
 import models.requests.DataRequest
-import pages.leadtrustee._
+import pages.leadtrustee.*
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.ActionTransformer
 

@@ -26,24 +26,24 @@ object UtrSession {
 
   implicit lazy val reads: Reads[UtrSession] = {
 
-    import play.api.libs.functional.syntax._
+    import play.api.libs.functional.syntax.*
 
     (
       (__ \ "internalId").read[String] and
         (__ \ "utr").read[String] and
         (__ \ "updatedAt").read(MongoDateTimeFormats.localDateTimeRead)
-    )(UtrSession.apply _)
+    )(UtrSession.apply)
   }
 
   implicit lazy val writes: OWrites[UtrSession] = {
 
-    import play.api.libs.functional.syntax._
+    import play.api.libs.functional.syntax.*
 
     (
       (__ \ "internalId").write[String] and
         (__ \ "utr").write[String] and
         (__ \ "updatedAt").write(MongoDateTimeFormats.localDateTimeWrite)
-    )(unlift(UtrSession.unapply))
+    )((value: UtrSession) => Tuple.fromProductTyped(value))
   }
 
 }

@@ -52,10 +52,10 @@ class CheckDetailsController @Inject() (
   repository: PlaybackRepository,
   nameAction: NameRequiredAction,
   errorHandler: ErrorHandler
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
-  private def logInfo(implicit request: DataRequest[AnyContent]): String =
+  private def logInfo(using request: DataRequest[AnyContent]): String =
     s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: ${request.userAnswers.identifier}]"
 
   def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
@@ -76,10 +76,10 @@ class CheckDetailsController @Inject() (
   }
 
   def onPageLoadUpdated(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    implicit request => renderLeadTrustee(request.userAnswers, request.leadTrusteeName)(request.request)
+    implicit request => renderLeadTrustee(request.userAnswers, request.leadTrusteeName)(using request.request)
   }
 
-  private def renderLeadTrustee(userAnswers: UserAnswers, name: String)(implicit
+  private def renderLeadTrustee(userAnswers: UserAnswers, name: String)(using
     request: DataRequest[AnyContent]
   ): Result = {
     val section: AnswerSection = printHelper.printLeadOrganisationTrustee(
@@ -122,7 +122,7 @@ class CheckDetailsController @Inject() (
     } yield Redirect(controllers.routes.AddATrusteeController.onPageLoad())
   }
 
-  private def connectorCall(userAnswers: UserAnswers, identifier: String, leadTrustee: LeadTrusteeOrganisation)(implicit
+  private def connectorCall(userAnswers: UserAnswers, identifier: String, leadTrustee: LeadTrusteeOrganisation)(using
     hc: HeaderCarrier,
     request: DataRequest[AnyContent]
   ): Future[Either[String, HttpResponse]] = {

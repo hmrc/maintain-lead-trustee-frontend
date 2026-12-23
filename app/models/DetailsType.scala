@@ -31,7 +31,7 @@ object DetailsType extends Enumeration {
     Enumerable(values.toSeq.map(v => v.toString -> v): _*)
 
   implicit val reads: Reads[Value]    = Reads.enumNameReads(DetailsType)
-  implicit val writes: Writes[Value]  = Writes.enumNameWrites
+  implicit val writes: Writes[Value]  = Writes.enumNameWrites[DetailsType.type]
   implicit val formats: Format[Value] = Format.apply(reads, writes)
 
   implicit class DetailsTypeValue(detailsType: Value) {

@@ -19,7 +19,7 @@ package mapping.extractors.leadtrustee
 import base.SpecBase
 import models.Constants.GB
 import models.{LeadTrusteeOrganisation, NonUkAddress, UkAddress}
-import pages.leadtrustee.organisation._
+import pages.leadtrustee.organisation.*
 
 class LeadTrusteeOrganisationExtractorSpec extends SpecBase {
 

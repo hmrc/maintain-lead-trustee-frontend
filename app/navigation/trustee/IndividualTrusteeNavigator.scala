@@ -16,14 +16,14 @@
 
 package navigation.trustee
 
-import controllers.trustee.individual.add.{routes => addRts}
-import controllers.trustee.individual.amend.{routes => amendRts}
-import controllers.trustee.individual.{routes => rts}
+import controllers.trustee.individual.add.routes as addRts
+import controllers.trustee.individual.amend.routes as amendRts
+import controllers.trustee.individual.routes as rts
 import models.{Mode, NormalMode, UserAnswers}
 import pages.Page
-import pages.trustee.individual._
-import pages.trustee.individual.add._
-import pages.trustee.individual.amend._
+import pages.trustee.individual.*
+import pages.trustee.individual.add.*
+import pages.trustee.individual.amend.*
 import play.api.mvc.Call
 
 object IndividualTrusteeNavigator extends TrusteeNavigator {

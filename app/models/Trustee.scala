@@ -16,11 +16,11 @@
 
 package models
 
-import models.Constants._
+import models.Constants.*
 import models.Trustee.{legallyIncapableWrites, readMentalCapacity}
 import models.YesNoDontKnow.{No, Yes}
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 import java.time.LocalDate
 
@@ -41,11 +41,11 @@ sealed trait Trustee {
 object Trustee {
 
   implicit val writes: Writes[Trustee] = Writes[Trustee] {
-    case trustee: TrusteeIndividual   => Json.toJson(trustee)(TrusteeIndividual.writes)
-    case trustee: TrusteeOrganisation => Json.toJson(trustee)(TrusteeOrganisation.formats)
+    case trustee: TrusteeIndividual   => Json.toJson(trustee)(using TrusteeIndividual.writes)
+    case trustee: TrusteeOrganisation => Json.toJson(trustee)(using TrusteeOrganisation.formats)
   }
 
-  implicit val reads: Reads[Trustee] = Reads { data: JsValue =>
+  implicit val reads: Reads[Trustee] = Reads { (data: JsValue) =>
     val allErrors: Either[collection.Seq[(JsPath, collection.Seq[JsonValidationError])], Trustee] = for {
       indErrs <- (data \ INDIVIDUAL_TRUSTEE).validate[TrusteeIndividual].asEither.left
       orgErrs <- (data \ BUSINESS_TRUSTEE).validate[TrusteeOrganisation].asEither.left
@@ -59,7 +59,7 @@ object Trustee {
   }
 
   def readMentalCapacity: Reads[Option[YesNoDontKnow]] =
-    (__ \ Symbol("legallyIncapable")).readNullable[Boolean].flatMap[Option[YesNoDontKnow]] { x: Option[Boolean] =>
+    (__ \ Symbol("legallyIncapable")).readNullable[Boolean].flatMap[Option[YesNoDontKnow]] { (x: Option[Boolean]) =>
       Reads(_ => JsSuccess(YesNoDontKnow.fromBoolean(x)))
     }
 
@@ -109,7 +109,7 @@ object TrusteeIndividual {
       readMentalCapacity and
       (__ \ "entityStart").read[LocalDate] and
       (__ \ "provisional").read[Boolean]
-  )(TrusteeIndividual.apply _)
+  )(TrusteeIndividual.apply)
 
   implicit val writes: Writes[TrusteeIndividual] = (
     (__ \ Symbol("name")).write[Name] and
@@ -122,7 +122,7 @@ object TrusteeIndividual {
       (__ \ Symbol("legallyIncapable")).writeNullable[YesNoDontKnow](legallyIncapableWrites) and
       (__ \ "entityStart").write[LocalDate] and
       (__ \ "provisional").write[Boolean]
-  )(unlift(TrusteeIndividual.unapply))
+  )((value: TrusteeIndividual) => Tuple.fromProductTyped(value))
 
 }
 

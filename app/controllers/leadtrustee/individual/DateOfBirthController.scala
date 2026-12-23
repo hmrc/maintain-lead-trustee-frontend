@@ -42,13 +42,13 @@ class DateOfBirthController @Inject() (
   formProvider: DateOfBirthFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: DateOfBirthView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private def form: Form[LocalDate] =
     formProvider.withConfig("leadtrustee.individual.dateOfBirth", matchingLeadTrustee = true)
 
-  private def isLeadTrusteeMatched(implicit request: LeadTrusteeNameRequest[_]) =
+  private def isLeadTrusteeMatched(using request: LeadTrusteeNameRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched
 
   def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>

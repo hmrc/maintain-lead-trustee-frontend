@@ -25,7 +25,7 @@ import org.mockito.Mockito.when
 import pages.leadtrustee.organisation.{NamePage, RegisteredInUkYesNoPage}
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import views.html.leadtrustee.organisation.NameView
 
@@ -57,7 +57,7 @@ class NameControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, true)(request, messages).toString
+        view(form, true)(using request, messages).toString
 
       application.stop()
     }
@@ -80,7 +80,7 @@ class NameControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill("My Trust"), true)(request, messages).toString
+        view(form.fill("My Trust"), true)(using request, messages).toString
 
       application.stop()
     }
@@ -126,7 +126,7 @@ class NameControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, true)(request, messages).toString
+        view(boundForm, true)(using request, messages).toString
 
       application.stop()
     }

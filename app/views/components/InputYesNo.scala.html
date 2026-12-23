@@ -24,7 +24,7 @@
     legendAsHeading: Boolean = true,
     readOnly: Boolean = false,
     hidden: Boolean = false
-)(implicit messages: Messages)
+)(using messages: Messages)
 
 @govukRadios(Radios(
     idPrefix = Some("yes-no"),

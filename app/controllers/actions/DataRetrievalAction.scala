@@ -31,7 +31,7 @@ import scala.concurrent.{ExecutionContext, Future}
 class DataRetrievalActionImpl @Inject() (
   activeSessionRepository: ActiveSessionRepository,
   val playbackRepository: PlaybackRepository
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends DataRetrievalAction with Logging {
 
   override protected def transform[A](request: IdentifierRequest[A]): Future[OptionalDataRequest[A]] = {
@@ -43,7 +43,7 @@ class DataRetrievalActionImpl @Inject() (
         request.user
       )
 
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
     activeSessionRepository.get(request.user.internalId) flatMap {
       case Some(session) =>

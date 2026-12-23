@@ -22,7 +22,7 @@ case class AllTrustees(lead: Option[LeadTrustee], trustees: List[Trustee]) {
 
   val size: Int = lead.size + trustees.size
 
-  def addToHeading(implicit mp: MessagesProvider): String = size match {
+  def addToHeading(using mp: MessagesProvider): String = size match {
     case x if x > 1 => Messages("addATrustee.count.heading", x)
     case 1          => Messages("addATrustee.count.heading.single")
     case _          => Messages("addATrustee.heading")

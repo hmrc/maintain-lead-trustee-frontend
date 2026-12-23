@@ -19,7 +19,8 @@ package connectors
 import config.FrontendAppConfig
 import models.{IdMatchRequest, IdMatchResponse}
 import play.api.libs.json.Json
-import uk.gov.hmrc.http.HttpReads.Implicits._
+import play.api.libs.ws.writeableOf_JsValue
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, StringContextOps}
 
@@ -32,12 +33,12 @@ class TrustsIndividualCheckConnector @Inject() (http: HttpClientV2, config: Fron
 
   def matchLeadTrustee(
     body: IdMatchRequest
-  )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[IdMatchResponse] = {
+  )(using hc: HeaderCarrier, ec: ExecutionContext): Future[IdMatchResponse] = {
     val url: String = s"$baseUrl/individual-check"
     http.post(url"$url").withBody(Json.toJson(body)).execute[IdMatchResponse]
   }
 
-  def failedAttempts(id: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Int] = {
+  def failedAttempts(id: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Int] = {
     val url: String = s"$baseUrl/$id/failed-attempts"
     http.get(url"$url").execute[Int]
   }
