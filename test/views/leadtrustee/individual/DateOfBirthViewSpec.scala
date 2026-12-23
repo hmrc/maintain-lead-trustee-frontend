@@ -40,8 +40,8 @@ class DateOfBirthViewSpec extends QuestionViewBehaviours[LocalDate] {
 
       val view = application.injector.instanceOf[DateOfBirthView]
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, name, readOnly = false)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, name, readOnly = false)(using fakeRequest, messages)
 
       behave like dynamicTitlePage(applyView(form), messageKeyPrefix, name)
 
@@ -56,8 +56,8 @@ class DateOfBirthViewSpec extends QuestionViewBehaviours[LocalDate] {
 
       val view = application.injector.instanceOf[DateOfBirthView]
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, name, readOnly = true)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, name, readOnly = true)(using fakeRequest, messages)
 
       behave like dynamicTitlePage(applyView(form), messageKeyPrefix, name)
 

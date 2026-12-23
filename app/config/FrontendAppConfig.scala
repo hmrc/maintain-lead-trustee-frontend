@@ -75,7 +75,7 @@ class FrontendAppConfig @Inject() (configuration: Configuration) {
 
   val maxMatchingAttempts: Int = getInt("individual-match.max-attempts")
 
-  def helplineUrl(implicit messages: Messages): String = {
+  def helplineUrl(using messages: Messages): String = {
     val path = messages.lang.code match {
       case WELSH => "urls.welshHelpline"
       case _     => "urls.trustsHelpline"

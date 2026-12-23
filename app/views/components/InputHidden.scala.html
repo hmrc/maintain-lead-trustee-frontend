@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.govukfrontend.views.html.components.implicits._
+@import uk.gov.hmrc.govukfrontend.views.html.components.implicits.*
 
 @this(
     govukInput: GovukInput
@@ -23,7 +23,7 @@
 @(
     field: Field,
     defaultValue: Option[String] = None
-)(implicit messages: Messages)
+)(using messages: Messages)
 
 @govukInput(
     Input(

@@ -21,8 +21,8 @@ import models.Constants.GB
 import models.IndividualOrBusiness.Business
 import models.{TrustIdentificationOrgType, TrusteeOrganisation, UkAddress, UserAnswers}
 import pages.trustee.IndividualOrBusinessPage
-import pages.trustee.organisation._
-import pages.trustee.organisation.amend._
+import pages.trustee.organisation.*
+import pages.trustee.organisation.amend.*
 
 import java.time.LocalDate
 

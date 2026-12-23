@@ -20,7 +20,7 @@ import base.SpecBase
 import models.Name
 import pages.leadtrustee.individual.NamePage
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.leadtrustee.individual.NeedToAnswerQuestionsView
 
 class NeedToAnswerQuestionsControllerSpec extends SpecBase {
@@ -43,7 +43,7 @@ class NeedToAnswerQuestionsControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(leadTrustee.displayName)(request, messages).toString
+        view(leadTrustee.displayName)(using request, messages).toString
 
       application.stop()
     }

@@ -16,11 +16,11 @@
 
 package mapping.mappers.leadtrustee
 
-import models._
+import models.*
 import pages.QuestionPage
-import pages.leadtrustee.organisation._
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import pages.leadtrustee.organisation.*
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 class LeadTrusteeOrganisationMapper extends LeadTrusteeMapper[LeadTrusteeOrganisation] {
 

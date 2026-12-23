@@ -22,14 +22,14 @@ import base.SpecBase
 import forms.TrusteeTypeFormProvider
 import models.BpMatchStatus.FullyMatched
 import models.YesNoDontKnow.{DontKnow, No, Yes}
-import models._
+import models.*
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import org.mockito.Mockito
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import services.TrustService
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse}
@@ -65,32 +65,32 @@ class ReplacingLeadTrusteeControllerSpec extends SpecBase {
 
     override def getLeadTrustee(
       identifier: String
-    )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Option[LeadTrustee]] = ???
+    )(using hc: HeaderCarrier, ec: ExecutionContext): Future[Option[LeadTrustee]] = ???
 
     override def getAllTrustees(
       identifier: String
-    )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[AllTrustees] =
+    )(using hc: HeaderCarrier, ec: ExecutionContext): Future[AllTrustees] =
       Future.successful(AllTrustees(leadTrustee, data.trustees))
 
-    override def getTrustees(identifier: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Trustees] =
+    override def getTrustees(identifier: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Trustees] =
       ???
 
-    override def getTrustee(identifier: String, index: Int)(implicit
+    override def getTrustee(identifier: String, index: Int)(using
       hc: HeaderCarrier,
       ec: ExecutionContext
     ): Future[Trustee] = ???
 
-    override def removeTrustee(identifier: String, trustee: RemoveTrustee)(implicit
+    override def removeTrustee(identifier: String, trustee: RemoveTrustee)(using
       hc: HeaderCarrier,
       ec: ExecutionContext
     ): Future[HttpResponse] = ???
 
-    override def getBusinessUtrs(identifier: String, index: Option[Int], adding: Boolean)(implicit
+    override def getBusinessUtrs(identifier: String, index: Option[Int], adding: Boolean)(using
       hc: HeaderCarrier,
       ec: ExecutionContext
     ): Future[List[String]] = ???
 
-    override def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(implicit
+    override def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(using
       hc: HeaderCarrier,
       ec: ExecutionContext
     ): Future[List[String]] = ???
@@ -151,7 +151,7 @@ class ReplacingLeadTrusteeControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, "John Smith", expectedRadioOptions, hasTrusteesLackingMentalCapacity = false)(
+          view(form, "John Smith", expectedRadioOptions, hasTrusteesLackingMentalCapacity = false)(using
             request,
             messages
           ).toString
@@ -208,7 +208,7 @@ class ReplacingLeadTrusteeControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, "John Smith", expectedRadioOptions, hasTrusteesLackingMentalCapacity = true)(
+          view(form, "John Smith", expectedRadioOptions, hasTrusteesLackingMentalCapacity = true)(using
             request,
             messages
           ).toString
@@ -263,7 +263,7 @@ class ReplacingLeadTrusteeControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, "John Smith", expectedRadioOptions, hasTrusteesLackingMentalCapacity = false)(
+          view(form, "John Smith", expectedRadioOptions, hasTrusteesLackingMentalCapacity = false)(using
             request,
             messages
           ).toString
@@ -313,7 +313,7 @@ class ReplacingLeadTrusteeControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, "John Smith", expectedRadioOptions, hasTrusteesLackingMentalCapacity = true)(
+          view(form, "John Smith", expectedRadioOptions, hasTrusteesLackingMentalCapacity = true)(using
             request,
             messages
           ).toString
@@ -457,7 +457,7 @@ class ReplacingLeadTrusteeControllerSpec extends SpecBase {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, "John Smith", Nil, hasTrusteesLackingMentalCapacity = false)(request, messages).toString
+          view(boundForm, "John Smith", Nil, hasTrusteesLackingMentalCapacity = false)(using request, messages).toString
 
         application.stop()
       }
@@ -490,7 +490,7 @@ class ReplacingLeadTrusteeControllerSpec extends SpecBase {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, "Amazon", Nil, hasTrusteesLackingMentalCapacity = false)(request, messages).toString
+          view(boundForm, "Amazon", Nil, hasTrusteesLackingMentalCapacity = false)(using request, messages).toString
 
         application.stop()
       }
@@ -516,7 +516,10 @@ class ReplacingLeadTrusteeControllerSpec extends SpecBase {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, "the lead trustee", Nil, hasTrusteesLackingMentalCapacity = false)(request, messages).toString
+          view(boundForm, "the lead trustee", Nil, hasTrusteesLackingMentalCapacity = false)(using
+            request,
+            messages
+          ).toString
 
         application.stop()
       }
@@ -554,7 +557,7 @@ class ReplacingLeadTrusteeControllerSpec extends SpecBase {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, "John Smith", Nil, hasTrusteesLackingMentalCapacity = true)(request, messages).toString
+          view(boundForm, "John Smith", Nil, hasTrusteesLackingMentalCapacity = true)(using request, messages).toString
 
         application.stop()
       }

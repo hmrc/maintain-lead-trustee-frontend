@@ -21,7 +21,7 @@ import viewmodels.addAnother.{AddRow, TrusteeRows}
 import views.ViewSpecBase
 import views.html.components.TrusteeSummary
 
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
 class TrusteeSummarySpec extends ViewSpecBase {
 
@@ -46,7 +46,7 @@ class TrusteeSummarySpec extends ViewSpecBase {
   )
 
   private def render(rows: TrusteeRows): Document =
-    asDocument(component(rows)(messages))
+    asDocument(component(rows)(using messages))
 
   private def namesIn(doc: Document, listId: String): Seq[String] =
     doc.select(s"#$listId .hmrc-add-to-a-list__identifier__first").asScala.map(_.text()).toSeq

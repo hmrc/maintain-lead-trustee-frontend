@@ -16,7 +16,7 @@
 
 package controllers.leadtrustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import forms.IndividualNameFormProvider
 import models.Name
 import models.requests.DataRequest
@@ -40,12 +40,12 @@ class NameController @Inject() (
   formProvider: IndividualNameFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: NameView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[Name] = formProvider.withPrefix("leadtrustee.individual.name")
 
-  private def isLeadTrusteeMatched(implicit request: DataRequest[_]) =
+  private def isLeadTrusteeMatched(using request: DataRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched
 
   def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { implicit request =>

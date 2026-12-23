@@ -26,7 +26,7 @@ import pages.leadtrustee.organisation.{NamePage, UtrPage}
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{route, _}
+import play.api.test.Helpers.{route, *}
 import repositories.PlaybackRepository
 import services.TrustServiceImpl
 import views.html.leadtrustee.organisation.UtrView
@@ -46,7 +46,7 @@ class UtrControllerSpec extends SpecBase {
 
   val mockTrustsService: TrustServiceImpl = Mockito.mock(classOf[TrustServiceImpl])
 
-  when(mockTrustsService.getBusinessUtrs(any(), any(), any())(any(), any()))
+  when(mockTrustsService.getBusinessUtrs(any(), any(), any())(using any(), any()))
     .thenReturn(Future.successful(Nil))
 
   "TrusteeUtr Controller" must {
@@ -71,7 +71,7 @@ class UtrControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeBusinessName)(request, messages).toString
+        view(form, fakeBusinessName)(using request, messages).toString
 
       application.stop()
     }
@@ -99,7 +99,7 @@ class UtrControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(fakeUtr), fakeBusinessName)(request, messages).toString
+        view(form.fill(fakeUtr), fakeBusinessName)(using request, messages).toString
 
       application.stop()
     }
@@ -152,7 +152,7 @@ class UtrControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeBusinessName)(request, messages).toString
+        view(boundForm, fakeBusinessName)(using request, messages).toString
 
       application.stop()
     }

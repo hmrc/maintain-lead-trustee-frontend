@@ -38,7 +38,7 @@ class ChangeLeadTrusteeController @Inject() (
   playbackRepository: PlaybackRepository,
   view: ChangeLeadTrusteeView,
   errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   def onPageLoad(): Action[AnyContent] = Action { implicit request =>

@@ -18,7 +18,7 @@ package controllers
 
 import base.SpecBase
 import forms.TrusteeTypeFormProvider
-import models.TrusteeType._
+import models.TrusteeType.*
 import navigation.Navigator
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
@@ -26,7 +26,7 @@ import org.mockito.Mockito
 import pages.TrusteeTypePage
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import views.html.LeadTrusteeOrTrusteeView
 
@@ -54,7 +54,7 @@ class LeadTrusteeOrTrusteeControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form)(request, messages).toString
+        view(form)(using request, messages).toString
 
       application.stop()
     }
@@ -74,7 +74,7 @@ class LeadTrusteeOrTrusteeControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(LeadTrustee))(request, messages).toString
+        view(form.fill(LeadTrustee))(using request, messages).toString
 
       application.stop()
     }
@@ -119,7 +119,7 @@ class LeadTrusteeOrTrusteeControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm)(request, messages).toString
+        view(boundForm)(using request, messages).toString
 
       application.stop()
     }

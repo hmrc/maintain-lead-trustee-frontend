@@ -17,14 +17,14 @@
 package utils.print.checkYourAnswers
 
 import base.SpecBase
-import controllers.trustee.individual.add.{routes => addRts}
-import controllers.trustee.individual.{routes => rts}
+import controllers.trustee.individual.add.routes as addRts
+import controllers.trustee.individual.routes as rts
 import models.IndividualOrBusiness.Individual
 import models.YesNoDontKnow.{DontKnow, Yes}
-import models._
+import models.*
 import pages.trustee.IndividualOrBusinessPage
-import pages.trustee.individual._
-import pages.trustee.individual.add._
+import pages.trustee.individual.*
+import pages.trustee.individual.add.*
 import play.twirl.api.Html
 import viewmodels.{AnswerRow, AnswerSection}
 

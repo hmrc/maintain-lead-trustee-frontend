@@ -25,7 +25,7 @@ import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.trustee.organisation.CountryOfResidenceInTheUkYesNoView
 
 class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
@@ -56,7 +56,7 @@ class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, NormalMode, trusteeName)(request, messages).toString
+        view(form, NormalMode, trusteeName)(using request, messages).toString
 
       application.stop()
     }
@@ -79,7 +79,7 @@ class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), NormalMode, trusteeName)(request, messages).toString
+        view(form.fill(true), NormalMode, trusteeName)(using request, messages).toString
 
       application.stop()
     }
@@ -123,7 +123,7 @@ class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, NormalMode, trusteeName)(request, messages).toString
+        view(boundForm, NormalMode, trusteeName)(using request, messages).toString
 
       application.stop()
     }

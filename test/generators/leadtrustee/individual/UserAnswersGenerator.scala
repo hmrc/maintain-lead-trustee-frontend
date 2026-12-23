@@ -22,7 +22,7 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.{Arbitrary, Gen}
 import org.scalatest.TryValues
 import pages.QuestionPage
-import pages.leadtrustee.individual._
+import pages.leadtrustee.individual.*
 import play.api.libs.json.{JsValue, Json}
 
 import java.time.LocalDate
@@ -30,7 +30,7 @@ import java.time.LocalDate
 trait UserAnswersGenerator extends TryValues {
   self: Generators =>
 
-  val generators: Seq[Gen[(QuestionPage[_], JsValue)]] =
+  val generators: Seq[Gen[(QuestionPage[?], JsValue)]] =
     arbitrary[(TelephoneNumberPage.type, JsValue)] ::
       arbitrary[(EmailAddressYesNoPage.type, JsValue)] ::
       arbitrary[(EmailAddressPage.type, JsValue)] ::
@@ -46,7 +46,7 @@ trait UserAnswersGenerator extends TryValues {
 
   implicit lazy val arbitraryUserData: Arbitrary[UserAnswers] = {
 
-    import models._
+    import models.*
 
     Arbitrary {
       for {
@@ -54,7 +54,7 @@ trait UserAnswersGenerator extends TryValues {
         utr       <- nonEmptyString
         sessionId <- nonEmptyString
         data      <- generators match {
-                       case Nil => Gen.const(Map[QuestionPage[_], JsValue]())
+                       case Nil => Gen.const(Map[QuestionPage[?], JsValue]())
                        case _   => Gen.mapOf(oneOf(generators))
                      }
       } yield UserAnswers(

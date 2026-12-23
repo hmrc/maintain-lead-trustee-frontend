@@ -16,11 +16,11 @@
 
 package controllers.leadtrustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.leadtrustee.actions.NameRequiredAction
 import forms.CombinedPassportOrIdCardDetailsFormProvider
 import models.CombinedPassportOrIdCard
-import models.DetailsType._
+import models.DetailsType.*
 import navigation.Navigator
 import pages.leadtrustee.individual.PassportOrIdCardDetailsPage
 import play.api.data.Form
@@ -44,7 +44,7 @@ class PassportOrIdCardController @Inject() (
   countryOptions: CountryOptions,
   val controllerComponents: MessagesControllerComponents,
   view: PassportOrIdCardDetailsView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[CombinedPassportOrIdCard] =

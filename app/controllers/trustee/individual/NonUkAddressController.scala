@@ -16,7 +16,7 @@
 
 package controllers.trustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.trustee.actions.NameRequiredAction
 import forms.NonUkAddressFormProvider
 import models.{Mode, NonUkAddress}
@@ -44,7 +44,7 @@ class NonUkAddressController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: NonUkAddressView,
   val countryOptions: CountryOptionsNonUK
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[NonUkAddress] = formProvider()

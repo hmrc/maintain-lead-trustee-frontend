@@ -21,7 +21,7 @@ import base.SpecBase
 import connectors.TrustConnector
 import mapping.mappers.TrusteeMappers
 import models.{LeadTrusteeIndividual, LeadTrusteeOrganisation, Name, NationalInsuranceNumber, UkAddress}
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito
 import org.mockito.Mockito.{never, verify, when}
 import pages.leadtrustee.IsReplacingLeadTrusteePage
@@ -29,7 +29,7 @@ import pages.leadtrustee.organisation.IndexPage
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HttpResponse
 import utils.print.checkYourAnswers.TrusteePrintHelpers
 import viewmodels.AnswerSection
@@ -78,8 +78,8 @@ class CheckDetailsControllerSpec extends SpecBase {
 
         val mockTrustsConnector = Mockito.mock(classOf[TrustConnector])
 
-        when(mockTrustsConnector.getLeadTrustee(any())(any(), any())).thenReturn(Future.successful(leadTrustee))
-        when(mockPrintHelper.printLeadOrganisationTrustee(any(), any())(any())).thenReturn(answerSection)
+        when(mockTrustsConnector.getLeadTrustee(any())(using any(), any())).thenReturn(Future.successful(leadTrustee))
+        when(mockPrintHelper.printLeadOrganisationTrustee(any(), any())(using any())).thenReturn(answerSection)
 
         val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
           .overrides(
@@ -97,7 +97,7 @@ class CheckDetailsControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(answerSection)(request, messages).toString
+          view(answerSection)(using request, messages).toString
       }
 
       "return INTERNAL_SERVER_ERROR" when {
@@ -105,7 +105,7 @@ class CheckDetailsControllerSpec extends SpecBase {
 
           val mockTrustsConnector = Mockito.mock(classOf[TrustConnector])
 
-          when(mockTrustsConnector.getLeadTrustee(any())(any(), any()))
+          when(mockTrustsConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeIndividual))
 
           val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -123,7 +123,8 @@ class CheckDetailsControllerSpec extends SpecBase {
 
           val mockTrustsConnector = Mockito.mock(classOf[TrustConnector])
 
-          when(mockTrustsConnector.getLeadTrustee(any())(any(), any())).thenReturn(Future.failed(new Throwable("")))
+          when(mockTrustsConnector.getLeadTrustee(any())(using any(), any()))
+            .thenReturn(Future.failed(new Throwable("")))
 
           val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
             .overrides(bind[TrustConnector].toInstance(mockTrustsConnector))
@@ -142,7 +143,7 @@ class CheckDetailsControllerSpec extends SpecBase {
 
       "return OK and the correct view for a GET" in {
 
-        when(mockPrintHelper.printLeadOrganisationTrustee(any(), any())(any())).thenReturn(answerSection)
+        when(mockPrintHelper.printLeadOrganisationTrustee(any(), any())(using any())).thenReturn(answerSection)
 
         val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
           .overrides(bind[TrusteePrintHelpers].toInstance(mockPrintHelper))
@@ -157,7 +158,7 @@ class CheckDetailsControllerSpec extends SpecBase {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(answerSection)(request, messages).toString
+          view(answerSection)(using request, messages).toString
       }
     }
 
@@ -176,7 +177,7 @@ class CheckDetailsControllerSpec extends SpecBase {
               val userAnswers = emptyUserAnswers.set(IsReplacingLeadTrusteePage, true).success.value
 
               when(mockMapper.mapToLeadTrusteeOrganisation(any())).thenReturn(Some(leadTrustee))
-              when(mockTrustConnector.demoteLeadTrustee(any(), any())(any(), any()))
+              when(mockTrustConnector.demoteLeadTrustee(any(), any())(using any(), any()))
                 .thenReturn(Future.successful(HttpResponse(OK, "")))
 
               val application = applicationBuilder(userAnswers = Some(userAnswers))
@@ -192,8 +193,8 @@ class CheckDetailsControllerSpec extends SpecBase {
               status(result) mustEqual SEE_OTHER
               redirectLocation(result).value mustEqual controllers.routes.AddATrusteeController.onPageLoad().url
 
-              verify(mockTrustConnector).demoteLeadTrustee(any(), eqTo(leadTrustee))(any(), any())
-              verify(mockTrustConnector, never()).amendLeadTrustee(any(), any())(any(), any())
+              verify(mockTrustConnector).demoteLeadTrustee(any(), eqTo(leadTrustee))(using any(), any())
+              verify(mockTrustConnector, never()).amendLeadTrustee(any(), any())(using any(), any())
             }
           }
 
@@ -206,7 +207,7 @@ class CheckDetailsControllerSpec extends SpecBase {
               val userAnswers = emptyUserAnswers
 
               when(mockMapper.mapToLeadTrusteeOrganisation(any())).thenReturn(Some(leadTrustee))
-              when(mockTrustConnector.amendLeadTrustee(any(), any())(any(), any()))
+              when(mockTrustConnector.amendLeadTrustee(any(), any())(using any(), any()))
                 .thenReturn(Future.successful(HttpResponse(OK, "")))
 
               val application = applicationBuilder(userAnswers = Some(userAnswers))
@@ -224,9 +225,9 @@ class CheckDetailsControllerSpec extends SpecBase {
 
               redirectLocation(result).value mustEqual controllers.routes.AddATrusteeController.onPageLoad().url
 
-              verify(mockTrustConnector, never()).getLeadTrustee(any())(any(), any())
-              verify(mockTrustConnector, never()).addTrustee(any(), any())(any(), any())
-              verify(mockTrustConnector).amendLeadTrustee(any(), eqTo(leadTrustee))(any(), any())
+              verify(mockTrustConnector, never()).getLeadTrustee(any())(using any(), any())
+              verify(mockTrustConnector, never()).addTrustee(any(), any())(using any(), any())
+              verify(mockTrustConnector).amendLeadTrustee(any(), eqTo(leadTrustee))(using any(), any())
             }
           }
         }
@@ -242,7 +243,7 @@ class CheckDetailsControllerSpec extends SpecBase {
             val userAnswers = emptyUserAnswers.set(IndexPage, index).success.value
 
             when(mockMapper.mapToLeadTrusteeOrganisation(any())).thenReturn(Some(leadTrustee))
-            when(mockTrustConnector.promoteTrustee(any(), any(), any())(any(), any()))
+            when(mockTrustConnector.promoteTrustee(any(), any(), any())(using any(), any()))
               .thenReturn(Future.successful(HttpResponse(OK, "")))
 
             val application = applicationBuilder(userAnswers = Some(userAnswers))
@@ -260,7 +261,7 @@ class CheckDetailsControllerSpec extends SpecBase {
 
             redirectLocation(result).value mustEqual controllers.routes.AddATrusteeController.onPageLoad().url
 
-            verify(mockTrustConnector).promoteTrustee(any(), eqTo(index), eqTo(leadTrustee))(any(), any())
+            verify(mockTrustConnector).promoteTrustee(any(), eqTo(index), eqTo(leadTrustee))(using any(), any())
           }
         }
       }
@@ -294,7 +295,7 @@ class CheckDetailsControllerSpec extends SpecBase {
           val userAnswers = emptyUserAnswers.set(IsReplacingLeadTrusteePage, true).success.value
 
           when(mockMapper.mapToLeadTrusteeOrganisation(any())).thenReturn(Some(leadTrustee))
-          when(mockTrustConnector.demoteLeadTrustee(any(), any())(any(), any()))
+          when(mockTrustConnector.demoteLeadTrustee(any(), any())(using any(), any()))
             .thenReturn(Future.successful(HttpResponse(INTERNAL_SERVER_ERROR, "")))
 
           val application = applicationBuilder(userAnswers = Some(userAnswers))

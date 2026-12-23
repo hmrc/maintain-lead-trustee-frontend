@@ -16,7 +16,7 @@
 
 package controllers.trustee.organisation
 
-import controllers.actions._
+import controllers.actions.*
 import forms.BusinessNameFormProvider
 import models.Mode
 import navigation.Navigator
@@ -39,7 +39,7 @@ class NameController @Inject() (
   formProvider: BusinessNameFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: NameView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[String] = formProvider.withPrefix("trustee.organisation.name")

@@ -16,7 +16,7 @@
 
 package controllers.leadtrustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.leadtrustee.actions.NameRequiredAction
 import forms.EmailAddressFormProvider
 import javax.inject.Inject
@@ -39,7 +39,7 @@ class EmailAddressController @Inject() (
   formProvider: EmailAddressFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: EmailAddressView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider.withPrefix("leadtrustee.individual.emailAddress")

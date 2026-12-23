@@ -17,18 +17,18 @@
 package controllers
 
 import controllers.actions.StandardActionSets
-import controllers.leadtrustee.individual.{routes => ltiRts}
-import controllers.leadtrustee.organisation.{routes => ltoRts}
+import controllers.leadtrustee.individual.routes as ltiRts
+import controllers.leadtrustee.organisation.routes as ltoRts
 import forms.ReplaceLeadTrusteeFormProvider
 import handlers.ErrorHandler
-import mapping.extractors.leadtrustee._
-import models._
+import mapping.extractors.leadtrustee.*
+import models.*
 import models.requests.DataRequest
 import pages.leadtrustee.IsReplacingLeadTrusteePage
 import play.api.Logging
 import play.api.data.Form
 import play.api.i18n.{I18nSupport, MessagesApi}
-import play.api.mvc._
+import play.api.mvc.*
 import repositories.PlaybackRepository
 import services.TrustService
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
@@ -50,7 +50,7 @@ class ReplacingLeadTrusteeController @Inject() (
   errorHandler: ErrorHandler,
   individualTrusteeToLeadTrusteeExtractor: IndividualTrusteeToLeadTrusteeExtractor,
   organisationTrusteeToLeadTrusteeExtractor: OrganisationTrusteeToLeadTrusteeExtractor
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val messageKeyPrefix: String = "replacingLeadTrustee"
@@ -138,7 +138,7 @@ class ReplacingLeadTrusteeController @Inject() (
         RadioOption(s"$messageKeyPrefix.$index", s"$index", name)
       }
 
-  private def getLeadTrusteeName(leadTrustee: Option[LeadTrustee])(implicit request: DataRequest[AnyContent]): String =
+  private def getLeadTrusteeName(leadTrustee: Option[LeadTrustee])(using request: DataRequest[AnyContent]): String =
     leadTrustee match {
       case Some(individual: LeadTrusteeIndividual)     => individual.name.displayName
       case Some(organisation: LeadTrusteeOrganisation) => organisation.name
@@ -151,14 +151,13 @@ class ReplacingLeadTrusteeController @Inject() (
       _              <- playbackRepository.set(updatedAnswers)
     } yield Redirect(redirectUrl)
 
-  private def recovery(implicit request: DataRequest[AnyContent]): PartialFunction[Throwable, Future[Result]] = {
-    case e =>
-      logger.error(
-        s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: ${request.userAnswers.identifier}]" +
-          s" Problem getting trustees: ${e.getMessage}"
-      )
+  private def recovery(using request: DataRequest[AnyContent]): PartialFunction[Throwable, Future[Result]] = { case e =>
+    logger.error(
+      s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: ${request.userAnswers.identifier}]" +
+        s" Problem getting trustees: ${e.getMessage}"
+    )
 
-      errorHandler.internalServerErrorTemplate.map(html => InternalServerError(html))
+    errorHandler.internalServerErrorTemplate.map(html => InternalServerError(html))
   }
 
 }

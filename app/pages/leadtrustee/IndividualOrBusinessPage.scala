@@ -16,7 +16,7 @@
 
 package pages.leadtrustee
 
-import models.IndividualOrBusiness._
+import models.IndividualOrBusiness.*
 import models.{IndividualOrBusiness, UserAnswers}
 import pages.QuestionPage
 import play.api.libs.json.JsPath

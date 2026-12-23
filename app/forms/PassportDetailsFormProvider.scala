@@ -68,7 +68,7 @@ class PassportDetailsFormProvider @Inject() (config: FrontendAppConfig) extends 
           )
         )
       )
-    )(Passport.apply)(Passport.unapply)
+    )(Passport.apply)(value => Some(Tuple.fromProductTyped(value)))
   )
 
 }

@@ -40,7 +40,7 @@ class LeadTrusteeOrTrusteeController @Inject() (
   formProvider: TrusteeTypeFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: LeadTrusteeOrTrusteeView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[TrusteeType] = formProvider.withPrefix("leadTrusteeOrTrustee")

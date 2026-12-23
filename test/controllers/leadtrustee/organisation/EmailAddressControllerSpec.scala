@@ -25,7 +25,7 @@ import org.mockito.Mockito.when
 import pages.leadtrustee.organisation.{EmailAddressPage, NamePage}
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import views.html.leadtrustee.organisation.EmailAddressView
 
@@ -60,7 +60,7 @@ class EmailAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, name)(request, messages).toString
+        view(form, name)(using request, messages).toString
 
       application.stop()
     }
@@ -80,7 +80,7 @@ class EmailAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill("e@answer.com"), name)(request, messages).toString
+        view(form.fill("e@answer.com"), name)(using request, messages).toString
 
       application.stop()
     }
@@ -124,7 +124,7 @@ class EmailAddressControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, name)(request, messages).toString
+        view(boundForm, name)(using request, messages).toString
 
       application.stop()
     }

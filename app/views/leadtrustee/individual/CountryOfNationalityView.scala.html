@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.leadtrustee.individual.routes._
+@import controllers.leadtrustee.individual.routes.*
 @import utils.InputOption
 @import views.html.components.{ErrorSummary, InputSelect, SubmitButton}
 
@@ -26,7 +26,7 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_], name: String, countryOptions: Seq[InputOption])(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?], name: String, countryOptions: Seq[InputOption])(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("leadtrustee.individual.countryOfNationality.title")}",

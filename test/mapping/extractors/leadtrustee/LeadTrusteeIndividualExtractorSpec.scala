@@ -20,9 +20,9 @@ import base.SpecBase
 import models.BpMatchStatus.FullyMatched
 import models.Constants.GB
 import models.IndividualOrBusiness.Individual
-import models._
+import models.*
 import pages.leadtrustee.IndividualOrBusinessPage
-import pages.leadtrustee.individual._
+import pages.leadtrustee.individual.*
 
 import java.time.LocalDate
 

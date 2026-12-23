@@ -16,7 +16,7 @@
 
 package controllers.leadtrustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.leadtrustee.actions.{LeadTrusteeNameRequest, NameRequiredAction}
 import forms.YesNoFormProvider
 import navigation.Navigator
@@ -40,12 +40,12 @@ class UkCitizenController @Inject() (
   formProvider: YesNoFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: UkCitizenView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[Boolean] = formProvider.withPrefix("leadtrustee.individual.ukCitizen")
 
-  private def isLeadTrusteeMatched(implicit request: LeadTrusteeNameRequest[_]) =
+  private def isLeadTrusteeMatched(using request: LeadTrusteeNameRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched
 
   def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>

@@ -38,7 +38,7 @@ class IndividualOrBusinessController @Inject() (
   formProvider: IndividualOrBusinessFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: IndividualOrBusinessView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider.withPrefix("trustee.individualOrBusiness")

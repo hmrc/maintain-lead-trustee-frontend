@@ -16,7 +16,7 @@
 
 package controllers.trustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.trustee.actions.{NameRequiredAction, TrusteeNameRequest}
 import models.Mode
 import play.api.i18n.{I18nSupport, MessagesApi}
@@ -32,7 +32,7 @@ class PassportOrIdCardDetailsController @Inject() (
   val controllerComponents: MessagesControllerComponents
 )() extends FrontendBaseController with I18nSupport {
 
-  private def route()(implicit request: TrusteeNameRequest[AnyContent]) =
+  private def route()(using request: TrusteeNameRequest[AnyContent]) =
     request.userAnswers.get(IndexPage) match {
       case Some(index) =>
         Redirect(amend.routes.CheckDetailsController.onPageLoadUpdated(index))

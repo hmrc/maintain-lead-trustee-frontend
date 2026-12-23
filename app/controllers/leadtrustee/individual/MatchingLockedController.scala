@@ -20,7 +20,7 @@ import controllers.actions.StandardActionSets
 import controllers.leadtrustee.actions.NameRequiredAction
 import pages.leadtrustee.individual.UkCitizenPage
 import play.api.i18n.I18nSupport
-import play.api.mvc._
+import play.api.mvc.*
 import repositories.PlaybackRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.leadtrustee.individual.MatchingLockedView
@@ -34,7 +34,7 @@ class MatchingLockedController @Inject() (
   view: MatchingLockedView,
   nameRequiredAction: NameRequiredAction,
   standardActionSets: StandardActionSets
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private def actions() =

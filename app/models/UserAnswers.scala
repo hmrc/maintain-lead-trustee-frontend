@@ -20,9 +20,9 @@ import models.BpMatchStatus.FullyMatched
 import pages.leadtrustee.individual.{BpMatchStatusPage, NationalInsuranceNumberPage}
 
 import java.time.{LocalDate, LocalDateTime}
-import play.api.libs.json._
+import play.api.libs.json.*
 import queries.{Gettable, Settable}
-import play.api.libs.functional.syntax._
+import play.api.libs.functional.syntax.*
 
 import scala.util.{Failure, Success, Try}
 
@@ -41,13 +41,13 @@ final case class UserAnswers(
   def isLeadTrusteeMatched: Boolean =
     this.get(BpMatchStatusPage).contains(FullyMatched) && this.get(NationalInsuranceNumberPage).isDefined
 
-  def get[A](page: Gettable[A])(implicit rds: Reads[A]): Option[A] =
+  def get[A](page: Gettable[A])(using rds: Reads[A]): Option[A] =
     Reads.at(page.path).reads(data) match {
       case JsSuccess(value, _) => Some(value)
       case JsError(_)          => None
     }
 
-  def set[A](page: Settable[A], value: Option[A])(implicit writes: Writes[A]): Try[UserAnswers] =
+  def set[A](page: Settable[A], value: Option[A])(using writes: Writes[A]): Try[UserAnswers] =
     value match {
       case Some(v) => setValue(page, v)
       case None    =>
@@ -55,9 +55,9 @@ final case class UserAnswers(
         page.cleanup(value, updatedAnswers)
     }
 
-  def set[A](page: Settable[A], value: A)(implicit writes: Writes[A]): Try[UserAnswers] = setValue(page, value)
+  def set[A](page: Settable[A], value: A)(using writes: Writes[A]): Try[UserAnswers] = setValue(page, value)
 
-  private def setValue[A](page: Settable[A], value: A)(implicit writes: Writes[A]): Try[UserAnswers] = {
+  private def setValue[A](page: Settable[A], value: A)(using writes: Writes[A]): Try[UserAnswers] = {
     val updatedData = data.setObject(page.path, Json.toJson(value)) match {
       case JsSuccess(jsValue, _) =>
         Success(jsValue)
@@ -108,7 +108,7 @@ object UserAnswers {
       (__ \ "updatedAt").read(MongoDateTimeFormats.localDateTimeRead) and
       (__ \ "isTaxable").readWithDefault[Boolean](true) and
       (__ \ "isUnderlyingData5mld").readWithDefault[Boolean](false)
-  )(UserAnswers.apply _)
+  )(UserAnswers.apply)
 
   implicit lazy val writes: OWrites[UserAnswers] = (
     (__ \ "internalId").write[String] and
@@ -120,6 +120,6 @@ object UserAnswers {
       (__ \ "updatedAt").write(MongoDateTimeFormats.localDateTimeWrite) and
       (__ \ "isTaxable").write[Boolean] and
       (__ \ "isUnderlyingData5mld").write[Boolean]
-  )(unlift(UserAnswers.unapply))
+  )((value: UserAnswers) => Tuple.fromProductTyped(value))
 
 }

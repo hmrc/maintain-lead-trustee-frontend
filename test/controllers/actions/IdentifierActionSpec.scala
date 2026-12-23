@@ -24,9 +24,9 @@ import org.mockito.Mockito.when
 import play.api.Application
 import play.api.mvc.Results.Redirect
 import play.api.mvc.{Action, AnyContent, Results}
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.{AuthenticationService, FakeAuthenticationService}
-import uk.gov.hmrc.auth.core._
+import uk.gov.hmrc.auth.core.*
 import uk.gov.hmrc.auth.core.retrieve.{Retrieval, ~}
 
 import scala.concurrent.Future
@@ -78,7 +78,7 @@ class IdentifierActionSpec extends SpecBase {
           .thenReturn(authRetrievals(AffinityGroup.Agent, noEnrollment))
 
         val mockAuthService = Mockito.mock(classOf[AuthenticationService])
-        when(mockAuthService.authenticateAgent()(any()))
+        when(mockAuthService.authenticateAgent()(using any()))
           .thenReturn(Future.successful(Left(Redirect("test-redirect-url"))))
 
         val action = actionToTest(application, mockAuthService)

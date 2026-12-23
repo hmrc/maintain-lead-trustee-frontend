@@ -16,7 +16,7 @@
 
 package controllers.trustee.organisation
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.trustee.actions.NameRequiredAction
 import forms.YesNoFormProvider
 import models.Mode
@@ -42,7 +42,7 @@ class UtrYesNoController @Inject() (
   formProvider: YesNoFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: UtrYesNoView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[Boolean] = formProvider.withPrefix("trustee.organisation.utrYesNo")

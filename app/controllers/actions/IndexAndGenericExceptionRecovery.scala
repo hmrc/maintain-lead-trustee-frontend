@@ -38,7 +38,7 @@ trait IndexAndGenericExceptionRecovery {
     index: Int,
     identifier: String,
     callingMethod: String
-  )(implicit
+  )(using
     hc: HeaderCarrier,
     ec: ExecutionContext,
     request: RequestHeader
@@ -58,7 +58,7 @@ trait IndexAndGenericExceptionRecovery {
 
   private def classNameAndMethod(method: String) = s"[$className][$method]"
 
-  private def logStart(identifier: String, callingMethod: String)(implicit hc: HeaderCarrier): String =
+  private def logStart(identifier: String, callingMethod: String)(using hc: HeaderCarrier): String =
     s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: $identifier] ${classNameAndMethod(callingMethod)}"
 
 }

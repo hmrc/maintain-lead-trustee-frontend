@@ -23,7 +23,7 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{reset, verify, when}
 import pages.leadtrustee.individual.{NamePage, NationalInsuranceNumberPage}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.leadtrustee.individual.MatchingLockedView
 
 import scala.concurrent.Future
@@ -60,7 +60,7 @@ class MatchingLockedControllerSpec extends SpecBase {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(name.displayFullName)(request, messages).toString
+            view(name.displayFullName)(using request, messages).toString
 
           application.stop()
         }

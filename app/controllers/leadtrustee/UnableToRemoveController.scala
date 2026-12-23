@@ -33,7 +33,7 @@ class UnableToRemoveController @Inject() (
   view: UnableToRemoveView,
   service: TrustService,
   standardActionSets: StandardActionSets
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   def onPageLoad: Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>

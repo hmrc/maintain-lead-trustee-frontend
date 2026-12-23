@@ -23,7 +23,7 @@ import models.{
 import play.api.i18n.Messages
 import viewmodels.addAnother.{AddRow, TrusteeRows}
 
-class AddATrusteeViewHelper(trustees: AllTrustees)(implicit messages: Messages) {
+class AddATrusteeViewHelper(trustees: AllTrustees)(using messages: Messages) {
 
   private def render(trustee: (Trustee, Int)): AddRow =
     trustee match {

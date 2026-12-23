@@ -68,7 +68,7 @@ class IdCardDetailsFormProvider @Inject() (config: FrontendAppConfig) extends Ma
           )
         )
       )
-    )(IdCard.apply)(IdCard.unapply)
+    )(IdCard.apply)(value => Some(Tuple.fromProductTyped(value)))
   )
 
 }

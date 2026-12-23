@@ -19,9 +19,9 @@ package navigation
 import base.SpecBase
 import controllers.routes.IndexController
 import generators.Generators
-import models.TrusteeType._
+import models.TrusteeType.*
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages._
+import pages.*
 
 class NavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Generators {
 
@@ -30,8 +30,8 @@ class NavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Generato
   "Navigator" when {
 
     "navigating individual lead trustee change journey" when {
-      import controllers.leadtrustee.individual.routes._
-      import pages.leadtrustee.individual._
+      import controllers.leadtrustee.individual.routes.*
+      import pages.leadtrustee.individual.*
 
       "navigating away from the trustee name question should go to the Do you know Date of birth question" in {
         val value1 = DateOfBirthController.onPageLoad()

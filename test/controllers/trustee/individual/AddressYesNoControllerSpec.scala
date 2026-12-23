@@ -27,7 +27,7 @@ import pages.trustee.individual.{AddressYesNoPage, NamePage}
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import views.html.trustee.individual.AddressYesNoView
 
@@ -61,7 +61,7 @@ class AddressYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, NormalMode, trusteeName)(request, messages).toString
+        view(form, NormalMode, trusteeName)(using request, messages).toString
 
       application.stop()
     }
@@ -81,7 +81,7 @@ class AddressYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), NormalMode, trusteeName)(request, messages).toString
+        view(form.fill(true), NormalMode, trusteeName)(using request, messages).toString
 
       application.stop()
     }
@@ -90,7 +90,7 @@ class AddressYesNoControllerSpec extends SpecBase {
 
       val mockPlaybackRepository = Mockito.mock(classOf[PlaybackRepository])
 
-      when(mockPlaybackRepository.set(any())) thenReturn Future.successful(true)
+      when(mockPlaybackRepository.set(any())).thenReturn(Future.successful(true))
 
       val application =
         applicationBuilder(userAnswers = Some(userAnswers))
@@ -129,7 +129,7 @@ class AddressYesNoControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, NormalMode, trusteeName)(request, messages).toString
+        view(boundForm, NormalMode, trusteeName)(using request, messages).toString
 
       application.stop()
     }

@@ -16,15 +16,15 @@
 
 package controllers.trustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.trustee.actions.NameRequiredAction
 import forms.YesNoDontKnowFormProvider
 import models.{Mode, YesNoDontKnow}
 import navigation.Navigator
 import pages.trustee.individual.MentalCapacityYesNoPage
 import play.api.data.Form
-import play.api.i18n._
-import play.api.mvc._
+import play.api.i18n.*
+import play.api.mvc.*
 import repositories.PlaybackRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.trustee.individual.MentalCapacityYesNoView
@@ -40,7 +40,7 @@ class MentalCapacityYesNoController @Inject() (
   nameAction: NameRequiredAction,
   formProvider: YesNoDontKnowFormProvider,
   view: MentalCapacityYesNoView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[YesNoDontKnow] = formProvider.withPrefix("trustee.individual.mentalCapacityYesNo")

@@ -14,18 +14,19 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.govukfrontend.views.html.components.implicits._
-@import utils.DateErrorFormatter._
+@import uk.gov.hmrc.govukfrontend.views.html.components.implicits.*
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.errorsummary.{ErrorSummary as ErrorSummaryViewModel}
+@import utils.DateErrorFormatter.*
 @import viewmodels.RadioOption
 
 @this(
     govUkErrorSummary: GovukErrorSummary
 )
 
-@(errors: Seq[FormError], radioOptions: Seq[RadioOption] = Nil)(implicit messages: Messages)
+@(errors: Seq[FormError], radioOptions: Seq[RadioOption] = Nil)(using messages: Messages)
 
 @if(errors.nonEmpty) {
-    @govUkErrorSummary(ErrorSummary(
+    @govUkErrorSummary(ErrorSummaryViewModel(
         errorList = errors
             .map(err => err.copy(key = errorHref(err, radioOptions), args = formatArgs(err.args)))
             .asTextErrorLinks,

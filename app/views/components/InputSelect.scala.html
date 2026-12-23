@@ -32,7 +32,7 @@
     formGroupClasses: Set[String] = Set.empty,
     labelClasses: Set[String] = Set("govuk-label--l"),
     selectAttribute: Map[String, String] = Map.empty
-)(implicit messages: Messages)
+)(using messages: Messages)
 
 @govukSelect(Select(
     id = field.id,

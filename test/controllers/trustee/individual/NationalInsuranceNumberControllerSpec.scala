@@ -20,7 +20,7 @@ import base.SpecBase
 import forms.NationalInsuranceNumberFormProvider
 import models.{Name, NormalMode}
 import navigation.Navigator
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{reset, verify, when}
 import org.mockito.Mockito
 import org.scalatest.BeforeAndAfterEach
@@ -29,7 +29,7 @@ import pages.trustee.individual.{NamePage, NationalInsuranceNumberPage}
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustServiceImpl
 import views.html.trustee.individual.NationalInsuranceNumberView
 
@@ -50,7 +50,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
 
   override def beforeEach(): Unit = {
     reset(mockTrustsService)
-    when(mockTrustsService.getIndividualNinos(any(), any(), any())(any(), any()))
+    when(mockTrustsService.getIndividualNinos(any(), any(), any())(using any(), any()))
       .thenReturn(Future.successful(Nil))
   }
 
@@ -75,9 +75,9 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, NormalMode, trusteeName.displayName)(request, messages).toString
+          view(form, NormalMode, trusteeName.displayName)(using request, messages).toString
 
-        verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(true))(any(), any())
+        verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(true))(using any(), any())
 
         application.stop()
       }
@@ -105,9 +105,9 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, NormalMode, trusteeName.displayName)(request, messages).toString
+          view(form, NormalMode, trusteeName.displayName)(using request, messages).toString
 
-        verify(mockTrustsService).getIndividualNinos(any(), eqTo(Some(index)), eqTo(false))(any(), any())
+        verify(mockTrustsService).getIndividualNinos(any(), eqTo(Some(index)), eqTo(false))(using any(), any())
 
         application.stop()
       }
@@ -136,7 +136,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill("answer"), NormalMode, trusteeName.displayName)(request, messages).toString
+        view(form.fill("answer"), NormalMode, trusteeName.displayName)(using request, messages).toString
 
       application.stop()
     }
@@ -160,7 +160,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-        verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(true))(any(), any())
+        verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(true))(using any(), any())
 
         application.stop()
       }
@@ -184,7 +184,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
         status(result) mustEqual SEE_OTHER
         redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-        verify(mockTrustsService).getIndividualNinos(any(), eqTo(Some(index)), eqTo(false))(any(), any())
+        verify(mockTrustsService).getIndividualNinos(any(), eqTo(Some(index)), eqTo(false))(using any(), any())
 
         application.stop()
       }
@@ -210,7 +210,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, NormalMode, trusteeName.displayName)(request, messages).toString
+        view(boundForm, NormalMode, trusteeName.displayName)(using request, messages).toString
 
       application.stop()
     }

@@ -19,7 +19,7 @@ package controllers.leadtrustee.organisation
 import base.SpecBase
 import pages.leadtrustee.organisation.NamePage
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.leadtrustee.organisation.NeedToAnswerQuestionsView
 
 class NeedToAnswerQuestionsControllerSpec extends SpecBase {
@@ -42,7 +42,7 @@ class NeedToAnswerQuestionsControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(leadTrustee)(request, messages).toString
+        view(leadTrustee)(using request, messages).toString
 
       application.stop()
     }

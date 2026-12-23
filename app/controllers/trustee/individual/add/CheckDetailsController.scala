@@ -18,7 +18,7 @@ package controllers.trustee.individual.add
 
 import config.FrontendAppConfig
 import connectors.TrustConnector
-import controllers.actions._
+import controllers.actions.*
 import controllers.trustee.actions.NameRequiredAction
 import handlers.ErrorHandler
 import mapping.mappers.TrusteeMappers
@@ -44,7 +44,7 @@ class CheckDetailsController @Inject() (
   trustConnector: TrustConnector,
   val appConfig: FrontendAppConfig,
   errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { implicit request =>

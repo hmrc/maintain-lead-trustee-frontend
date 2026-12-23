@@ -16,7 +16,7 @@
 
 package repositories
 
-import org.mongodb.scala.MongoCollection
+import org.mongodb.scala.{MongoCollection, ObservableFuture, documentToUntypedDocument}
 import org.mongodb.scala.model.{IndexModel, IndexOptions, Indexes}
 import org.scalatest.Assertion
 import org.scalatest.matchers.must.Matchers
@@ -24,18 +24,18 @@ import org.scalatest.matchers.must.Matchers
 import java.util.concurrent.TimeUnit
 import scala.concurrent.duration.{Duration, DurationInt, FiniteDuration}
 import scala.concurrent.{Await, ExecutionContext, Future}
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
 trait BaseMongoIndexSpec extends Matchers {
   implicit val ec: ExecutionContext = scala.concurrent.ExecutionContext.global
 
   implicit val defaultTimeout: FiniteDuration = 5.seconds
 
-  def await[A](future: Future[A])(implicit timeout: Duration): A = Await.result(future, timeout)
+  def await[A](future: Future[A])(using timeout: Duration): A = Await.result(future, timeout)
 
   implicit protected val ordering: Ordering[IndexModel] = Ordering.by((i: IndexModel) => i.toString)
 
-  protected def getIndexes(collection: MongoCollection[_]): Seq[IndexModel] =
+  protected def getIndexes(collection: MongoCollection[?]): Seq[IndexModel] =
     await(
       collection
         .listIndexes()
@@ -46,7 +46,7 @@ trait BaseMongoIndexSpec extends Matchers {
           val isUnique    = document.getBoolean("unique", false)
           val sorting     =
             document.get("key").map(_.asDocument().values().asScala.head.asInt32().getValue.toString).getOrElse("1")
-          val indexes     = if (sorting == "1") Indexes.ascending(indexFields: _*) else Indexes.descending(indexFields: _*)
+          val indexes     = if (sorting == "1") Indexes.ascending(indexFields*) else Indexes.descending(indexFields*)
           val options     = IndexOptions().name(name).unique(isUnique)
           if (document.containsKey("expireAfterSeconds")) {
             val ttlSeconds = document.getInteger("expireAfterSeconds").longValue()

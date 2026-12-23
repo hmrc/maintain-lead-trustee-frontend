@@ -20,7 +20,7 @@
     addToList: AddToList
 )
 
-@(rows: TrusteeRows)(implicit messages: Messages)
+@(rows: TrusteeRows)(using messages: Messages)
 
 @if(rows.size > 1) {
     <p class="govuk-body" id="p--allTrusteesSameResponsibilities">@messages("addATrustee.allTrustees.p")</p>

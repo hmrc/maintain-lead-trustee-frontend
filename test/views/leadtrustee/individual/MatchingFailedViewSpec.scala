@@ -33,7 +33,7 @@ class MatchingFailedViewSpec extends ViewBehaviours {
       val numberOfFailedAttempts: Int = 2
 
       def applyView: HtmlFormat.Appendable =
-        view.apply(numberOfFailedAttempts, frontendAppConfig.maxMatchingAttempts - numberOfFailedAttempts)(
+        view.apply(numberOfFailedAttempts, frontendAppConfig.maxMatchingAttempts - numberOfFailedAttempts)(using
           fakeRequest,
           messages
         )
@@ -62,7 +62,7 @@ class MatchingFailedViewSpec extends ViewBehaviours {
       val numberOfFailedAttempts: Int = 1
 
       def applyView: HtmlFormat.Appendable =
-        view.apply(numberOfFailedAttempts, frontendAppConfig.maxMatchingAttempts - numberOfFailedAttempts)(
+        view.apply(numberOfFailedAttempts, frontendAppConfig.maxMatchingAttempts - numberOfFailedAttempts)(using
           fakeRequest,
           messages
         )

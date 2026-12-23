@@ -17,16 +17,16 @@
 package models
 
 import java.time.LocalDate
-import play.api.libs.json._
-import play.api.libs.functional.syntax._
+import play.api.libs.json.*
+import play.api.libs.functional.syntax.*
 
 sealed trait LeadTrustee
 
 object LeadTrustee {
 
   implicit val writes: Writes[LeadTrustee] = Writes[LeadTrustee] {
-    case lti: LeadTrusteeIndividual   => Json.toJson(lti)(LeadTrusteeIndividual.writes)
-    case lto: LeadTrusteeOrganisation => Json.toJson(lto)(LeadTrusteeOrganisation.writes)
+    case lti: LeadTrusteeIndividual   => Json.toJson(lti)(using LeadTrusteeIndividual.writes)
+    case lto: LeadTrusteeOrganisation => Json.toJson(lto)(using LeadTrusteeOrganisation.writes)
   }
 
   implicit val reads: Reads[LeadTrustee] = Reads { (data: JsValue) =>
@@ -68,7 +68,7 @@ object LeadTrusteeIndividual {
       (__ \ Symbol("identification") \ Symbol("address")).read[Address] and
       (__ \ Symbol("countryOfResidence")).readNullable[String] and
       (__ \ Symbol("nationality")).readNullable[String]
-  )(LeadTrusteeIndividual.apply _)
+  )(LeadTrusteeIndividual.apply)
 
   implicit val writes: Writes[LeadTrusteeIndividual] = (
     (__ \ Symbol("bpMatchStatus")).writeNullable[BpMatchStatus] and
@@ -80,7 +80,7 @@ object LeadTrusteeIndividual {
       (__ \ Symbol("identification") \ Symbol("address")).write[Address] and
       (__ \ Symbol("countryOfResidence")).writeNullable[String] and
       (__ \ Symbol("nationality")).writeNullable[String]
-  )(unlift(LeadTrusteeIndividual.unapply))
+  )((value: LeadTrusteeIndividual) => Tuple.fromProductTyped(value))
 
 }
 
@@ -102,7 +102,7 @@ object LeadTrusteeOrganisation {
       (__ \ Symbol("identification") \ Symbol("utr")).readNullable[String] and
       (__ \ Symbol("identification") \ Symbol("address")).read[Address] and
       (__ \ Symbol("countryOfResidence")).readNullable[String]
-  )(LeadTrusteeOrganisation.apply _)
+  )(LeadTrusteeOrganisation.apply)
 
   implicit val writes: Writes[LeadTrusteeOrganisation] = (
     (__ \ Symbol("name")).write[String] and
@@ -111,6 +111,6 @@ object LeadTrusteeOrganisation {
       (__ \ Symbol("identification") \ Symbol("utr")).writeNullable[String] and
       (__ \ Symbol("identification") \ Symbol("address")).write[Address] and
       (__ \ Symbol("countryOfResidence")).writeNullable[String]
-  )(unlift(LeadTrusteeOrganisation.unapply))
+  )((value: LeadTrusteeOrganisation) => Tuple.fromProductTyped(value))
 
 }

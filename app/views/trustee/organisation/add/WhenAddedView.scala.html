@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.trustee.organisation.add.routes._
+@import controllers.trustee.organisation.add.routes.*
 @import views.html.components.{ErrorSummary, InputDate, SubmitButton}
 
 @this(
@@ -25,7 +25,7 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_], trusteeName: String)(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?], trusteeName: String)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("trustee.whenAdded.title")}",
