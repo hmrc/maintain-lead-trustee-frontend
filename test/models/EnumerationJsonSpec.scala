@@ -18,18 +18,26 @@ package models
 
 import org.scalatest.matchers.must.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import play.api.libs.json.{JsString, JsSuccess}
+import play.api.libs.json.{JsString, JsSuccess, Json}
 
 class EnumerationJsonSpec extends AnyWordSpec with Matchers {
 
+  "Enumerable JSON instances" must {
+    "resolve from the model companion and round-trip each value" in
+      IndividualOrBusiness.values.foreach { value =>
+        val json = Json.toJson(value)
+        json mustEqual JsString(value.toString)
+        Json.fromJson[IndividualOrBusiness](json) mustEqual JsSuccess(value)
+      }
+  }
+
   "DetailsType JSON format" must {
-    "round-trip each enumeration name" in {
+    "round-trip each enumeration name" in
       DetailsType.values.foreach { value =>
         val json = JsString(value.toString)
         DetailsType.formats.writes(value) mustEqual json
         DetailsType.formats.reads(json) mustEqual JsSuccess(value)
       }
-    }
   }
 
   "TaskStatus JSON writer" must {
@@ -38,4 +46,5 @@ class EnumerationJsonSpec extends AnyWordSpec with Matchers {
       TaskStatus.writes.writes(TaskStatus.InProgress) mustEqual JsString("in-progress")
     }
   }
+
 }

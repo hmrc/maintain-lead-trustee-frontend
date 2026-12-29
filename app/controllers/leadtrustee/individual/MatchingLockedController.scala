@@ -40,11 +40,12 @@ class MatchingLockedController @Inject() (
   private def actions() =
     standardActionSets.identifiedUserWithData andThen nameRequiredAction
 
-  def onPageLoad(): Action[AnyContent] = actions() { implicit request =>
+  def onPageLoad(): Action[AnyContent] = actions() { request =>
+    given currentRequest: request.type = request
     Ok(view(request.leadTrusteeName))
   }
 
-  def continue(): Action[AnyContent] = actions().async { implicit request =>
+  def continue(): Action[AnyContent] = actions().async { request =>
     for {
       ninoYesNoSet <- Future.fromTry(request.userAnswers.set(UkCitizenPage, false))
       _            <- playbackRepository.set(ninoYesNoSet)

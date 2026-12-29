@@ -61,7 +61,8 @@ class CheckDetailsController @Inject() (
   private def logInfo(using request: DataRequest[AnyContent]): String =
     s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: ${request.userAnswers.identifier}]"
 
-  def onPageLoad(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onPageLoad(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     trustService
       .getTrustee(request.userAnswers.identifier, index)
       .flatMap {
@@ -81,7 +82,7 @@ class CheckDetailsController @Inject() (
   }
 
   def onPageLoadUpdated(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    implicit request =>
+    request =>
       renderTrustee(request.userAnswers, index, request.trusteeName)(using request.request)
   }
 
@@ -98,7 +99,8 @@ class CheckDetailsController @Inject() (
     Ok(view(section, index))
   }
 
-  def onSubmit(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onSubmit(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     mapper.mapToTrusteeIndividual(request.userAnswers) match {
       case Some(t) =>
         amendTrustee(request.userAnswers, t, index)

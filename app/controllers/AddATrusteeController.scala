@@ -58,7 +58,8 @@ class AddATrusteeController @Inject() (
 
   private val yesNoForm: Form[Boolean] = yesNoFormProvider.withPrefix("addATrusteeYesNo")
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     trust
       .getAllTrustees(request.userAnswers.identifier)
       .map {
@@ -85,7 +86,8 @@ class AddATrusteeController @Inject() (
       }
   }
 
-  def submitOne(): Action[AnyContent] = standardActionSets.identifiedUserWithData { implicit request =>
+  def submitOne(): Action[AnyContent] = standardActionSets.identifiedUserWithData { request =>
+    given currentRequest: request.type = request
     yesNoForm
       .bindFromRequest()
       .fold(
@@ -99,7 +101,8 @@ class AddATrusteeController @Inject() (
       )
   }
 
-  def submitAnother(): Action[AnyContent] = standardActionSets.identifiedUserWithData.async { implicit request =>
+  def submitAnother(): Action[AnyContent] = standardActionSets.identifiedUserWithData.async { request =>
+    given currentRequest: request.type = request
     trust.getAllTrustees(request.userAnswers.identifier).flatMap { trustees =>
       addAnotherForm
         .bindFromRequest()
@@ -134,7 +137,8 @@ class AddATrusteeController @Inject() (
     }
   }
 
-  def submitComplete(): Action[AnyContent] = standardActionSets.identifiedUserWithData.async { implicit request =>
+  def submitComplete(): Action[AnyContent] = standardActionSets.identifiedUserWithData.async { request =>
+    given currentRequest: request.type = request
     for {
       _ <- trustStoreConnector.updateTaskStatus(request.userAnswers.identifier, Completed)
     } yield Redirect(appConfig.maintainATrustOverview)

@@ -48,7 +48,8 @@ class NameController @Inject() (
   private def isLeadTrusteeMatched(using request: DataRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { implicit request =>
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { request =>
+    given currentRequest: request.type = request
     val preparedForm = request.userAnswers.get(NamePage) match {
       case None        => form
       case Some(value) => form.fill(value)
@@ -57,7 +58,8 @@ class NameController @Inject() (
     Ok(view(preparedForm, isLeadTrusteeMatched))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

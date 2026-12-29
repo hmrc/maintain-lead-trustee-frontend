@@ -49,7 +49,8 @@ class UtrController @Inject() (
     formProvider.apply("leadtrustee.organisation.utr", request.userAnswers.identifier, utrs)
 
   def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async {
-    implicit request =>
+    request =>
+      given currentRequest: request.type = request
       trustsService.getBusinessUtrs(
         request.userAnswers.identifier,
         request.userAnswers.get(IndexPage),
@@ -64,7 +65,8 @@ class UtrController @Inject() (
       }
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     trustsService.getBusinessUtrs(
       request.userAnswers.identifier,
       request.userAnswers.get(IndexPage),

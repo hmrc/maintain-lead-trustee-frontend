@@ -27,12 +27,12 @@ object DetailsType extends Enumeration {
   val Combined: Value            = Value("combined")
   val CombinedProvisional: Value = Value("combined-provisional")
 
-  implicit val enumerable: Enumerable[DetailsType] =
-    Enumerable(values.toSeq.map(v => v.toString -> v): _*)
+  given enumerable: Enumerable[DetailsType] =
+    Enumerable(values.toSeq.map(v => v.toString -> v)*)
 
-  implicit val reads: Reads[Value]    = Reads.enumNameReads(DetailsType)
-  implicit val writes: Writes[Value]  = Writes.enumNameWrites[DetailsType.type]
-  implicit val formats: Format[Value] = Format.apply(reads, writes)
+  given reads: Reads[Value]    = Reads.enumNameReads(DetailsType)
+  given writes: Writes[Value]  = Writes.enumNameWrites[DetailsType.type]
+  given formats: Format[Value] = Format.apply(reads, writes)
 
   implicit class DetailsTypeValue(detailsType: Value) {
     def isProvisional: Boolean = detailsType != Combined

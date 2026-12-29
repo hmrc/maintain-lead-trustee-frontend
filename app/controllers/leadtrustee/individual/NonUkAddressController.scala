@@ -46,7 +46,8 @@ class NonUkAddressController @Inject() (
 
   val form = formProvider()
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { request =>
+    given currentRequest: request.type = request
     val preparedForm = request.userAnswers.get(NonUkAddressPage) match {
       case None        => form
       case Some(value) => form.fill(value)
@@ -55,7 +56,8 @@ class NonUkAddressController @Inject() (
     Ok(view(preparedForm, countryOptions.options(), request.leadTrusteeName))
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

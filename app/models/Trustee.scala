@@ -40,12 +40,12 @@ sealed trait Trustee {
 
 object Trustee {
 
-  implicit val writes: Writes[Trustee] = Writes[Trustee] {
+  given writes: Writes[Trustee] = Writes[Trustee] {
     case trustee: TrusteeIndividual   => Json.toJson(trustee)(using TrusteeIndividual.writes)
     case trustee: TrusteeOrganisation => Json.toJson(trustee)(using TrusteeOrganisation.formats)
   }
 
-  implicit val reads: Reads[Trustee] = Reads { (data: JsValue) =>
+  given reads: Reads[Trustee] = Reads { (data: JsValue) =>
     val allErrors: Either[collection.Seq[(JsPath, collection.Seq[JsonValidationError])], Trustee] = for {
       indErrs <- (data \ INDIVIDUAL_TRUSTEE).validate[TrusteeIndividual].asEither.left
       orgErrs <- (data \ BUSINESS_TRUSTEE).validate[TrusteeOrganisation].asEither.left
@@ -98,7 +98,7 @@ object TrusteeIndividual {
       .recoverWith(_ => JsSuccess(None))
   )
 
-  implicit val reads: Reads[TrusteeIndividual] = (
+  given reads: Reads[TrusteeIndividual] = (
     (__ \ Symbol("name")).read[Name] and
       (__ \ Symbol("dateOfBirth")).readNullable[LocalDate] and
       (__ \ Symbol("phoneNumber")).readNullable[String] and
@@ -111,7 +111,7 @@ object TrusteeIndividual {
       (__ \ "provisional").read[Boolean]
   )(TrusteeIndividual.apply)
 
-  implicit val writes: Writes[TrusteeIndividual] = (
+  given writes: Writes[TrusteeIndividual] = (
     (__ \ Symbol("name")).write[Name] and
       (__ \ Symbol("dateOfBirth")).writeNullable[LocalDate] and
       (__ \ Symbol("phoneNumber")).writeNullable[String] and
@@ -119,7 +119,7 @@ object TrusteeIndividual {
       (__ \ Symbol("identification") \ Symbol("address")).writeNullable[Address] and
       (__ \ Symbol("countryOfResidence")).writeNullable[String] and
       (__ \ Symbol("nationality")).writeNullable[String] and
-      (__ \ Symbol("legallyIncapable")).writeNullable[YesNoDontKnow](legallyIncapableWrites) and
+      (__ \ Symbol("legallyIncapable")).writeNullable[YesNoDontKnow](using legallyIncapableWrites) and
       (__ \ "entityStart").write[LocalDate] and
       (__ \ "provisional").write[Boolean]
   )((value: TrusteeIndividual) => Tuple.fromProductTyped(value))
@@ -140,11 +140,11 @@ case class TrusteeOrganisation(
 }
 
 object TrusteeOrganisation {
-  implicit val formats: Format[TrusteeOrganisation] = Json.format[TrusteeOrganisation]
+  given formats: Format[TrusteeOrganisation] = Json.format[TrusteeOrganisation]
 }
 
 case class TrustIdentificationOrgType(safeId: Option[String], utr: Option[String], address: Option[Address])
 
 object TrustIdentificationOrgType {
-  implicit val formats: Format[TrustIdentificationOrgType] = Json.format[TrustIdentificationOrgType]
+  given formats: Format[TrustIdentificationOrgType] = Json.format[TrustIdentificationOrgType]
 }

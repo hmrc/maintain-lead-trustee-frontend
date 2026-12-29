@@ -29,5 +29,5 @@ case class IdMatchRequest(id: String, nino: String, surname: String, forename: S
 }
 
 object IdMatchRequest {
-  implicit val formats: Format[IdMatchRequest] = Json.format[IdMatchRequest]
+  given formats: Format[IdMatchRequest] = Json.format[IdMatchRequest]
 }

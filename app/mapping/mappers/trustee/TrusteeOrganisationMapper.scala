@@ -35,7 +35,7 @@ class TrusteeOrganisationMapper extends TrusteeMapper[TrusteeOrganisation] {
       readCountryOfResidence and
       WhenAddedPage.path.read[LocalDate] and
       Reads(_ => JsSuccess(true))
-  )(TrusteeOrganisation.apply _)
+  )(TrusteeOrganisation.apply)
 
   private def readIdentification: Reads[Option[TrustIdentificationOrgType]] = (
     Reads(_ => JsSuccess(None)) and

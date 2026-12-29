@@ -44,4 +44,5 @@ class MapperSpec extends AnyWordSpec with Matchers {
       mapper.map(answers.copy(data = Json.obj("name" -> 123))) mustBe None
     }
   }
+
 }

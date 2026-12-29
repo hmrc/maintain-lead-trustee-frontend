@@ -48,7 +48,8 @@ class LiveInTheUkYesNoController @Inject() (
   private val form: Form[Boolean] = formProvider.withPrefix("trustee.individual.liveInTheUkYesNo")
 
   def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    implicit request =>
+    request =>
+      given currentRequest: request.type = request
       val preparedForm = request.userAnswers.get(LiveInTheUkYesNoPage) match {
         case None        => form
         case Some(value) => form.fill(value)
@@ -58,7 +59,8 @@ class LiveInTheUkYesNoController @Inject() (
   }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+    standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+      given currentRequest: request.type = request
       form
         .bindFromRequest()
         .fold(

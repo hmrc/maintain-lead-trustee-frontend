@@ -47,13 +47,15 @@ class CheckDetailsController @Inject() (
 )(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { implicit request =>
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    given currentRequest: request.type = request
     val section: AnswerSection =
       printHelper.printIndividualTrustee(request.userAnswers, adding = true, request.trusteeName)
     Ok(view(section))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+    given currentRequest: request.type = request
     trustConnector.getTrustees(request.userAnswers.identifier).flatMap { data =>
       val mapperDetails = mapper.mapToTrusteeIndividual(request.userAnswers)
       mapperDetails match {

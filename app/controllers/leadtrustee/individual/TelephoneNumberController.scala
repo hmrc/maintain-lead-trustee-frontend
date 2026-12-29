@@ -44,7 +44,8 @@ class TelephoneNumberController @Inject() (
 
   val form = formProvider.withPrefix("leadtrustee.individual.telephoneNumber")
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { request =>
+    given currentRequest: request.type = request
     val preparedForm = request.userAnswers.get(TelephoneNumberPage) match {
       case None        => form
       case Some(value) => form.fill(value)
@@ -53,7 +54,8 @@ class TelephoneNumberController @Inject() (
     Ok(view(preparedForm, request.leadTrusteeName))
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

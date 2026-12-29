@@ -36,7 +36,8 @@ class UnableToRemoveController @Inject() (
 )(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
-  def onPageLoad: Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onPageLoad: Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     service.getLeadTrustee(request.userAnswers.identifier) map {
       case Some(lt) =>
         lt match {

@@ -46,7 +46,8 @@ class MentalCapacityYesNoController @Inject() (
   private val form: Form[YesNoDontKnow] = formProvider.withPrefix("trustee.individual.mentalCapacityYesNo")
 
   def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    implicit request =>
+    request =>
+      given currentRequest: request.type = request
       val preparedForm = request.userAnswers.get(MentalCapacityYesNoPage) match {
         case None        => form
         case Some(value) => form.fill(value)
@@ -56,7 +57,8 @@ class MentalCapacityYesNoController @Inject() (
   }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+    standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+      given currentRequest: request.type = request
       form
         .bindFromRequest()
         .fold(

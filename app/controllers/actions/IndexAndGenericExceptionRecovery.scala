@@ -27,7 +27,7 @@ import views.html.OutOfBoundsPageNotFoundView
 import scala.concurrent.{ExecutionContext, Future}
 
 trait IndexAndGenericExceptionRecovery {
-  self: FrontendBaseController with I18nSupport with Logging =>
+  self: FrontendBaseController & I18nSupport & Logging =>
 
   protected val errorHandler: ErrorHandler
   protected def outOfBoundsView: OutOfBoundsPageNotFoundView

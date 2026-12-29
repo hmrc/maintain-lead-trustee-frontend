@@ -59,4 +59,5 @@ class CaseClassFormMappingSpec extends FormSpec {
       checkRoundTrip(form, UkAddress("First line", "Second line", Some("Third line"), Some("Fourth line"), "AB1 2CD"))
     }
   }
+
 }

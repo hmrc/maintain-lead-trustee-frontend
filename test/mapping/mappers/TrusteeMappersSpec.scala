@@ -37,8 +37,10 @@ class TrusteeMappersSpec extends AnyWordSpec with Matchers {
     val organisationMapper     = mock(classOf[TrusteeOrganisationMapper])
     val leadIndividualMapper   = mock(classOf[LeadTrusteeIndividualMapper])
     val leadOrganisationMapper = mock(classOf[LeadTrusteeOrganisationMapper])
+
     val mappers                =
       new TrusteeMappers(individualMapper, organisationMapper, leadIndividualMapper, leadOrganisationMapper)
+
   }
 
   "TrusteeMappers" must {
@@ -90,4 +92,5 @@ class TrusteeMappersSpec extends AnyWordSpec with Matchers {
       verify(fixture.leadOrganisationMapper, times(2)).map(answers)
     }
   }
+
 }

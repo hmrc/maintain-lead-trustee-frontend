@@ -58,7 +58,8 @@ class CheckDetailsController @Inject() (
   private def logInfo(using request: DataRequest[AnyContent]): String =
     s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: ${request.userAnswers.identifier}]"
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     connector.getLeadTrustee(request.userAnswers.identifier).flatMap {
       case org: LeadTrusteeOrganisation =>
         val answers: Try[UserAnswers] = extractor.extractLeadTrusteeOrganisation(request.userAnswers, org)
@@ -76,7 +77,7 @@ class CheckDetailsController @Inject() (
   }
 
   def onPageLoadUpdated(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    implicit request => renderLeadTrustee(request.userAnswers, request.leadTrusteeName)(using request.request)
+    request => renderLeadTrustee(request.userAnswers, request.leadTrusteeName)(using request.request)
   }
 
   private def renderLeadTrustee(userAnswers: UserAnswers, name: String)(using
@@ -90,7 +91,8 @@ class CheckDetailsController @Inject() (
     Ok(view(section))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     val userAnswers = request.userAnswers
     val identifier  = userAnswers.identifier
     mapper.mapToLeadTrusteeOrganisation(userAnswers) match {

@@ -32,27 +32,29 @@ class LeadTrusteeExtractorSpec extends PageBehaviours {
     "provide empty identification pages by default" in {
       val defaultExtractor = new LeadTrusteeOrganisationExtractor
 
-      defaultExtractor.ninoYesNoPage mustBe a[EmptyPage[?]]
-      defaultExtractor.ninoPage mustBe a[EmptyPage[?]]
+      defaultExtractor.ninoYesNoPage               mustBe a[EmptyPage[?]]
+      defaultExtractor.ninoPage                    mustBe a[EmptyPage[?]]
       defaultExtractor.passportOrIdCardDetailsPage mustBe a[EmptyPage[?]]
     }
 
     "extract a national insurance number and remove passport details" in {
       val answers = emptyUserAnswers
         .set(PassportOrIdCardDetailsPage, CombinedPassportOrIdCard("FR", "old", date))
-        .success.value
+        .success
+        .value
       val result  = extractor.extractIndIdentification(Some(NationalInsuranceNumber("AB123456C")), answers).success.value
 
-      result.get(UkCitizenPage) mustBe Some(true)
+      result.get(UkCitizenPage)               mustBe Some(true)
       result.get(NationalInsuranceNumberPage) mustBe Some("AB123456C")
       result.get(PassportOrIdCardDetailsPage) mustBe None
     }
 
     "convert a passport to combined details and remove a previous national insurance number" in {
       val answers = emptyUserAnswers.set(NationalInsuranceNumberPage, "AB123456C").success.value
-      val result  = extractor.extractIndIdentification(Some(Passport("FR", "passport-number", date)), answers).success.value
+      val result  =
+        extractor.extractIndIdentification(Some(Passport("FR", "passport-number", date)), answers).success.value
 
-      result.get(UkCitizenPage) mustBe Some(false)
+      result.get(UkCitizenPage)               mustBe Some(false)
       result.get(NationalInsuranceNumberPage) mustBe None
       result.get(PassportOrIdCardDetailsPage) mustBe
         Some(CombinedPassportOrIdCard("FR", "passport-number", date, DetailsType.Passport))
@@ -62,7 +64,7 @@ class LeadTrusteeExtractorSpec extends PageBehaviours {
       val answers = emptyUserAnswers.set(NationalInsuranceNumberPage, "AB123456C").success.value
       val result  = extractor.extractIndIdentification(Some(IdCard("DE", "card-number", date)), answers).success.value
 
-      result.get(UkCitizenPage) mustBe Some(false)
+      result.get(UkCitizenPage)               mustBe Some(false)
       result.get(NationalInsuranceNumberPage) mustBe None
       result.get(PassportOrIdCardDetailsPage) mustBe
         Some(CombinedPassportOrIdCard("DE", "card-number", date, DetailsType.IdCard))
@@ -72,7 +74,7 @@ class LeadTrusteeExtractorSpec extends PageBehaviours {
       val details = CombinedPassportOrIdCard("FR", "combined-number", date)
       val result  = extractor.extractIndIdentification(Some(details), emptyUserAnswers).success.value
 
-      result.get(UkCitizenPage) mustBe Some(false)
+      result.get(UkCitizenPage)               mustBe Some(false)
       result.get(PassportOrIdCardDetailsPage) mustBe Some(details)
     }
 
@@ -80,9 +82,10 @@ class LeadTrusteeExtractorSpec extends PageBehaviours {
       val answers = emptyUserAnswers.set(NationalInsuranceNumberPage, "AB123456C").success.value
       val result  = extractor.extractIndIdentification(None, answers).success.value
 
-      result.get(UkCitizenPage) mustBe Some(false)
+      result.get(UkCitizenPage)               mustBe Some(false)
       result.get(NationalInsuranceNumberPage) mustBe None
       result.get(PassportOrIdCardDetailsPage) mustBe None
     }
   }
+
 }

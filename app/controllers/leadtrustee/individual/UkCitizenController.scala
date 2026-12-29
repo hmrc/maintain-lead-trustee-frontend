@@ -48,7 +48,8 @@ class UkCitizenController @Inject() (
   private def isLeadTrusteeMatched(using request: LeadTrusteeNameRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { request =>
+    given currentRequest: request.type = request
     val preparedForm = request.userAnswers.get(UkCitizenPage) match {
       case None        => form
       case Some(value) => form.fill(value)
@@ -57,7 +58,8 @@ class UkCitizenController @Inject() (
     Ok(view(preparedForm, request.leadTrusteeName, isLeadTrusteeMatched))
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

@@ -51,7 +51,8 @@ class DateOfBirthController @Inject() (
   private def isLeadTrusteeMatched(using request: LeadTrusteeNameRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { request =>
+    given currentRequest: request.type = request
     val preparedForm = request.userAnswers.get(DateOfBirthPage) match {
       case None        => form
       case Some(value) => form.fill(value)
@@ -60,7 +61,8 @@ class DateOfBirthController @Inject() (
     Ok(view(preparedForm, request.leadTrusteeName, isLeadTrusteeMatched))
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

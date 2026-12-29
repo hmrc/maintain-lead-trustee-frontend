@@ -98,26 +98,26 @@ final case class UserAnswers(
 
 object UserAnswers {
 
-  implicit lazy val reads: Reads[UserAnswers] = (
+  given reads: Reads[UserAnswers] = (
     (__ \ "internalId").read[String] and
       ((__ \ "utr").read[String] or (__ \ "identifier").read[String]) and
       (__ \ "sessionId").read[String] and
       (__ \ "newId").read[String] and
       (__ \ "whenTrustSetup").read[LocalDate] and
       (__ \ "data").read[JsObject] and
-      (__ \ "updatedAt").read(MongoDateTimeFormats.localDateTimeRead) and
+      (__ \ "updatedAt").read(using MongoDateTimeFormats.localDateTimeRead) and
       (__ \ "isTaxable").readWithDefault[Boolean](true) and
       (__ \ "isUnderlyingData5mld").readWithDefault[Boolean](false)
   )(UserAnswers.apply)
 
-  implicit lazy val writes: OWrites[UserAnswers] = (
+  given writes: OWrites[UserAnswers] = (
     (__ \ "internalId").write[String] and
       (__ \ "utr").write[String] and
       (__ \ "sessionId").write[String] and
       (__ \ "newId").write[String] and
       (__ \ "whenTrustSetup").write[LocalDate] and
       (__ \ "data").write[JsObject] and
-      (__ \ "updatedAt").write(MongoDateTimeFormats.localDateTimeWrite) and
+      (__ \ "updatedAt").write(using MongoDateTimeFormats.localDateTimeWrite) and
       (__ \ "isTaxable").write[Boolean] and
       (__ \ "isUnderlyingData5mld").write[Boolean]
   )((value: UserAnswers) => Tuple.fromProductTyped(value))

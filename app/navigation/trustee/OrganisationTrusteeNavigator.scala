@@ -34,7 +34,7 @@ object OrganisationTrusteeNavigator extends TrusteeNavigator {
 
   private def linearNavigation(mode: Mode): PartialFunction[Page, UserAnswers => Call] = {
     case NamePage                         => ua => navigateAwayFromNamePage(mode, ua)
-    case UtrPage                          => ua => rts.CountryOfResidenceYesNoController.onPageLoad(mode)
+    case UtrPage                          => _ => rts.CountryOfResidenceYesNoController.onPageLoad(mode)
     case CountryOfResidencePage           => ua => navigateAwayFromResidencePages(mode, ua)
     case UkAddressPage | NonUkAddressPage => ua => navigateToStartDateOrCheckDetails(mode, ua)
     case WhenAddedPage                    => _ => addRts.CheckDetailsController.onPageLoad()

@@ -50,7 +50,8 @@ class PassportOrIdCardController @Inject() (
   private val form: Form[CombinedPassportOrIdCard] =
     formProvider.withPrefix("leadtrustee.individual.passportOrIdCardDetails")
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { request =>
+    given currentRequest: request.type = request
     val preparedForm = request.userAnswers.get(PassportOrIdCardDetailsPage) match {
       case None        => form
       case Some(value) => form.fill(value)
@@ -59,7 +60,8 @@ class PassportOrIdCardController @Inject() (
     Ok(view(preparedForm, request.leadTrusteeName, countryOptions.options()))
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

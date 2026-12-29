@@ -24,12 +24,12 @@ sealed trait LeadTrustee
 
 object LeadTrustee {
 
-  implicit val writes: Writes[LeadTrustee] = Writes[LeadTrustee] {
+  given writes: Writes[LeadTrustee] = Writes[LeadTrustee] {
     case lti: LeadTrusteeIndividual   => Json.toJson(lti)(using LeadTrusteeIndividual.writes)
     case lto: LeadTrusteeOrganisation => Json.toJson(lto)(using LeadTrusteeOrganisation.writes)
   }
 
-  implicit val reads: Reads[LeadTrustee] = Reads { (data: JsValue) =>
+  given reads: Reads[LeadTrustee] = Reads { (data: JsValue) =>
     val allErrors: Either[collection.Seq[(JsPath, collection.Seq[JsonValidationError])], LeadTrustee] = for {
       indErrs <- data.validate[LeadTrusteeIndividual].asEither.left
       orgErrs <- data.validate[LeadTrusteeOrganisation].asEither.left
@@ -58,7 +58,7 @@ case class LeadTrusteeIndividual(
 
 object LeadTrusteeIndividual {
 
-  implicit val reads: Reads[LeadTrusteeIndividual] = (
+  given reads: Reads[LeadTrusteeIndividual] = (
     (__ \ Symbol("bpMatchStatus")).readNullable[BpMatchStatus] and
       (__ \ Symbol("name")).read[Name] and
       (__ \ Symbol("dateOfBirth")).read[LocalDate] and
@@ -70,7 +70,7 @@ object LeadTrusteeIndividual {
       (__ \ Symbol("nationality")).readNullable[String]
   )(LeadTrusteeIndividual.apply)
 
-  implicit val writes: Writes[LeadTrusteeIndividual] = (
+  given writes: Writes[LeadTrusteeIndividual] = (
     (__ \ Symbol("bpMatchStatus")).writeNullable[BpMatchStatus] and
       (__ \ Symbol("name")).write[Name] and
       (__ \ Symbol("dateOfBirth")).write[LocalDate] and
@@ -95,7 +95,7 @@ case class LeadTrusteeOrganisation(
 
 object LeadTrusteeOrganisation {
 
-  implicit val reads: Reads[LeadTrusteeOrganisation] = (
+  given reads: Reads[LeadTrusteeOrganisation] = (
     (__ \ Symbol("name")).read[String] and
       (__ \ Symbol("phoneNumber")).read[String] and
       (__ \ Symbol("email")).readNullable[String] and
@@ -104,7 +104,7 @@ object LeadTrusteeOrganisation {
       (__ \ Symbol("countryOfResidence")).readNullable[String]
   )(LeadTrusteeOrganisation.apply)
 
-  implicit val writes: Writes[LeadTrusteeOrganisation] = (
+  given writes: Writes[LeadTrusteeOrganisation] = (
     (__ \ Symbol("name")).write[String] and
       (__ \ Symbol("phoneNumber")).write[String] and
       (__ \ Symbol("email")).writeNullable[String] and

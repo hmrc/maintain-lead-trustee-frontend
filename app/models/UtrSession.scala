@@ -24,25 +24,25 @@ final case class UtrSession(internalId: String, utr: String, updatedAt: LocalDat
 
 object UtrSession {
 
-  implicit lazy val reads: Reads[UtrSession] = {
+  given reads: Reads[UtrSession] = {
 
     import play.api.libs.functional.syntax.*
 
     (
       (__ \ "internalId").read[String] and
         (__ \ "utr").read[String] and
-        (__ \ "updatedAt").read(MongoDateTimeFormats.localDateTimeRead)
+        (__ \ "updatedAt").read(using MongoDateTimeFormats.localDateTimeRead)
     )(UtrSession.apply)
   }
 
-  implicit lazy val writes: OWrites[UtrSession] = {
+  given writes: OWrites[UtrSession] = {
 
     import play.api.libs.functional.syntax.*
 
     (
       (__ \ "internalId").write[String] and
         (__ \ "utr").write[String] and
-        (__ \ "updatedAt").write(MongoDateTimeFormats.localDateTimeWrite)
+        (__ \ "updatedAt").write(using MongoDateTimeFormats.localDateTimeWrite)
     )((value: UtrSession) => Tuple.fromProductTyped(value))
   }
 

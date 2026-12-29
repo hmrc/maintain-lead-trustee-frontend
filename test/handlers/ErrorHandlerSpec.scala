@@ -42,7 +42,8 @@ class ErrorHandlerSpec extends SpecBase {
       val expected = notFoundView()(using request, requestMessages)
 
       result.toString mustBe expected.toString
-      result.toString must include(requestMessages("pageNotFound.heading"))
+      result.toString   must include(requestMessages("pageNotFound.heading"))
     }
   }
+
 }

@@ -44,7 +44,7 @@ trait UserAnswersGenerator extends TryValues {
       arbitrary[(DateOfBirthPage.type, JsValue)] ::
       Nil
 
-  implicit lazy val arbitraryUserData: Arbitrary[UserAnswers] = {
+  given arbitraryUserData: Arbitrary[UserAnswers] = {
 
     import models.*
 

@@ -41,7 +41,8 @@ class RegisteredInUkYesNoController @Inject() (
 )(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { implicit request =>
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { request =>
+    given currentRequest: request.type = request
     val form: Form[Boolean] = formProvider.withPrefix("leadtrustee.organisation.registeredInUkYesNo")
 
     val preparedForm = request.userAnswers.get(RegisteredInUkYesNoPage) match {
@@ -52,7 +53,8 @@ class RegisteredInUkYesNoController @Inject() (
     Ok(view(preparedForm))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     val form: Form[Boolean] = formProvider.withPrefix("leadtrustee.organisation.registeredInUkYesNo")
 
     form

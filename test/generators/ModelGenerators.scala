@@ -36,7 +36,7 @@ trait ModelGenerators {
     }
   }
 
-  implicit lazy val arbitraryIdCard: Arbitrary[IdCard] =
+  given arbitraryIdCard: Arbitrary[IdCard] =
     Arbitrary {
       for {
         number  <- arbitrary[String]
@@ -45,7 +45,7 @@ trait ModelGenerators {
       } yield IdCard(country, number, expiry)
     }
 
-  implicit lazy val arbitraryPassport: Arbitrary[Passport] =
+  given arbitraryPassport: Arbitrary[Passport] =
     Arbitrary {
       for {
         number  <- arbitrary[String]
@@ -54,7 +54,7 @@ trait ModelGenerators {
       } yield Passport(country, number, expiry)
     }
 
-  implicit lazy val arbitraryCombinedPassportOrIdCard: Arbitrary[CombinedPassportOrIdCard] =
+  given arbitraryCombinedPassportOrIdCard: Arbitrary[CombinedPassportOrIdCard] =
     Arbitrary {
       for {
         number  <- arbitrary[String]
@@ -63,14 +63,14 @@ trait ModelGenerators {
       } yield CombinedPassportOrIdCard(country, number, expiry)
     }
 
-  implicit lazy val arbitraryNationalInsuranceNumber: Arbitrary[NationalInsuranceNumber] =
+  given arbitraryNationalInsuranceNumber: Arbitrary[NationalInsuranceNumber] =
     Arbitrary {
       for {
         number <- arbitrary[String]
       } yield NationalInsuranceNumber(number)
     }
 
-  implicit lazy val arbitraryUkAddress: Arbitrary[UkAddress] =
+  given arbitraryUkAddress: Arbitrary[UkAddress] =
     Arbitrary {
       for {
         line1    <- arbitrary[String]
@@ -81,7 +81,7 @@ trait ModelGenerators {
       } yield UkAddress(line1, line2, line3, line4, postcode)
     }
 
-  implicit lazy val arbitraryNonUkAddress: Arbitrary[NonUkAddress] =
+  given arbitraryNonUkAddress: Arbitrary[NonUkAddress] =
     Arbitrary {
       for {
         line1   <- arbitrary[String]
@@ -91,7 +91,7 @@ trait ModelGenerators {
       } yield NonUkAddress(line1, line2, line3, country)
     }
 
-  implicit lazy val arbitraryAddress: Arbitrary[Address] =
+  given arbitraryAddress: Arbitrary[Address] =
     Arbitrary(
       Gen.oneOf(
         arbitraryUkAddress.arbitrary,
@@ -99,7 +99,7 @@ trait ModelGenerators {
       )
     )
 
-  implicit lazy val arbitraryName: Arbitrary[Name] =
+  given arbitraryName: Arbitrary[Name] =
     Arbitrary {
       for {
         firstName  <- arbitrary[String]
@@ -108,7 +108,7 @@ trait ModelGenerators {
       } yield Name(firstName, middleName, lastName)
     }
 
-  implicit lazy val arbitraryIndividualIdentification: Arbitrary[IndividualIdentification] =
+  given arbitraryIndividualIdentification: Arbitrary[IndividualIdentification] =
     Arbitrary {
       Gen
         .oneOf(
@@ -122,7 +122,7 @@ trait ModelGenerators {
         }
     }
 
-  implicit lazy val arbitraryLeadTrusteeIndividual: Arbitrary[LeadTrusteeIndividual] =
+  given arbitraryLeadTrusteeIndividual: Arbitrary[LeadTrusteeIndividual] =
     Arbitrary {
       for {
         bpMatchStatus <- arbitrary[Option[BpMatchStatus]]
@@ -135,7 +135,7 @@ trait ModelGenerators {
       } yield LeadTrusteeIndividual(bpMatchStatus, name, dob, phone, email, id, address)
     }
 
-  implicit lazy val arbitraryLeadTrusteeOrganisation: Arbitrary[LeadTrusteeOrganisation] =
+  given arbitraryLeadTrusteeOrganisation: Arbitrary[LeadTrusteeOrganisation] =
     Arbitrary {
       for {
         name    <- arbitrary[String]
@@ -146,7 +146,7 @@ trait ModelGenerators {
       } yield LeadTrusteeOrganisation(name, phone, email, utr, address)
     }
 
-  implicit lazy val arbitraryTrusteeIndividual: Arbitrary[TrusteeIndividual] =
+  given arbitraryTrusteeIndividual: Arbitrary[TrusteeIndividual] =
     Arbitrary {
       for {
         name               <- arbitrary[Name]
@@ -173,22 +173,22 @@ trait ModelGenerators {
       )
     }
 
-  implicit lazy val arbitraryLocalDate: Arbitrary[LocalDate] =
+  given arbitraryLocalDate: Arbitrary[LocalDate] =
     Arbitrary {
       Gen.const(LocalDate.of(2010, 10, 10))
     }
 
-  implicit lazy val arbitraryBpMatchStatus: Arbitrary[BpMatchStatus] =
+  given arbitraryBpMatchStatus: Arbitrary[BpMatchStatus] =
     Arbitrary {
       Gen.oneOf(Seq(FullyMatched, Unmatched, NoMatchAttempted, FailedToMatch))
     }
 
-  implicit lazy val arbitraryYesNoDontKnow: Arbitrary[YesNoDontKnow] =
+  given arbitraryYesNoDontKnow: Arbitrary[YesNoDontKnow] =
     Arbitrary {
       Gen.oneOf(YesNoDontKnow.values)
     }
 
-  implicit lazy val arbitraryDetailsType: Arbitrary[DetailsType] = Arbitrary {
+  given arbitraryDetailsType: Arbitrary[DetailsType] = Arbitrary {
     Gen.oneOf(DetailsType.values)
   }
 

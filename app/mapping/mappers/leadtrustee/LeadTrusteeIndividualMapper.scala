@@ -43,7 +43,7 @@ class LeadTrusteeIndividualMapper extends LeadTrusteeMapper[LeadTrusteeIndividua
       readAddress and
       readCountryOfResidence and
       readCountryOfResidenceOrNationality(CountryOfNationalityInTheUkYesNoPage, CountryOfNationalityPage)
-  )(LeadTrusteeIndividual.apply _)
+  )(LeadTrusteeIndividual.apply)
 
   override def ukAddressYesNoPage: QuestionPage[Boolean]    = LiveInTheUkYesNoPage
   override def ukAddressPage: QuestionPage[UkAddress]       = UkAddressPage

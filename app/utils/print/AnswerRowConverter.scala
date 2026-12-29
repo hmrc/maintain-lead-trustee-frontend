@@ -146,7 +146,7 @@ class AnswerRowConverter @Inject() (checkAnswersFormatters: CheckAnswersFormatte
       canEdit: Boolean = true
     )(using messages: Messages, rds: Reads[T]): Option[AnswerRow] = {
       val format = (x: T) => checkAnswersFormatters.formatEnum(enumPrefix, x)
-      question(query, labelKey, format, changeUrl)
+      question(query, labelKey, format, changeUrl, canEdit)
     }
 
     private def question[T](

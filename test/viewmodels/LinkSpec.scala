@@ -38,4 +38,5 @@ class LinkSpec extends AnyWordSpec with Matchers {
       Link("View details", "/first").cssText mustBe Link("View details", "/second").cssText
     }
   }
+
 }

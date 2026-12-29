@@ -44,7 +44,8 @@ class WhenRemovedController @Inject() (
 )(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging with IndexAndGenericExceptionRecovery {
 
-  def onPageLoad(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onPageLoad(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     trust
       .getTrustee(request.userAnswers.identifier, index)
       .map { trustee =>
@@ -62,7 +63,8 @@ class WhenRemovedController @Inject() (
       }
   }
 
-  def onSubmit(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onSubmit(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     trust
       .getTrustee(request.userAnswers.identifier, index)
       .flatMap { trustee =>

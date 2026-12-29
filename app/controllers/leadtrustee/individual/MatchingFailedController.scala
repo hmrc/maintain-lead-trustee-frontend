@@ -31,7 +31,7 @@ import scala.concurrent.ExecutionContext
 
 class MatchingFailedController @Inject() (
   val controllerComponents: MessagesControllerComponents,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  val frontendAppConfig: FrontendAppConfig,
   standardActionSets: StandardActionSets,
   view: MatchingFailedView,
   errorHandler: ErrorHandler,
@@ -42,7 +42,8 @@ class MatchingFailedController @Inject() (
   private def actions() =
     standardActionSets.verifiedForUtr
 
-  def onPageLoad(): Action[AnyContent] = actions().async { implicit request =>
+  def onPageLoad(): Action[AnyContent] = actions().async { request =>
+    given currentRequest: request.type = request
     service.failedAttempts(request.userAnswers.identifier) map {
       case x if x < frontendAppConfig.maxMatchingAttempts =>
         Ok(view(x, frontendAppConfig.maxMatchingAttempts - x))

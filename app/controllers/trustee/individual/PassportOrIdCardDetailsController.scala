@@ -25,6 +25,8 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import javax.inject.Inject
 import pages.trustee.individual.amend.IndexPage
 
+import scala.annotation.unused
+
 class PassportOrIdCardDetailsController @Inject() (
   override val messagesApi: MessagesApi,
   standardActionSets: StandardActionSets,
@@ -40,13 +42,15 @@ class PassportOrIdCardDetailsController @Inject() (
         Redirect(controllers.routes.SessionExpiredController.onPageLoad)
     }
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) {
-    implicit request =>
+  def onPageLoad(@unused mode: Mode): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) {
+    request =>
+      given currentRequest: request.type = request
       route()
   }
 
-  def onSubmit(mode: Mode): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) {
-    implicit request =>
+  def onSubmit(@unused mode: Mode): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) {
+    request =>
+      given currentRequest: request.type = request
       route()
   }
 

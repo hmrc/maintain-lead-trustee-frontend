@@ -57,7 +57,8 @@ class ReplacingLeadTrusteeController @Inject() (
 
   private val form: Form[String] = formProvider.withPrefix(messageKeyPrefix)
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     trust
       .getAllTrustees(request.userAnswers.identifier)
       .map { case AllTrustees(leadTrustee, trustees) =>
@@ -69,7 +70,8 @@ class ReplacingLeadTrusteeController @Inject() (
       .recoverWith(recovery)
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     trust
       .getAllTrustees(request.userAnswers.identifier)
       .flatMap { case AllTrustees(leadTrustee, trustees) =>
@@ -142,7 +144,7 @@ class ReplacingLeadTrusteeController @Inject() (
     leadTrustee match {
       case Some(individual: LeadTrusteeIndividual)     => individual.name.displayName
       case Some(organisation: LeadTrusteeOrganisation) => organisation.name
-      case None                                        => request.messages(messagesApi)("leadTrusteeName.defaultText")
+      case None                                        => request.messages(using messagesApi)("leadTrusteeName.defaultText")
     }
 
   private def populateUserAnswersAndRedirect(extractedAnswers: Try[UserAnswers], redirectUrl: Call): Future[Result] =

@@ -41,7 +41,8 @@ class IndexController @Inject() (
     extends FrontendBaseController with I18nSupport with Logging {
 
   def onPageLoad(identifier: String): Action[AnyContent] =
-    (actions.auth andThen actions.saveSession(identifier) andThen actions.getData).async { implicit request =>
+    (actions.auth andThen actions.saveSession(identifier) andThen actions.getData).async { request =>
+      given currentRequest: request.type = request
       logger.info(
         s"[Session ID: ${utils.Session.id(hc)}][Identifier: $identifier]" +
           s" user has started to maintain trustees"

@@ -25,6 +25,7 @@ class TrusteeTypePageSpec extends PageBehaviours {
 
   private val leadTrusteeData = Json.obj("individual" -> Json.obj("name" -> "Lead"))
   private val trusteeData     = Json.obj("organisation" -> Json.obj("name" -> "Trustee"))
+
   private val initialData     = Json.obj(
     "trusteeType" -> "leadTrustee",
     "leadtrustee" -> leadTrusteeData,
@@ -34,7 +35,7 @@ class TrusteeTypePageSpec extends PageBehaviours {
 
   "TrusteeTypePage" must {
     "use the trustee type path" in {
-      TrusteeTypePage.path mustBe (JsPath \ "trusteeType")
+      TrusteeTypePage.path     mustBe (JsPath \ "trusteeType")
       TrusteeTypePage.toString mustBe "trusteeType"
     }
 
@@ -43,7 +44,7 @@ class TrusteeTypePageSpec extends PageBehaviours {
       val result  = answers.set(TrusteeTypePage, LeadTrustee).success.value
 
       result.get(TrusteeTypePage) mustBe Some(LeadTrustee)
-      result.data mustBe Json.obj(
+      result.data                 mustBe Json.obj(
         "trusteeType" -> "leadTrustee",
         "leadtrustee" -> leadTrusteeData,
         "other"       -> "unchanged"
@@ -55,7 +56,7 @@ class TrusteeTypePageSpec extends PageBehaviours {
       val result  = answers.set(TrusteeTypePage, Trustee).success.value
 
       result.get(TrusteeTypePage) mustBe Some(Trustee)
-      result.data mustBe Json.obj(
+      result.data                 mustBe Json.obj(
         "trusteeType" -> "trustee",
         "trustee"     -> trusteeData,
         "other"       -> "unchanged"
@@ -73,11 +74,12 @@ class TrusteeTypePageSpec extends PageBehaviours {
       val result  = answers.remove(TrusteeTypePage).success.value
 
       result.get(TrusteeTypePage) mustBe None
-      result.data mustBe Json.obj(
+      result.data                 mustBe Json.obj(
         "leadtrustee" -> leadTrusteeData,
         "trustee"     -> trusteeData,
         "other"       -> "unchanged"
       )
     }
   }
+
 }

@@ -49,7 +49,8 @@ class DateOfBirthController @Inject() (
   private def form: Form[LocalDate] = formProvider.withConfig("trustee.individual.dateOfBirth")
 
   def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    implicit request =>
+    request =>
+      given currentRequest: request.type = request
       val preparedForm = request.userAnswers.get(DateOfBirthPage) match {
         case None        => form
         case Some(value) => form.fill(value)
@@ -59,7 +60,8 @@ class DateOfBirthController @Inject() (
   }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+    standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+      given currentRequest: request.type = request
       form
         .bindFromRequest()
         .fold(

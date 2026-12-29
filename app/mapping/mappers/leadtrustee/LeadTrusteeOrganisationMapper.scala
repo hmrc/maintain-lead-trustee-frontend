@@ -31,7 +31,7 @@ class LeadTrusteeOrganisationMapper extends LeadTrusteeMapper[LeadTrusteeOrganis
       UtrPage.path.readNullable[String] and
       readAddress and
       readCountryOfResidence
-  )(LeadTrusteeOrganisation.apply _)
+  )(LeadTrusteeOrganisation.apply)
 
   override def ukAddressYesNoPage: QuestionPage[Boolean]    = AddressInTheUkYesNoPage
   override def ukAddressPage: QuestionPage[UkAddress]       = UkAddressPage

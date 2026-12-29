@@ -51,7 +51,8 @@ class UtrController @Inject() (
     formProvider.apply("trustee.organisation.utr", request.userAnswers.identifier, utrs)
 
   def onPageLoad(mode: Mode): Action[AnyContent] =
-    standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+    standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+      given currentRequest: request.type = request
       val index = request.userAnswers.get(IndexPage)
 
       trustsService.getBusinessUtrs(request.userAnswers.identifier, index, adding = index.isEmpty) map { utrs =>
@@ -65,7 +66,8 @@ class UtrController @Inject() (
     }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+    standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+      given currentRequest: request.type = request
       val index = request.userAnswers.get(IndexPage)
 
       trustsService.getBusinessUtrs(request.userAnswers.identifier, index, adding = index.isEmpty) flatMap { utrs =>

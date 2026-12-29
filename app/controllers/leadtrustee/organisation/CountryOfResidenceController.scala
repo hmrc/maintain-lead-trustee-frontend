@@ -47,7 +47,8 @@ class CountryOfResidenceController @Inject() (
 
   private val form: Form[String] = formProvider.withPrefix("leadtrustee.organisation.countryOfResidence")
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { implicit request =>
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    given currentRequest: request.type = request
     val preparedForm = request.userAnswers.get(CountryOfResidencePage) match {
       case None        => form
       case Some(value) => form.fill(value)
@@ -56,7 +57,8 @@ class CountryOfResidenceController @Inject() (
     Ok(view(preparedForm, countryOptions.options(), request.leadTrusteeName))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

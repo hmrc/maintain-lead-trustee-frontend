@@ -50,7 +50,8 @@ class RemoveTrusteeController @Inject() (
 
   private val form = formProvider.apply(messagesPrefix)
 
-  def onPageLoad(index: Int): Action[AnyContent] = standardActionSets.identifiedUserWithData.async { implicit request =>
+  def onPageLoad(index: Int): Action[AnyContent] = standardActionSets.identifiedUserWithData.async { request =>
+    given currentRequest: request.type = request
     trust
       .getTrustee(request.userAnswers.identifier, index)
       .map { trustee =>
@@ -65,7 +66,8 @@ class RemoveTrusteeController @Inject() (
       }
   }
 
-  def onSubmit(index: Int): Action[AnyContent] = standardActionSets.identifiedUserWithData.async { implicit request =>
+  def onSubmit(index: Int): Action[AnyContent] = standardActionSets.identifiedUserWithData.async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

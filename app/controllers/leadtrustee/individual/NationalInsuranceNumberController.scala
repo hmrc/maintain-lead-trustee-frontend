@@ -65,7 +65,8 @@ class NationalInsuranceNumberController @Inject() (
     request.userAnswers.isLeadTrusteeMatched
 
   def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async {
-    implicit request =>
+    request =>
+      given currentRequest: request.type = request
       trustsService.getIndividualNinos(
         request.userAnswers.identifier,
         index,
@@ -80,7 +81,8 @@ class NationalInsuranceNumberController @Inject() (
       }
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     trustsService.getIndividualNinos(
       request.userAnswers.identifier,
       index,

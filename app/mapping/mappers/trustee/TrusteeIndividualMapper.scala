@@ -38,7 +38,7 @@ class TrusteeIndividualMapper extends TrusteeMapper[TrusteeIndividual] {
       readMentalCapacity and
       WhenAddedPage.path.read[LocalDate] and
       Reads(_ => JsSuccess(true))
-  )(TrusteeIndividual.apply _)
+  )(TrusteeIndividual.apply)
 
   private def readIdentification: Reads[Option[IndividualIdentification]] =
     NationalInsuranceNumberYesNoPage.path.readNullable[Boolean].flatMap[Option[IndividualIdentification]] {

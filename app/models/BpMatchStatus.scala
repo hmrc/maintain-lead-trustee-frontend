@@ -32,7 +32,7 @@ object BpMatchStatus extends Enumerable.Implicits {
     FailedToMatch
   )
 
-  implicit val enumerable: Enumerable[BpMatchStatus] =
-    Enumerable(values.toSeq.map(v => v.toString -> v): _*)
+  given enumerable: Enumerable[BpMatchStatus] =
+    Enumerable(values.toSeq.map(v => v.toString -> v)*)
 
 }

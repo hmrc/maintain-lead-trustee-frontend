@@ -26,7 +26,7 @@ import play.api.libs.json.{JsValue, Json}
 trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
   this: Generators =>
 
-  implicit lazy val arbitraryTelephoneNumberUserAnswersEntry: Arbitrary[(TelephoneNumberPage.type, JsValue)] =
+  given arbitraryTelephoneNumberUserAnswersEntry: Arbitrary[(TelephoneNumberPage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[TelephoneNumberPage.type]
@@ -34,7 +34,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryEmailAddressYesNoUserAnswersEntry: Arbitrary[(EmailAddressYesNoPage.type, JsValue)] =
+  given arbitraryEmailAddressYesNoUserAnswersEntry: Arbitrary[(EmailAddressYesNoPage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[EmailAddressYesNoPage.type]
@@ -42,7 +42,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryEmailAddressUserAnswersEntry: Arbitrary[(EmailAddressPage.type, JsValue)] =
+  given arbitraryEmailAddressUserAnswersEntry: Arbitrary[(EmailAddressPage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[EmailAddressPage.type]
@@ -50,7 +50,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryUkCitizenUserAnswersEntry: Arbitrary[(UkCitizenPage.type, JsValue)] =
+  given arbitraryUkCitizenUserAnswersEntry: Arbitrary[(UkCitizenPage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[UkCitizenPage.type]
@@ -58,7 +58,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryUkAddressUserAnswersEntry: Arbitrary[(UkAddressPage.type, JsValue)] =
+  given arbitraryUkAddressUserAnswersEntry: Arbitrary[(UkAddressPage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[UkAddressPage.type]
@@ -66,7 +66,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryPassportDetailsUserAnswersEntry: Arbitrary[(PassportOrIdCardDetailsPage.type, JsValue)] =
+  given arbitraryPassportDetailsUserAnswersEntry: Arbitrary[(PassportOrIdCardDetailsPage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[PassportOrIdCardDetailsPage.type]
@@ -74,7 +74,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryNonUkAddressUserAnswersEntry: Arbitrary[(NonUkAddressPage.type, JsValue)] =
+  given arbitraryNonUkAddressUserAnswersEntry: Arbitrary[(NonUkAddressPage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[NonUkAddressPage.type]
@@ -82,8 +82,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryNationalInsuranceNumberUserAnswersEntry
-    : Arbitrary[(NationalInsuranceNumberPage.type, JsValue)] =
+  given arbitraryNationalInsuranceNumberUserAnswersEntry: Arbitrary[(NationalInsuranceNumberPage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[NationalInsuranceNumberPage.type]
@@ -91,7 +90,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryNameUserAnswersEntry: Arbitrary[(NamePage.type, JsValue)] =
+  given arbitraryNameUserAnswersEntry: Arbitrary[(NamePage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[NamePage.type]
@@ -99,7 +98,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryLiveInTheUkYesNoPageUserAnswersEntry: Arbitrary[(LiveInTheUkYesNoPage.type, JsValue)] =
+  given arbitraryLiveInTheUkYesNoPageUserAnswersEntry: Arbitrary[(LiveInTheUkYesNoPage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[LiveInTheUkYesNoPage.type]
@@ -107,7 +106,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryDateOfBirthUserAnswersEntry: Arbitrary[(DateOfBirthPage.type, JsValue)] =
+  given arbitraryDateOfBirthUserAnswersEntry: Arbitrary[(DateOfBirthPage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[DateOfBirthPage.type]

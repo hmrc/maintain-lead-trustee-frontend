@@ -48,7 +48,8 @@ class NationalInsuranceNumberYesNoController @Inject() (
   private val form: Form[Boolean] = formProvider.withPrefix("trustee.individual.nationalInsuranceNumberYesNo")
 
   def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    implicit request =>
+    request =>
+      given currentRequest: request.type = request
       val preparedForm = request.userAnswers.get(NationalInsuranceNumberYesNoPage) match {
         case None        => form
         case Some(value) => form.fill(value)
@@ -58,7 +59,8 @@ class NationalInsuranceNumberYesNoController @Inject() (
   }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+    standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+      given currentRequest: request.type = request
       form
         .bindFromRequest()
         .fold(

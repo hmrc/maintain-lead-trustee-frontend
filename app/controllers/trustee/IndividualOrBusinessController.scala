@@ -43,7 +43,8 @@ class IndividualOrBusinessController @Inject() (
 
   val form = formProvider.withPrefix("trustee.individualOrBusiness")
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { implicit request =>
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { request =>
+    given currentRequest: request.type = request
     val preparedForm = request.userAnswers.get(IndividualOrBusinessPage) match {
       case None        => form
       case Some(value) => form.fill(value)
@@ -52,7 +53,8 @@ class IndividualOrBusinessController @Inject() (
     Ok(view(preparedForm))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

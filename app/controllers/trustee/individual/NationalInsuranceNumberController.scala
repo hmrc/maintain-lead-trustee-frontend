@@ -53,7 +53,8 @@ class NationalInsuranceNumberController @Inject() (
   private def index(using request: TrusteeNameRequest[AnyContent]): Option[Int] = request.userAnswers.get(IndexPage)
 
   def onPageLoad(mode: Mode): Action[AnyContent] =
-    standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+    standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+      given currentRequest: request.type = request
       trustsService.getIndividualNinos(request.userAnswers.identifier, index, index.isEmpty) map { ninos =>
         val preparedForm = request.userAnswers.get(NationalInsuranceNumberPage) match {
           case None        => form(ninos)
@@ -65,7 +66,8 @@ class NationalInsuranceNumberController @Inject() (
     }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+    standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+      given currentRequest: request.type = request
       trustsService.getIndividualNinos(request.userAnswers.identifier, index, index.isEmpty) flatMap { ninos =>
         form(ninos)
           .bindFromRequest()
