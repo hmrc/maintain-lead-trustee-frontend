@@ -48,7 +48,7 @@ class ChangeLeadTrusteeController @Inject() (
 
   def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
     given currentRequest: request.type = request
-    val logInfo = s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: ${request.userAnswers.identifier}]"
+    val logInfo                        = s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: ${request.userAnswers.identifier}]"
 
     trustService.getAllTrustees(request.userAnswers.identifier).flatMap { case AllTrustees(_, trustees) =>
       val eligibleToPromote: Seq[Trustee] = trustees.filter(_.isEligibleToBeLeadTrustee)

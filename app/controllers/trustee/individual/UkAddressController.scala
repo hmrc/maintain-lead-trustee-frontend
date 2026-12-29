@@ -47,15 +47,14 @@ class UkAddressController @Inject() (
 
   private val form: Form[UkAddress] = formProvider()
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    request =>
-      given currentRequest: request.type = request
-      val preparedForm = request.userAnswers.get(UkAddressPage) match {
-        case None        => form
-        case Some(value) => form.fill(value)
-      }
+  def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(UkAddressPage) match {
+      case None        => form
+      case Some(value) => form.fill(value)
+    }
 
-      Ok(view(preparedForm, mode, request.trusteeName))
+    Ok(view(preparedForm, mode, request.trusteeName))
   }
 
   def onSubmit(mode: Mode): Action[AnyContent] =

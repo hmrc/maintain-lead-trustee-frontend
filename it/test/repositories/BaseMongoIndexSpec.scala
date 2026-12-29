@@ -27,13 +27,13 @@ import scala.concurrent.{Await, ExecutionContext, Future}
 import scala.jdk.CollectionConverters.*
 
 trait BaseMongoIndexSpec extends Matchers {
-  implicit val ec: ExecutionContext = scala.concurrent.ExecutionContext.global
+  given ec: ExecutionContext = scala.concurrent.ExecutionContext.global
 
-  implicit val defaultTimeout: FiniteDuration = 5.seconds
+  given defaultTimeout: FiniteDuration = 5.seconds
 
   def await[A](future: Future[A])(using timeout: Duration): A = Await.result(future, timeout)
 
-  implicit protected val ordering: Ordering[IndexModel] = Ordering.by((i: IndexModel) => i.toString)
+  protected given ordering: Ordering[IndexModel] = Ordering.by((i: IndexModel) => i.toString)
 
   protected def getIndexes(collection: MongoCollection[?]): Seq[IndexModel] =
     await(

@@ -47,15 +47,14 @@ class CountryOfNationalityController @Inject() (
 
   private val form: Form[String] = formProvider.withPrefix("trustee.individual.countryOfNationality")
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    request =>
-      given currentRequest: request.type = request
-      val preparedForm = request.userAnswers.get(CountryOfNationalityPage) match {
-        case None        => form
-        case Some(value) => form.fill(value)
-      }
+  def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(CountryOfNationalityPage) match {
+      case None        => form
+      case Some(value) => form.fill(value)
+    }
 
-      Ok(view(preparedForm, mode, request.trusteeName, countryOptions.options()))
+    Ok(view(preparedForm, mode, request.trusteeName, countryOptions.options()))
   }
 
   def onSubmit(mode: Mode): Action[AnyContent] =

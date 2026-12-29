@@ -53,7 +53,7 @@ class UtrController @Inject() (
   def onPageLoad(mode: Mode): Action[AnyContent] =
     standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
       given currentRequest: request.type = request
-      val index = request.userAnswers.get(IndexPage)
+      val index                          = request.userAnswers.get(IndexPage)
 
       trustsService.getBusinessUtrs(request.userAnswers.identifier, index, adding = index.isEmpty) map { utrs =>
         val preparedForm = request.userAnswers.get(UtrPage) match {
@@ -68,7 +68,7 @@ class UtrController @Inject() (
   def onSubmit(mode: Mode): Action[AnyContent] =
     standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
       given currentRequest: request.type = request
-      val index = request.userAnswers.get(IndexPage)
+      val index                          = request.userAnswers.get(IndexPage)
 
       trustsService.getBusinessUtrs(request.userAnswers.identifier, index, adding = index.isEmpty) flatMap { utrs =>
         form(utrs)

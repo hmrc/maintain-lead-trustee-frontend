@@ -43,7 +43,7 @@ class RegisteredInUkYesNoController @Inject() (
 
   def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { request =>
     given currentRequest: request.type = request
-    val form: Form[Boolean] = formProvider.withPrefix("leadtrustee.organisation.registeredInUkYesNo")
+    val form: Form[Boolean]            = formProvider.withPrefix("leadtrustee.organisation.registeredInUkYesNo")
 
     val preparedForm = request.userAnswers.get(RegisteredInUkYesNoPage) match {
       case None        => form
@@ -55,7 +55,7 @@ class RegisteredInUkYesNoController @Inject() (
 
   def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
     given currentRequest: request.type = request
-    val form: Form[Boolean] = formProvider.withPrefix("leadtrustee.organisation.registeredInUkYesNo")
+    val form: Form[Boolean]            = formProvider.withPrefix("leadtrustee.organisation.registeredInUkYesNo")
 
     form
       .bindFromRequest()

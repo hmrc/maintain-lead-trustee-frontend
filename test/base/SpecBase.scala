@@ -52,7 +52,7 @@ trait SpecBase
   final val ENGLISH = "en"
   final val WELSH   = "cy"
 
-  implicit lazy val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   lazy val userInternalId = "internalId"
 

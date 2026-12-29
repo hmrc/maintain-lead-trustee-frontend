@@ -26,7 +26,7 @@ class TrusteeTypePageSpec extends PageBehaviours {
   private val leadTrusteeData = Json.obj("individual" -> Json.obj("name" -> "Lead"))
   private val trusteeData     = Json.obj("organisation" -> Json.obj("name" -> "Trustee"))
 
-  private val initialData     = Json.obj(
+  private val initialData = Json.obj(
     "trusteeType" -> "leadTrustee",
     "leadtrustee" -> leadTrusteeData,
     "trustee"     -> trusteeData,

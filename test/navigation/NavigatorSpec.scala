@@ -25,7 +25,7 @@ import pages.*
 
 class NavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Generators {
 
-  implicit val navigator: Navigator = new Navigator
+  given navigator: Navigator = new Navigator
 
   "Navigator" when {
 

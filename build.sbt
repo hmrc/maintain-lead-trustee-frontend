@@ -30,11 +30,12 @@ lazy val microservice = (project in file("."))
     scalacOptions ++= Seq(
       "-feature",
       "-Wconf:src=routes/.*:s",
-      "-Wconf:msg=(?i)unused import&src=html/.*:s",
+      "-Wconf:src=html/.*:s",
       "-Wconf:msg=Implicit parameters should be provided with a `using` clause:s",
       "-Wconf:msg=with as a type operator has been deprecated:s",
       "-Wconf:msg=vararg splices:s",
-      "-Wconf:msg=eta-expansion is unnecessary:s"
+      "-Wconf:msg=eta-expansion is unnecessary:s",
+      "-Wconf:cat=unused:s"
     ),
     libraryDependencies ++= AppDependencies()
   )

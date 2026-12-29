@@ -48,21 +48,20 @@ class UtrController @Inject() (
   private def form(utrs: List[String])(using request: LeadTrusteeNameRequest[AnyContent]): Form[String] =
     formProvider.apply("leadtrustee.organisation.utr", request.userAnswers.identifier, utrs)
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async {
-    request =>
-      given currentRequest: request.type = request
-      trustsService.getBusinessUtrs(
-        request.userAnswers.identifier,
-        request.userAnswers.get(IndexPage),
-        adding = false
-      ) map { utrs =>
-        val preparedForm = request.userAnswers.get(UtrPage) match {
-          case None        => form(utrs)
-          case Some(value) => form(utrs).fill(value)
-        }
-
-        Ok(view(preparedForm, request.leadTrusteeName))
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
+    trustsService.getBusinessUtrs(
+      request.userAnswers.identifier,
+      request.userAnswers.get(IndexPage),
+      adding = false
+    ) map { utrs =>
+      val preparedForm = request.userAnswers.get(UtrPage) match {
+        case None        => form(utrs)
+        case Some(value) => form(utrs).fill(value)
       }
+
+      Ok(view(preparedForm, request.leadTrusteeName))
+    }
   }
 
   def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>

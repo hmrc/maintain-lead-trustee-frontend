@@ -37,7 +37,7 @@ class TrustsIndividualCheckServiceSpec extends SpecBase with ScalaFutures {
   private val identifier = emptyUserAnswers.identifier
   private val id         = s"$sessionId~$identifier"
 
-  implicit override lazy val hc: HeaderCarrier = HeaderCarrier(sessionId = Some(SessionId(sessionId)))
+  private given serviceHeaderCarrier: HeaderCarrier = HeaderCarrier(sessionId = Some(SessionId(sessionId)))
 
   private val firstName            = "joe"
   private val firstNameCapitalised = "Joe"
@@ -55,7 +55,7 @@ class TrustsIndividualCheckServiceSpec extends SpecBase with ScalaFutures {
     birthDate = date
   )
 
-  implicit private val appConfig: FrontendAppConfig = injector.instanceOf[FrontendAppConfig]
+  private given appConfig: FrontendAppConfig = injector.instanceOf[FrontendAppConfig]
 
   "TrustsIndividualCheck" when {
 

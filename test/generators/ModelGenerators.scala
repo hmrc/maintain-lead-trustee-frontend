@@ -122,6 +122,16 @@ trait ModelGenerators {
         }
     }
 
+  given arbitraryBpMatchStatus: Arbitrary[BpMatchStatus] =
+    Arbitrary {
+      Gen.oneOf(Seq(FullyMatched, Unmatched, NoMatchAttempted, FailedToMatch))
+    }
+
+  given arbitraryYesNoDontKnow: Arbitrary[YesNoDontKnow] =
+    Arbitrary {
+      Gen.oneOf(YesNoDontKnow.values)
+    }
+
   given arbitraryLeadTrusteeIndividual: Arbitrary[LeadTrusteeIndividual] =
     Arbitrary {
       for {
@@ -176,16 +186,6 @@ trait ModelGenerators {
   given arbitraryLocalDate: Arbitrary[LocalDate] =
     Arbitrary {
       Gen.const(LocalDate.of(2010, 10, 10))
-    }
-
-  given arbitraryBpMatchStatus: Arbitrary[BpMatchStatus] =
-    Arbitrary {
-      Gen.oneOf(Seq(FullyMatched, Unmatched, NoMatchAttempted, FailedToMatch))
-    }
-
-  given arbitraryYesNoDontKnow: Arbitrary[YesNoDontKnow] =
-    Arbitrary {
-      Gen.oneOf(YesNoDontKnow.values)
     }
 
   given arbitraryDetailsType: Arbitrary[DetailsType] = Arbitrary {

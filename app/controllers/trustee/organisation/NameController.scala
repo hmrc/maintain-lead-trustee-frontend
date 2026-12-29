@@ -46,7 +46,7 @@ class NameController @Inject() (
 
   def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr { request =>
     given currentRequest: request.type = request
-    val preparedForm = request.userAnswers.get(NamePage) match {
+    val preparedForm                   = request.userAnswers.get(NamePage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }

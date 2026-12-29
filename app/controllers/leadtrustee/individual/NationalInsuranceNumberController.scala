@@ -64,21 +64,20 @@ class NationalInsuranceNumberController @Inject() (
   private def isLeadTrusteeMatched(using request: LeadTrusteeNameRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async {
-    request =>
-      given currentRequest: request.type = request
-      trustsService.getIndividualNinos(
-        request.userAnswers.identifier,
-        index,
-        adding = request.userAnswers.get(IsReplacingLeadTrusteePage).getOrElse(false)
-      ) map { ninos =>
-        val preparedForm = request.userAnswers.get(NationalInsuranceNumberPage) match {
-          case None        => form(ninos)
-          case Some(value) => form(ninos).fill(value)
-        }
-
-        Ok(view(preparedForm, request.leadTrusteeName, isLeadTrusteeMatched))
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
+    trustsService.getIndividualNinos(
+      request.userAnswers.identifier,
+      index,
+      adding = request.userAnswers.get(IsReplacingLeadTrusteePage).getOrElse(false)
+    ) map { ninos =>
+      val preparedForm = request.userAnswers.get(NationalInsuranceNumberPage) match {
+        case None        => form(ninos)
+        case Some(value) => form(ninos).fill(value)
       }
+
+      Ok(view(preparedForm, request.leadTrusteeName, isLeadTrusteeMatched))
+    }
   }
 
   def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>

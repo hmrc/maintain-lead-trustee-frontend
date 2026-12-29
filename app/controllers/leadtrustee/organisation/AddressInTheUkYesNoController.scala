@@ -46,7 +46,7 @@ class AddressInTheUkYesNoController @Inject() (
 
   def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { request =>
     given currentRequest: request.type = request
-    val preparedForm = request.userAnswers.get(AddressInTheUkYesNoPage) match {
+    val preparedForm                   = request.userAnswers.get(AddressInTheUkYesNoPage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }

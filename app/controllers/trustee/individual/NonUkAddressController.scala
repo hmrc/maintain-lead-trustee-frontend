@@ -49,15 +49,14 @@ class NonUkAddressController @Inject() (
 
   private val form: Form[NonUkAddress] = formProvider()
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    request =>
-      given currentRequest: request.type = request
-      val preparedForm = request.userAnswers.get(NonUkAddressPage) match {
-        case None        => form
-        case Some(value) => form.fill(value)
-      }
+  def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(NonUkAddressPage) match {
+      case None        => form
+      case Some(value) => form.fill(value)
+    }
 
-      Ok(view(preparedForm, mode, countryOptions.options(), request.trusteeName))
+    Ok(view(preparedForm, mode, countryOptions.options(), request.trusteeName))
   }
 
   def onSubmit(mode: Mode): Action[AnyContent] =

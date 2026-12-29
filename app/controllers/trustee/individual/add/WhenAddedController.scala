@@ -45,7 +45,7 @@ class WhenAddedController @Inject() (
 
   def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
     given currentRequest: request.type = request
-    val form = formProvider.withPrefixAndTrustStartDate("trustee.whenAdded", request.userAnswers.whenTrustSetup)
+    val form                           = formProvider.withPrefixAndTrustStartDate("trustee.whenAdded", request.userAnswers.whenTrustSetup)
 
     val preparedForm = request.userAnswers.get(WhenAddedPage) match {
       case None        => form
@@ -57,7 +57,7 @@ class WhenAddedController @Inject() (
 
   def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
     given currentRequest: request.type = request
-    val form = formProvider.withPrefixAndTrustStartDate("trustee.whenAdded", request.userAnswers.whenTrustSetup)
+    val form                           = formProvider.withPrefixAndTrustStartDate("trustee.whenAdded", request.userAnswers.whenTrustSetup)
 
     form
       .bindFromRequest()

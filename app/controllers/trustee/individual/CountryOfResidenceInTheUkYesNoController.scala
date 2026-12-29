@@ -45,15 +45,14 @@ class CountryOfResidenceInTheUkYesNoController @Inject() (
 
   private val form: Form[Boolean] = formProvider.withPrefix("trustee.individual.countryOfResidenceInTheUkYesNo")
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    request =>
-      given currentRequest: request.type = request
-      val preparedForm = request.userAnswers.get(CountryOfResidenceInTheUkYesNoPage) match {
-        case None        => form
-        case Some(value) => form.fill(value)
-      }
+  def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(CountryOfResidenceInTheUkYesNoPage) match {
+      case None        => form
+      case Some(value) => form.fill(value)
+    }
 
-      Ok(view(preparedForm, mode, request.trusteeName))
+    Ok(view(preparedForm, mode, request.trusteeName))
   }
 
   def onSubmit(mode: Mode): Action[AnyContent] =

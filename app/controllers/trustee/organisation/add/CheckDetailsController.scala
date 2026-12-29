@@ -49,7 +49,7 @@ class CheckDetailsController @Inject() (
 
   def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
     given currentRequest: request.type = request
-    val section: AnswerSection =
+    val section: AnswerSection         =
       printHelper.printOrganisationTrustee(request.userAnswers, adding = true, request.trusteeName)
     Ok(view(section))
   }

@@ -38,7 +38,7 @@ class TrusteeMappersSpec extends AnyWordSpec with Matchers {
     val leadIndividualMapper   = mock(classOf[LeadTrusteeIndividualMapper])
     val leadOrganisationMapper = mock(classOf[LeadTrusteeOrganisationMapper])
 
-    val mappers                =
+    val mappers =
       new TrusteeMappers(individualMapper, organisationMapper, leadIndividualMapper, leadOrganisationMapper)
 
   }

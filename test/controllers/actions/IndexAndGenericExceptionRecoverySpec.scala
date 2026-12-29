@@ -31,7 +31,7 @@ import scala.concurrent.Future
 
 class IndexAndGenericExceptionRecoverySpec extends SpecBase with ScalaFutures {
 
-  implicit private val rh: RequestHeader = FakeRequest()
+  private given rh: RequestHeader = FakeRequest()
 
   private val view: OutOfBoundsPageNotFoundView = injector.instanceOf[OutOfBoundsPageNotFoundView]
   private val handler: ErrorHandler             = injector.instanceOf[ErrorHandler]

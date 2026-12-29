@@ -49,7 +49,7 @@ class AuthenticationServiceSpec extends SpecBase with ScalaFutures with EitherVa
     )
   )
 
-  implicit private val dataRequest: DataRequest[AnyContent] =
+  private given dataRequest: DataRequest[AnyContent] =
     DataRequest[AnyContent](fakeRequest, emptyUserAnswers, AgentUser("internalId", enrolments, "SomeVal"))
 
   type RetrievalType = Option[String] ~ Option[AffinityGroup] ~ Enrolments

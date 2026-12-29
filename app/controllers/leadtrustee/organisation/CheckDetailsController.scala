@@ -76,8 +76,8 @@ class CheckDetailsController @Inject() (
     }
   }
 
-  def onPageLoadUpdated(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    request => renderLeadTrustee(request.userAnswers, request.leadTrusteeName)(using request.request)
+  def onPageLoadUpdated(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    renderLeadTrustee(request.userAnswers, request.leadTrusteeName)(using request.request)
   }
 
   private def renderLeadTrustee(userAnswers: UserAnswers, name: String)(using
@@ -93,8 +93,8 @@ class CheckDetailsController @Inject() (
 
   def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
     given currentRequest: request.type = request
-    val userAnswers = request.userAnswers
-    val identifier  = userAnswers.identifier
+    val userAnswers                    = request.userAnswers
+    val identifier                     = userAnswers.identifier
     mapper.mapToLeadTrusteeOrganisation(userAnswers) match {
       case Some(leadTrustee) =>
         connectorCall(userAnswers, identifier, leadTrustee).flatMap {
