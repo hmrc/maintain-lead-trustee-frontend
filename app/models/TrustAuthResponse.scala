@@ -16,14 +16,18 @@
 
 package models
 
-import play.api.libs.json.{Format, Json, Reads, __}
+import play.api.libs.json.{Format, Json, JsonValidationError, Reads, __}
 
 sealed trait TrustAuthResponse
 
 object TrustAuthResponse {
 
   given reads: Reads[TrustAuthResponse] =
-    __.read[TrustAuthAllowed].widen[TrustAuthResponse] orElse
+    (__ \ "authorised")
+      .read[Boolean]
+      .filter(JsonValidationError("authorised must be true"))(identity)
+      .map(TrustAuthAllowed.apply)
+      .widen[TrustAuthResponse] orElse
       __.read[TrustAuthAgentAllowed].widen[TrustAuthResponse] orElse
       __.read[TrustAuthDenied].widen[TrustAuthResponse]
 

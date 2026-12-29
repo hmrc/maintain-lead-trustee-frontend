@@ -25,18 +25,30 @@ class AnswerRowConverterSpec extends SpecBase {
   "enumQuestion" must {
     "respect whether the answer can be edited" in {
       val answers = emptyUserAnswers.set(IndividualOrBusinessPage, IndividualOrBusiness.Individual).success.value
-      val bound = injector.instanceOf[AnswerRowConverter].bind(answers, "Trustee")
+      val bound   = injector.instanceOf[AnswerRowConverter].bind(answers, "Trustee")
 
-      val editable = bound.enumQuestion(
-        IndividualOrBusinessPage, "leadtrustee.individualOrBusiness", "/change", "individualOrBusiness"
-      ).value
-      val nonEditable = bound.enumQuestion(
-        IndividualOrBusinessPage, "leadtrustee.individualOrBusiness", "/change", "individualOrBusiness", canEdit = false
-      ).value
+      val editable    = bound
+        .enumQuestion(
+          IndividualOrBusinessPage,
+          "leadtrustee.individualOrBusiness",
+          "/change",
+          "individualOrBusiness"
+        )
+        .value
+      val nonEditable = bound
+        .enumQuestion(
+          IndividualOrBusinessPage,
+          "leadtrustee.individualOrBusiness",
+          "/change",
+          "individualOrBusiness",
+          canEdit = false
+        )
+        .value
 
-      editable.canEdit mustBe true
-      nonEditable.canEdit mustBe false
+      editable.canEdit                 mustBe true
+      nonEditable.canEdit              mustBe false
       nonEditable.copy(canEdit = true) mustBe editable
     }
   }
+
 }

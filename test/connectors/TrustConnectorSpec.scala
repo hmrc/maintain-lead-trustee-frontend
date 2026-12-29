@@ -132,7 +132,7 @@ class TrustConnectorSpec
 
       val result = connector.addTrustee("UTRUTRUTR", arbitraryTrusteeIndividual.arbitrary.sample.get)
 
-      result.map(response => response.status mustBe BAD_REQUEST)
+      result.futureValue.status mustBe BAD_REQUEST
 
       application.stop()
     }
@@ -295,7 +295,7 @@ class TrustConnectorSpec
 
       val result = connector.removeTrustee(identifier, trustee)
 
-      result.map(response => response.status mustBe BAD_REQUEST)
+      result.futureValue.status mustBe BAD_REQUEST
 
       application.stop()
     }
@@ -479,7 +479,7 @@ class TrustConnectorSpec
 
       val result = connector.promoteTrustee(identifier, index, newLeadTrustee)
 
-      result.map(response => response.status mustBe BAD_REQUEST)
+      result.futureValue.status mustBe BAD_REQUEST
 
       application.stop()
     }
@@ -535,7 +535,7 @@ class TrustConnectorSpec
 
       val result = connector.amendTrustee(identifier, index, arbitraryTrusteeIndividual.arbitrary.sample.get)
 
-      result.map(response => response.status mustBe BAD_REQUEST)
+      result.futureValue.status mustBe BAD_REQUEST
 
       application.stop()
     }
