@@ -38,8 +38,8 @@ class WhenRemovedViewSpec extends QuestionViewBehaviours[LocalDate] {
 
     val view = viewFor[WhenRemovedView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, index, name.displayName)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, index, name.displayName)(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView(form), messageKeyPrefix, name.displayName)
 

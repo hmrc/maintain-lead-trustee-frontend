@@ -17,7 +17,7 @@
 package views.trustee
 
 import forms.trustee.AddATrusteeFormProvider
-import models._
+import models.*
 import play.api.data.Form
 import play.twirl.api.HtmlFormat
 import viewmodels.addAnother.{AddRow, TrusteeRows}
@@ -25,7 +25,7 @@ import views.behaviours.ViewBehaviours
 import views.html.trustee.AddATrusteeView
 
 import java.time.LocalDate
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
 class AddATrusteeViewSpec extends ViewBehaviours {
 
@@ -59,8 +59,8 @@ class AddATrusteeViewSpec extends ViewBehaviours {
 
   private val heading = "The trust has 3 trustees"
 
-  private def applyView(form: Form[_]): HtmlFormat.Appendable =
-    view(form, rows, heading)(fakeRequest, messages)
+  private def applyView(form: Form[?]): HtmlFormat.Appendable =
+    view(form, rows, heading)(using fakeRequest, messages)
 
   private val requiredError = "Select yes if you want to add a new trustee"
 
@@ -143,7 +143,7 @@ class AddATrusteeViewSpec extends ViewBehaviours {
     val leadOnlyHeading = AllTrustees(Some(lead), Nil).addToHeading
 
     val doc =
-      asDocument(view(form, TrusteeRows(Some(leadTrusteeRow), Nil, Nil), leadOnlyHeading)(fakeRequest, messages))
+      asDocument(view(form, TrusteeRows(Some(leadTrusteeRow), Nil, Nil), leadOnlyHeading)(using fakeRequest, messages))
 
     "show 'The trust has 1 trustee' as the H1" in {
       doc.getElementsByTag("h1").first.text mustBe "The trust has 1 trustee"

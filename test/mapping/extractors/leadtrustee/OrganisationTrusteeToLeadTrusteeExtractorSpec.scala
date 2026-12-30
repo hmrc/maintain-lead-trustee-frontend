@@ -21,7 +21,7 @@ import models.Constants.GB
 import models.IndividualOrBusiness.Business
 import models.{NonUkAddress, TrustIdentificationOrgType, TrusteeOrganisation, UkAddress}
 import pages.leadtrustee.IndividualOrBusinessPage
-import pages.leadtrustee.organisation._
+import pages.leadtrustee.organisation.*
 
 import java.time.LocalDate
 
@@ -67,6 +67,43 @@ class OrganisationTrusteeToLeadTrusteeExtractorSpec extends SpecBase {
         result.get(EmailAddressYesNoPage)              mustBe None
         result.get(EmailAddressPage)                   mustBe None
         result.get(TelephoneNumberPage)                mustBe None
+      }
+
+      "trustee has a UTR but no address" in {
+        val trustee = TrusteeOrganisation(
+          name = name,
+          identification = Some(TrustIdentificationOrgType(Some("safeId"), Some("1234567890"), None)),
+          entityStart = date,
+          provisional = true
+        )
+
+        val result = extractor.extract(emptyUserAnswers, trustee, 3).success.value
+
+        result.get(IndividualOrBusinessPage) mustBe Some(Business)
+        result.get(IndexPage)                mustBe Some(3)
+        result.get(NamePage)                 mustBe Some(name)
+        result.get(RegisteredInUkYesNoPage)  mustBe Some(true)
+        result.get(UtrPage)                  mustBe Some("1234567890")
+        result.get(UkAddressPage)            mustBe None
+        result.get(NonUkAddressPage)         mustBe None
+      }
+
+      "trustee has an email address and telephone number" in {
+        val trustee = TrusteeOrganisation(
+          name = name,
+          phoneNumber = Some("0123456789"),
+          email = Some("trustee@example.com"),
+          identification = None,
+          entityStart = date,
+          provisional = true
+        )
+
+        val result = extractor.extract(emptyUserAnswers, trustee, index).success.value
+
+        result.get(IndividualOrBusinessPage) mustBe Some(Business)
+        result.get(EmailAddressYesNoPage)    mustBe Some(true)
+        result.get(EmailAddressPage)         mustBe Some("trustee@example.com")
+        result.get(TelephoneNumberPage)      mustBe Some("0123456789")
       }
 
       "trustee has UK residency" in {

@@ -27,7 +27,7 @@ class TrustsAuthorisedFunctions @Inject() (override val authConnector: AuthConne
 
   def recoverFromAuthorisation: PartialFunction[Throwable, Result] = {
     case _: NoActiveSession        => redirectToLogin
-    case e: AuthorisationException =>
+    case _: AuthorisationException =>
       Redirect(controllers.routes.UnauthorisedController.onPageLoad)
   }
 

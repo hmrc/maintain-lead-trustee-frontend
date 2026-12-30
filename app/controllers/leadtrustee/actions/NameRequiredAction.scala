@@ -19,7 +19,7 @@ package controllers.leadtrustee.actions
 import controllers.leadtrustee
 import javax.inject.Inject
 import models.requests.DataRequest
-import pages.leadtrustee._
+import pages.leadtrustee.*
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.ActionTransformer
 
@@ -38,7 +38,7 @@ class NameRequiredAction @Inject() (val executionContext: ExecutionContext, val 
     (indName, orgName) match {
       case (Some(name), _) => name.displayName
       case (_, Some(name)) => name
-      case _               => request.messages(messagesApi)("leadTrusteeName.defaultText")
+      case _               => request.messages(using messagesApi)("leadTrusteeName.defaultText")
     }
   }
 

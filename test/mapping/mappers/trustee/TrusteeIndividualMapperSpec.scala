@@ -19,9 +19,9 @@ package mapping.mappers.trustee
 import base.SpecBase
 import models.Constants.GB
 import models.YesNoDontKnow.{No, Yes}
-import models._
-import pages.trustee.individual._
-import pages.trustee.individual.add._
+import models.*
+import pages.trustee.individual.*
+import pages.trustee.individual.add.*
 
 import java.time.LocalDate
 

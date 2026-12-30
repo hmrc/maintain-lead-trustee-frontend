@@ -16,7 +16,7 @@
 
 package controllers.leadtrustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.leadtrustee.actions.NameRequiredAction
 import forms.TelephoneNumberFormProvider
 import javax.inject.Inject
@@ -39,13 +39,14 @@ class TelephoneNumberController @Inject() (
   formProvider: TelephoneNumberFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: TelephoneNumberView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider.withPrefix("leadtrustee.individual.telephoneNumber")
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>
-    val preparedForm = request.userAnswers.get(TelephoneNumberPage) match {
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(TelephoneNumberPage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }
@@ -53,7 +54,8 @@ class TelephoneNumberController @Inject() (
     Ok(view(preparedForm, request.leadTrusteeName))
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

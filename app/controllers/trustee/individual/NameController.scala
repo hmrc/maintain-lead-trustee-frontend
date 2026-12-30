@@ -16,7 +16,7 @@
 
 package controllers.trustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import forms.IndividualNameFormProvider
 import models.{Mode, Name}
 
@@ -40,13 +40,14 @@ class NameController @Inject() (
   formProvider: IndividualNameFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: NameView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[Name] = formProvider.withPrefix("trustee.individual.name")
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr { implicit request =>
-    val preparedForm = request.userAnswers.get(NamePage) match {
+  def onPageLoad(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(NamePage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }
@@ -54,7 +55,8 @@ class NameController @Inject() (
     Ok(view(preparedForm, mode))
   }
 
-  def onSubmit(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onSubmit(mode: Mode): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

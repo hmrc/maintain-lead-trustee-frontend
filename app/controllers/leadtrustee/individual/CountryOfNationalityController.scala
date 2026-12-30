@@ -41,13 +41,14 @@ class CountryOfNationalityController @Inject() (
   navigator: Navigator,
   nameAction: NameRequiredAction,
   val countryOptions: CountryOptionsNonUK
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[String] = formProvider.withPrefix("leadtrustee.individual.countryOfNationality")
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { implicit request =>
-    val preparedForm = request.userAnswers.get(CountryOfNationalityPage) match {
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(CountryOfNationalityPage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }
@@ -55,7 +56,8 @@ class CountryOfNationalityController @Inject() (
     Ok(view(preparedForm, request.leadTrusteeName, countryOptions.options()))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

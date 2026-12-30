@@ -32,7 +32,7 @@ class NeedToAnswerQuestionsViewSpec extends ViewBehaviours {
 
     val view = application.injector.instanceOf[NeedToAnswerQuestionsView]
 
-    val applyView = view.apply(leadTrustee.displayName)(fakeRequest, messages)
+    val applyView = view.apply(leadTrustee.displayName)(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView, messageKeyPrefix, leadTrustee.displayName)
 

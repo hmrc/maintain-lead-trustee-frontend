@@ -17,7 +17,7 @@
 package models
 
 import base.SpecBase
-import models.BpMatchStatus._
+import models.BpMatchStatus.*
 import play.api.libs.json.{JsString, Json}
 
 class BpMatchStatusSpec extends SpecBase {

@@ -17,9 +17,9 @@
 package mapping.extractors.leadtrustee
 
 import models.IndividualOrBusiness.Business
-import models._
+import models.*
 import pages.QuestionPage
-import pages.leadtrustee.organisation._
+import pages.leadtrustee.organisation.*
 
 import scala.util.{Success, Try}
 

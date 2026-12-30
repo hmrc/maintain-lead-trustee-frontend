@@ -38,11 +38,12 @@ class RegisteredInUkYesNoController @Inject() (
   formProvider: YesNoFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: RegisteredInUkYesNoView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { implicit request =>
-    val form: Form[Boolean] = formProvider.withPrefix("leadtrustee.organisation.registeredInUkYesNo")
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { request =>
+    given currentRequest: request.type = request
+    val form: Form[Boolean]            = formProvider.withPrefix("leadtrustee.organisation.registeredInUkYesNo")
 
     val preparedForm = request.userAnswers.get(RegisteredInUkYesNoPage) match {
       case None        => form
@@ -52,13 +53,14 @@ class RegisteredInUkYesNoController @Inject() (
     Ok(view(preparedForm))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
-    val form: Form[Boolean] = formProvider.withPrefix("leadtrustee.organisation.registeredInUkYesNo")
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
+    val form: Form[Boolean]            = formProvider.withPrefix("leadtrustee.organisation.registeredInUkYesNo")
 
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors))),
         value =>
           for {
             updatedAnswers <- Future.fromTry(request.userAnswers.set(RegisteredInUkYesNoPage, value))

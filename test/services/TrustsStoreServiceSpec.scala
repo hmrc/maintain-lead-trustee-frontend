@@ -19,7 +19,7 @@ package services
 import base.SpecBase
 import connectors.TrustsStoreConnector
 import models.TaskStatus.Completed
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito
 import org.mockito.Mockito.{verify, when}
 import play.api.http.Status.OK
@@ -36,14 +36,14 @@ class TrustsStoreServiceSpec extends SpecBase {
   ".updateTaskStatus" must {
     "call trusts store connector" in {
 
-      when(mockConnector.updateTaskStatus(any(), any())(any(), any()))
+      when(mockConnector.updateTaskStatus(any(), any())(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val result = featureFlagService.updateTaskStatus("identifier", Completed)
 
       whenReady(result) { res =>
         res.status mustBe OK
-        verify(mockConnector).updateTaskStatus(eqTo("identifier"), eqTo(Completed))(any(), any())
+        verify(mockConnector).updateTaskStatus(eqTo("identifier"), eqTo(Completed))(using any(), any())
       }
     }
   }

@@ -19,8 +19,8 @@ package controllers.actions
 import com.google.inject.Inject
 import models.requests.{AgentUser, IdentifierRequest, OrganisationUser}
 import play.api.Logging
-import play.api.mvc.Results._
-import play.api.mvc._
+import play.api.mvc.Results.*
+import play.api.mvc.*
 import services.AuthenticationService
 import uk.gov.hmrc.auth.core.AffinityGroup.{Agent, Organisation}
 import uk.gov.hmrc.auth.core.Enrolments
@@ -38,14 +38,14 @@ class AuthenticatedIdentifierAction @Inject() (
   trustsAuthFunctions: TrustsAuthorisedFunctions,
   val parser: BodyParsers.Default,
   playbackAuthenticationService: AuthenticationService
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends IdentifierAction with Logging {
 
   private def authoriseAgent[A](
     internalId: String,
     enrolments: Enrolments,
     block: IdentifierRequest[A] => Future[Result]
-  )(implicit request: Request[A], hc: HeaderCarrier) =
+  )(using request: Request[A], hc: HeaderCarrier) =
 
     playbackAuthenticationService.authenticateAgent() flatMap {
       case Right(arn)           => block(IdentifierRequest(request, AgentUser(internalId, enrolments, arn)))
@@ -54,7 +54,7 @@ class AuthenticatedIdentifierAction @Inject() (
 
   override def invokeBlock[A](request: Request[A], block: IdentifierRequest[A] => Future[Result]): Future[Result] = {
 
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
     val retrievals = Retrievals.internalId and
       Retrievals.affinityGroup and
@@ -62,7 +62,7 @@ class AuthenticatedIdentifierAction @Inject() (
 
     trustsAuthFunctions.authorised().retrieve(retrievals) {
       case Some(internalId) ~ Some(Agent) ~ enrolments        =>
-        authoriseAgent(internalId, enrolments, block)(request, hc)
+        authoriseAgent(internalId, enrolments, block)(using request, hc)
       case Some(internalId) ~ Some(Organisation) ~ enrolments =>
         block(IdentifierRequest(request, OrganisationUser(internalId, enrolments)))
       case Some(_) ~ _ ~ _                                    =>

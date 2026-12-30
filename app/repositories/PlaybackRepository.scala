@@ -29,14 +29,14 @@ import models.UserAnswers
 import org.bson.conversions.Bson
 import org.mongodb.scala.model.{IndexModel, IndexOptions}
 import play.api.Logging
-import play.api.libs.json._
+import play.api.libs.json.*
 import uk.gov.hmrc.mongo.MongoComponent
 import uk.gov.hmrc.mongo.play.json.PlayMongoRepository
 
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
-class PlaybackRepositoryImpl @Inject() (val mongoComponent: MongoComponent, val config: FrontendAppConfig)(implicit
+class PlaybackRepositoryImpl @Inject() (val mongoComponent: MongoComponent, val config: FrontendAppConfig)(using
   val ec: ExecutionContext
 ) extends PlayMongoRepository[UserAnswers](
       collectionName = "user-answers",

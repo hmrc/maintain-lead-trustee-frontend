@@ -19,18 +19,18 @@ package services
 import connectors.TrustConnector
 import models.BpMatchStatus.FullyMatched
 import models.Constants.INDIVIDUAL_TRUSTEE
-import models._
+import models.*
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito
 import org.mockito.Mockito.when
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.must.Matchers
-import play.api.http.Status._
+import play.api.http.Status.*
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse}
 
 import java.time.LocalDate
-import scala.concurrent.ExecutionContext.Implicits._
+import scala.concurrent.ExecutionContext.Implicits.*
 import scala.concurrent.duration.Duration
 import scala.concurrent.{Await, Future}
 
@@ -40,7 +40,7 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
 
   val service = new TrustServiceImpl(mockConnector)
 
-  implicit val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   val trusteeInd: TrusteeIndividual = TrusteeIndividual(
     name = Name(
@@ -109,10 +109,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
         address = UkAddress("Line 1", "Line 2", None, None, "AB1 1AB")
       )
 
-      when(mockConnector.getTrustees(any())(any(), any()))
+      when(mockConnector.getTrustees(any())(using any(), any()))
         .thenReturn(Future.successful(Trustees(trustees)))
 
-      when(mockConnector.getLeadTrustee(any())(any(), any()))
+      when(mockConnector.getLeadTrustee(any())(using any(), any()))
         .thenReturn(Future.successful(leadTrusteeIndividual))
 
       val result = service.getAllTrustees("1234567890")
@@ -128,7 +128,7 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
 
     "get trustees" in {
 
-      when(mockConnector.getTrustees(any())(any(), any()))
+      when(mockConnector.getTrustees(any())(using any(), any()))
         .thenReturn(Future.successful(Trustees(List(trusteeInd))))
 
       val result = service.getTrustees("1234567890")
@@ -141,7 +141,7 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
 
     "remove a trustee" in {
 
-      when(mockConnector.removeTrustee(any(), any())(any(), any()))
+      when(mockConnector.removeTrustee(any(), any())(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val service = new TrustServiceImpl(mockConnector)
@@ -152,7 +152,7 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
         endDate = LocalDate.now()
       )
 
-      implicit val hc: HeaderCarrier = HeaderCarrier()
+      given hc: HeaderCarrier = HeaderCarrier()
 
       val result = service.removeTrustee("1234567890", trustee)
 
@@ -178,7 +178,7 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
 
       val trustees = List(trusteeInd(1), trusteeInd(2), trusteeInd(3))
 
-      when(mockConnector.getTrustees(any())(any(), any()))
+      when(mockConnector.getTrustees(any())(using any(), any()))
         .thenReturn(Future.successful(Trustees(trustees)))
 
       val result = service.getTrustee("1234567890", 1)
@@ -195,10 +195,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
 
         "when no businesses" in {
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeInd))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(Nil)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, None, adding = true), Duration.Inf)
@@ -212,10 +212,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeOrg.copy(identification = Some(TrustIdentificationOrgType(None, None, None)))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeOrg.copy(utr = None)))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, None, adding = true), Duration.Inf)
@@ -229,10 +229,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeOrg.copy(identification = Some(TrustIdentificationOrgType(None, Some("utr"), None)))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeInd))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, Some(0), adding = false), Duration.Inf)
@@ -242,10 +242,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
 
         "when there is a lead business with a UTR but it's what we're amending" in {
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeOrg.copy(utr = Some("utr"))))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(Nil)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, None, adding = false), Duration.Inf)
@@ -263,10 +263,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeOrg.copy(identification = Some(TrustIdentificationOrgType(None, Some("utr3"), None)))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeOrg.copy(utr = Some("utr1"))))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, None, adding = true), Duration.Inf)
@@ -281,10 +281,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeOrg.copy(identification = Some(TrustIdentificationOrgType(None, Some("utr3"), None)))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeOrg.copy(utr = Some("utr1"))))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, None, adding = false), Duration.Inf)
@@ -299,10 +299,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeOrg.copy(identification = Some(TrustIdentificationOrgType(None, Some("utr3"), None)))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeOrg.copy(utr = Some("utr1"))))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, Some(0), adding = false), Duration.Inf)
@@ -318,10 +318,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeOrg.copy(identification = Some(TrustIdentificationOrgType(None, Some("utr3"), None)))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeOrg.copy(utr = Some("utr1"))))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getBusinessUtrs(identifier, Some(0), adding = false), Duration.Inf)
@@ -339,10 +339,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
 
         "when no individuals" in {
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeOrg))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(Nil)))
 
           val result = Await.result(service.getIndividualNinos(identifier, None, adding = true), Duration.Inf)
@@ -357,10 +357,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeInd.copy(identification = Some(passport))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeInd.copy(identification = passport)))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getIndividualNinos(identifier, None, adding = true), Duration.Inf)
@@ -374,10 +374,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeInd.copy(identification = Some(NationalInsuranceNumber("nino")))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeOrg))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getIndividualNinos(identifier, Some(0), adding = false), Duration.Inf)
@@ -387,10 +387,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
 
         "when there is a lead individual with a NINo but it's what we're amending" in {
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeInd.copy(identification = NationalInsuranceNumber("nino"))))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(Nil)))
 
           val result = Await.result(service.getIndividualNinos(identifier, None, adding = false), Duration.Inf)
@@ -408,10 +408,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeInd.copy(identification = Some(NationalInsuranceNumber("nino3")))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeInd.copy(identification = NationalInsuranceNumber("nino1"))))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getIndividualNinos(identifier, None, adding = true), Duration.Inf)
@@ -426,10 +426,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeInd.copy(identification = Some(NationalInsuranceNumber("nino3")))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeInd.copy(identification = NationalInsuranceNumber("nino1"))))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getIndividualNinos(identifier, None, adding = false), Duration.Inf)
@@ -444,10 +444,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeInd.copy(identification = Some(NationalInsuranceNumber("nino3")))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeInd.copy(identification = NationalInsuranceNumber("nino1"))))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getIndividualNinos(identifier, Some(0), adding = false), Duration.Inf)
@@ -463,10 +463,10 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
             trusteeInd.copy(identification = Some(NationalInsuranceNumber("nino3")))
           )
 
-          when(mockConnector.getLeadTrustee(any())(any(), any()))
+          when(mockConnector.getLeadTrustee(any())(using any(), any()))
             .thenReturn(Future.successful(leadTrusteeInd.copy(identification = NationalInsuranceNumber("nino1"))))
 
-          when(mockConnector.getTrustees(any())(any(), any()))
+          when(mockConnector.getTrustees(any())(using any(), any()))
             .thenReturn(Future.successful(Trustees(trustees)))
 
           val result = Await.result(service.getIndividualNinos(identifier, Some(0), adding = false), Duration.Inf)
@@ -478,7 +478,7 @@ class TrustServiceSpec extends AnyFreeSpec with Matchers with ScalaFutures {
 
     "getTrustee throw IndexOutOfBoundsException when index not found" in {
 
-      when(mockConnector.getTrustees(any())(any(), any()))
+      when(mockConnector.getTrustees(any())(using any(), any()))
         .thenReturn(Future.successful(Trustees(Nil)))
 
       assertThrows[IndexOutOfBoundsException] {

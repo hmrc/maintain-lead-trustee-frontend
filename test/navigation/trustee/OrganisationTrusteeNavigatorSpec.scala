@@ -17,13 +17,13 @@
 package navigation.trustee
 
 import base.SpecBase
-import controllers.trustee.organisation.add.{routes => addRts}
-import controllers.trustee.organisation.amend.{routes => amendRts}
-import controllers.trustee.organisation.{routes => rts}
+import controllers.trustee.organisation.add.routes as addRts
+import controllers.trustee.organisation.amend.routes as amendRts
+import controllers.trustee.organisation.routes as rts
 import models.{CheckMode, NormalMode}
 import navigation.Navigator
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.trustee.organisation._
+import pages.trustee.organisation.*
 import pages.trustee.organisation.add.WhenAddedPage
 import pages.trustee.organisation.amend.IndexPage
 

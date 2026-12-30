@@ -29,7 +29,7 @@ import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import views.html.leadtrustee.individual.NameView
 
@@ -66,7 +66,7 @@ class NameControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, readOnly = false)(request, messages).toString
+        view(form, readOnly = false)(using request, messages).toString
 
       application.stop()
     }
@@ -87,7 +87,7 @@ class NameControllerSpec extends SpecBase {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form.fill(name), readOnly = false)(request, messages).toString
+            view(form.fill(name), readOnly = false)(using request, messages).toString
 
           application.stop()
         }
@@ -113,7 +113,7 @@ class NameControllerSpec extends SpecBase {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form.fill(name), readOnly = true)(request, messages).toString
+            view(form.fill(name), readOnly = true)(using request, messages).toString
 
           application.stop()
         }
@@ -163,7 +163,7 @@ class NameControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, readOnly = false)(request, messages).toString
+        view(boundForm, readOnly = false)(using request, messages).toString
 
       application.stop()
     }

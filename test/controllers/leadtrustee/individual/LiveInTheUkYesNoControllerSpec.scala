@@ -26,7 +26,7 @@ import org.mockito.Mockito
 import pages.leadtrustee.individual.{LiveInTheUkYesNoPage, NamePage}
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import views.html.leadtrustee.individual.LiveInTheUkYesNoView
 
@@ -61,7 +61,7 @@ class LiveInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, name.displayName)(request, messages).toString
+        view(form, name.displayName)(using request, messages).toString
 
       application.stop()
     }
@@ -81,7 +81,7 @@ class LiveInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), name.displayName)(request, messages).toString
+        view(form.fill(true), name.displayName)(using request, messages).toString
 
       application.stop()
     }
@@ -127,7 +127,7 @@ class LiveInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, name.displayName)(request, messages).toString
+        view(boundForm, name.displayName)(using request, messages).toString
 
       application.stop()
     }

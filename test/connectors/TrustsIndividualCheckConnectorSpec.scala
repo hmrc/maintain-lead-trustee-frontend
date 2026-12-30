@@ -17,8 +17,8 @@
 package connectors
 
 import base.SpecBase
-import com.github.tomakehurst.wiremock.client.WireMock._
-import models._
+import com.github.tomakehurst.wiremock.client.WireMock.*
+import models.*
 import org.scalatest.OptionValues
 import org.scalatest.matchers.must.Matchers
 import play.api.Application

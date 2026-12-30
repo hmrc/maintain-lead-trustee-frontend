@@ -40,8 +40,8 @@ class PassportDetailsViewSpec extends QuestionViewBehaviours[Passport] {
 
     val countryOptions: Seq[InputOption] = app.injector.instanceOf[CountryOptions].options()
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, mode, countryOptions, name.displayName)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, mode, countryOptions, name.displayName)(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView(form), messageKeyPrefix, name.displayName)
 

@@ -17,7 +17,7 @@
 package connectors
 
 import base.SpecBase
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import models.TaskStatus.Completed
 import org.scalatest.concurrent.{IntegrationPatience, ScalaFutures}
 import utils.WireMockHelper
@@ -57,7 +57,7 @@ class TrustsStoreConnectorSpec extends SpecBase with ScalaFutures with Integrati
         application.stop()
       }
 
-      "return default tasks when a failure occurs" in {
+      "return the server error status when a failure occurs" in {
         val application = applicationBuilder()
           .configure(
             Seq(
@@ -74,9 +74,7 @@ class TrustsStoreConnectorSpec extends SpecBase with ScalaFutures with Integrati
             .willReturn(serverError())
         )
 
-        connector.updateTaskStatus(identifier, Completed) map { response =>
-          response.status mustBe 500
-        }
+        connector.updateTaskStatus(identifier, Completed).futureValue.status mustBe 500
 
         application.stop()
       }

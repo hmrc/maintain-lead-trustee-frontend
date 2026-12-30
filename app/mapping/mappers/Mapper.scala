@@ -25,7 +25,7 @@ import scala.reflect.{ClassTag, classTag}
 abstract class Mapper[T: ClassTag] extends Logging {
 
   def map(answers: UserAnswers): Option[T] =
-    answers.data.validate[T](reads) match {
+    answers.data.validate[T](using reads) match {
       case JsSuccess(value, _) =>
         Some(value)
       case JsError(errors)     =>

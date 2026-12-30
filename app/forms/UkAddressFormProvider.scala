@@ -20,7 +20,7 @@ import forms.helpers.WhitespaceHelper.emptyToNone
 import forms.mappings.Mappings
 import models.UkAddress
 import play.api.data.Form
-import play.api.data.Forms._
+import play.api.data.Forms.*
 
 import javax.inject.Inject
 
@@ -74,7 +74,7 @@ class UkAddressFormProvider @Inject() extends Mappings {
               regexp(Validation.postcodeRegex, "ukAddress.error.postcode.invalidCharacters")
             )
           )
-    )(UkAddress.apply)(UkAddress.unapply)
+    )(UkAddress.apply)(value => Some(Tuple.fromProductTyped(value)))
   )
 
 }

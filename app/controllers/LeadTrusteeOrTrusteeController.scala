@@ -40,13 +40,14 @@ class LeadTrusteeOrTrusteeController @Inject() (
   formProvider: TrusteeTypeFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: LeadTrusteeOrTrusteeView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[TrusteeType] = formProvider.withPrefix("leadTrusteeOrTrustee")
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { implicit request =>
-    val preparedForm = request.userAnswers.get(TrusteeTypePage) match {
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(TrusteeTypePage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }
@@ -54,7 +55,8 @@ class LeadTrusteeOrTrusteeController @Inject() (
     Ok(view(preparedForm))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

@@ -37,8 +37,8 @@ class WhenAddedViewSpec extends QuestionViewBehaviours[LocalDate] {
 
     val view = viewFor[WhenAddedView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, name.displayName)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, name.displayName)(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView(form), messageKeyPrefix, name.displayName)
 
@@ -58,6 +58,31 @@ class WhenAddedViewSpec extends QuestionViewBehaviours[LocalDate] {
     }
 
     behave like pageWithASubmitButton(applyView(form))
+
+    "render the supplied form and trustee name through the generated template methods" in {
+      val request         = fakeRequest
+      val requestMessages = messages
+      val filledForm      = form.fill(LocalDate.of(2020, 3, 5))
+      val rendered        = Seq(
+        view.apply(filledForm, name.displayName)(using request, requestMessages),
+        view.render(filledForm, name.displayName, request, requestMessages),
+        view.f(filledForm, name.displayName)(request, requestMessages)
+      )
+
+      rendered.foreach { html =>
+        val doc = asDocument(html)
+        doc.select("h1").text()                         mustBe requestMessages("trustee.whenAdded.heading", name.displayName)
+        doc.getElementById("value.day").attr("value")   mustBe "5"
+        doc.getElementById("value.month").attr("value") mustBe "3"
+        doc.getElementById("value.year").attr("value")  mustBe "2020"
+        doc.select("form").attr("action")               mustBe
+          controllers.trustee.individual.add.routes.WhenAddedController.onSubmit().url
+      }
+    }
+
+    "return the same view from its generated reference" in {
+      view.ref must be theSameInstanceAs view
+    }
   }
 
 }

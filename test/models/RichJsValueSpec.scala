@@ -22,18 +22,18 @@ import org.scalatest.OptionValues
 import org.scalatest.matchers.must.Matchers
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import play.api.libs.json._
+import play.api.libs.json.*
 
 class RichJsValueSpec
     extends AnyFreeSpec with Matchers with ScalaCheckPropertyChecks with OptionValues with ModelGenerators {
 
-  implicit def dontShrink[A]: Shrink[A] = Shrink.shrinkAny
+  given dontShrink[A]: Shrink[A] = Shrink.shrinkAny
 
   val min                           = 2
   val max                           = 10
   val nonEmptyAlphaStr: Gen[String] = Gen.alphaStr.suchThat(_.nonEmpty)
 
-  def buildJsObj[B](keys: Seq[String], values: Seq[B])(implicit writes: Writes[B]): JsObject =
+  def buildJsObj[B](keys: Seq[String], values: Seq[B])(using writes: Writes[B]): JsObject =
     keys.zip(values).foldLeft(JsObject.empty) { case (acc, (key, value)) =>
       acc + (key -> Json.toJson[B](value))
     }
@@ -226,7 +226,33 @@ class RichJsValueSpec
 
       val value = Json.obj()
 
-      value.set(JsPath, Json.obj()) mustEqual JsError("path cannot be empty")
+      value.remove(JsPath) mustEqual JsError("path cannot be empty")
+    }
+
+    "must return an error when removing an index from a non-array" in {
+      val value: JsValue = Json.obj("foo" -> "bar")
+
+      value.remove(JsPath \ 0) mustEqual JsError(s"cannot remove an index on $value")
+    }
+
+    "must return an error when removing a nested index from a non-array" in {
+      val value: JsValue = Json.obj("foo" -> "bar")
+
+      value.remove(JsPath \ "foo" \ 0) mustEqual JsError("""cannot remove an index on "bar"""")
+    }
+
+    "must return an error for a recursive search path" in {
+      val value: JsValue = Json.obj("foo" -> Json.obj("bar" -> "baz"))
+
+      value.remove(JsPath(List(RecursiveSearch("foo")))) mustEqual JsError("recursive search not supported")
+      value.remove(JsPath(List(RecursiveSearch("foo"), KeyPathNode("bar")))) mustEqual
+        JsError("recursive search not supported")
+    }
+
+    "must return an error for an out-of-bounds array index" in {
+      val value: JsValue = Json.arr("foo")
+
+      value.remove(JsPath \ 1) mustEqual JsError("""array index out of bounds: 1, ["foo"]""")
     }
 
     "must return an error if the path does not contain a value" in {

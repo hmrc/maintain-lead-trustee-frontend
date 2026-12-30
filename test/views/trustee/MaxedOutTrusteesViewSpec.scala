@@ -21,7 +21,7 @@ import viewmodels.addAnother.{AddRow, TrusteeRows}
 import views.behaviours.ViewBehaviours
 import views.html.trustee.MaxedOutTrusteesView
 
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
 class MaxedOutTrusteesViewSpec extends ViewBehaviours {
 
@@ -53,7 +53,7 @@ class MaxedOutTrusteesViewSpec extends ViewBehaviours {
 
   private val heading = "The trust has 26 trustees"
 
-  private val applyView: HtmlFormat.Appendable = view(rows, heading)(fakeRequest, messages)
+  private val applyView: HtmlFormat.Appendable = view(rows, heading)(using fakeRequest, messages)
 
   "MaxedOutTrustees view" must {
 

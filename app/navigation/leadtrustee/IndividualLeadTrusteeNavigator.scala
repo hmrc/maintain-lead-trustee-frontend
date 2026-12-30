@@ -16,7 +16,7 @@
 
 package navigation.leadtrustee
 
-import controllers.leadtrustee.individual.routes._
+import controllers.leadtrustee.individual.routes.*
 import models.UserAnswers
 import pages.Page
 import pages.leadtrustee.individual.{

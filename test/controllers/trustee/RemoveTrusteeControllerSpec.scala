@@ -31,7 +31,7 @@ import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HttpResponse
 import views.html.{OutOfBoundsPageNotFoundView, RemoveIndexView}
 
@@ -71,10 +71,10 @@ class RemoveTrusteeControllerSpec
   override def beforeEach(): Unit = {
     reset(mockConnector)
 
-    when(mockConnector.getTrustees(any())(any(), any()))
+    when(mockConnector.getTrustees(any())(using any(), any()))
       .thenReturn(Future.successful(Trustees(trustees)))
 
-    when(mockConnector.removeTrustee(any(), any())(any(), any()))
+    when(mockConnector.removeTrustee(any(), any())(using any(), any()))
       .thenReturn(Future.successful(HttpResponse(200, "")))
   }
 
@@ -96,7 +96,7 @@ class RemoveTrusteeControllerSpec
 
       status(result) mustEqual OK
 
-      contentAsString(result) mustEqual view(messagesPrefix, form, index, content, formRoute)(
+      contentAsString(result) mustEqual view(messagesPrefix, form, index, content, formRoute)(using
         request,
         messages
       ).toString
@@ -130,7 +130,7 @@ class RemoveTrusteeControllerSpec
 
         val index = 0
 
-        when(mockConnector.getTrustees(any())(any(), any()))
+        when(mockConnector.getTrustees(any())(using any(), any()))
           .thenReturn(Future.failed(new IndexOutOfBoundsException("")))
 
         val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -146,7 +146,7 @@ class RemoveTrusteeControllerSpec
         status(result) mustEqual NOT_FOUND
 
         contentAsString(result) mustEqual
-          view()(request, messages).toString
+          view()(using request, messages).toString
 
         application.stop()
       }
@@ -195,7 +195,7 @@ class RemoveTrusteeControllerSpec
         redirectLocation(result).value mustEqual controllers.routes.AddATrusteeController.onPageLoad().url
 
         val captor = ArgumentCaptor.forClass(classOf[RemoveTrustee])
-        verify(mockConnector).removeTrustee(any(), captor.capture)(any(), any())
+        verify(mockConnector).removeTrustee(any(), captor.capture)(using any(), any())
         captor.getValue.`type` mustBe INDIVIDUAL_TRUSTEE
 
         application.stop()
@@ -222,7 +222,7 @@ class RemoveTrusteeControllerSpec
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(messagesPrefix, boundForm, index, content, formRoute)(request, messages).toString
+        view(messagesPrefix, boundForm, index, content, formRoute)(using request, messages).toString
 
       application.stop()
     }
@@ -266,7 +266,7 @@ class RemoveTrusteeControllerSpec
 
       val index = 0
 
-      when(mockConnector.getTrustees(any())(any(), any()))
+      when(mockConnector.getTrustees(any())(using any(), any()))
         .thenReturn(Future.failed(new IndexOutOfBoundsException("")))
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -283,7 +283,7 @@ class RemoveTrusteeControllerSpec
       status(result) mustEqual NOT_FOUND
 
       contentAsString(result) mustEqual
-        view()(request, messages).toString
+        view()(using request, messages).toString
 
       application.stop()
     }

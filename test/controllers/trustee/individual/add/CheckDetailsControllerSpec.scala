@@ -29,7 +29,7 @@ import pages.trustee.individual.NamePage
 import play.api.Application
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.AffinityGroup.Agent
 import uk.gov.hmrc.http.HttpResponse
 import utils.print.checkYourAnswers.TrusteeIndividualPrintHelper
@@ -77,10 +77,10 @@ class CheckDetailsControllerSpec extends SpecBase with ScalaFutures with BeforeA
   override def beforeEach(): Unit = {
     reset(mockConnector)
 
-    when(mockConnector.getTrustees(any())(any(), any()))
+    when(mockConnector.getTrustees(any())(using any(), any()))
       .thenReturn(Future.successful(Trustees(List(trustee))))
 
-    when(mockConnector.addTrustee(any(), any())(any(), any()))
+    when(mockConnector.addTrustee(any(), any())(using any(), any()))
       .thenReturn(Future.successful(HttpResponse(OK, "")))
   }
 
@@ -93,14 +93,14 @@ class CheckDetailsControllerSpec extends SpecBase with ScalaFutures with BeforeA
 
     "return OK and the correct view for a GET" in {
       val answerSection: AnswerSection = AnswerSection(None, Nil)
-      when(printHelper.print(any(), any(), any())(any())).thenReturn(answerSection)
+      when(printHelper.print(any(), any(), any())(using any())).thenReturn(answerSection)
       val application                  = createApplication()
       val request                      = FakeRequest(GET, onPageLoadRoute)
       val result                       = route(application, request).value
       val view                         = application.injector.instanceOf[CheckDetailsView]
       status(result) mustEqual OK
       contentAsString(result) mustEqual
-        view(answerSection)(request, messages).toString
+        view(answerSection)(using request, messages).toString
     }
 
     "redirect to the 'add a trustee' page when submitted" in {

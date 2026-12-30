@@ -31,8 +31,8 @@ class NameViewSpec extends StringViewBehaviours {
 
   "TrusteeBusinessName view" must {
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, true)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, true)(using fakeRequest, messages)
 
     behave like normalPage(applyView(form), messageKeyPrefix)
 
@@ -52,8 +52,8 @@ class NameViewSpec extends StringViewBehaviours {
 
   "Name view for a UK registered company" must {
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, true)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, true)(using fakeRequest, messages)
 
     "display hint text" in {
       val doc = asDocument(applyView(form))
@@ -63,8 +63,8 @@ class NameViewSpec extends StringViewBehaviours {
 
   "Name view for a non-UK registered company" must {
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, false)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, false)(using fakeRequest, messages)
 
     "hint text not displayed" in {
       val doc = asDocument(applyView(form))

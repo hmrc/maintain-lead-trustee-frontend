@@ -16,7 +16,7 @@
 
 package controllers.leadtrustee.organisation
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.leadtrustee.actions.NameRequiredAction
 import forms.NonUkAddressFormProvider
 import javax.inject.Inject
@@ -41,13 +41,14 @@ class NonUkAddressController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: NonUkAddressView,
   countryOptions: CountryOptionsNonUK
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider()
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>
-    val preparedForm = request.userAnswers.get(NonUkAddressPage) match {
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(NonUkAddressPage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }
@@ -55,7 +56,8 @@ class NonUkAddressController @Inject() (
     Ok(view(preparedForm, countryOptions.options(), request.leadTrusteeName))
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

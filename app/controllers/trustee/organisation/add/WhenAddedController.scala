@@ -40,11 +40,12 @@ class WhenAddedController @Inject() (
   formProvider: DateAddedToTrustFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: WhenAddedView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { implicit request =>
-    val form = formProvider.withPrefixAndTrustStartDate("trustee.whenAdded", request.userAnswers.whenTrustSetup)
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    given currentRequest: request.type = request
+    val form                           = formProvider.withPrefixAndTrustStartDate("trustee.whenAdded", request.userAnswers.whenTrustSetup)
 
     val preparedForm = request.userAnswers.get(WhenAddedPage) match {
       case None        => form
@@ -54,8 +55,9 @@ class WhenAddedController @Inject() (
     Ok(view(preparedForm, request.trusteeName))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
-    val form = formProvider.withPrefixAndTrustStartDate("trustee.whenAdded", request.userAnswers.whenTrustSetup)
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+    given currentRequest: request.type = request
+    val form                           = formProvider.withPrefixAndTrustStartDate("trustee.whenAdded", request.userAnswers.whenTrustSetup)
 
     form
       .bindFromRequest()

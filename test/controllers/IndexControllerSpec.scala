@@ -21,11 +21,11 @@ import connectors.TrustConnector
 import models.TaskStatus.InProgress
 import models.{TrustDetails, UserAnswers}
 import org.mockito.{ArgumentCaptor, Mockito}
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{verify, when}
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustsStoreService
 import uk.gov.hmrc.http.HttpResponse
 
@@ -45,15 +45,15 @@ class IndexControllerSpec extends SpecBase {
       val mockTrustConnector     = Mockito.mock(classOf[TrustConnector])
       val mockTrustsStoreService = Mockito.mock(classOf[TrustsStoreService])
 
-      when(mockTrustConnector.getTrustDetails(any())(any(), any()))
+      when(mockTrustConnector.getTrustDetails(any())(using any(), any()))
         .thenReturn(
           Future.successful(TrustDetails(startDate = LocalDate.parse(startDate), trustTaxable = Some(isTaxable)))
         )
 
-      when(mockTrustsStoreService.updateTaskStatus(any(), any())(any(), any()))
+      when(mockTrustsStoreService.updateTaskStatus(any(), any())(using any(), any()))
         .thenReturn(Future.successful(HttpResponse(OK, "")))
 
-      when(mockTrustConnector.isTrust5mld(any())(any(), any()))
+      when(mockTrustConnector.isTrust5mld(any())(using any(), any()))
         .thenReturn(Future.successful(isUnderlyingData5mld))
 
       val application = applicationBuilder(userAnswers = None)
@@ -79,7 +79,7 @@ class IndexControllerSpec extends SpecBase {
       uaCaptor.getValue.whenTrustSetup mustBe LocalDate.parse(startDate)
       uaCaptor.getValue.isTaxable      mustBe isTaxable
 
-      verify(mockTrustsStoreService).updateTaskStatus(eqTo(identifier), eqTo(InProgress))(any(), any())
+      verify(mockTrustsStoreService).updateTaskStatus(eqTo(identifier), eqTo(InProgress))(using any(), any())
 
       application.stop()
     }

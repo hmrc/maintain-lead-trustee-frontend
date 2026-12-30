@@ -26,7 +26,7 @@ import pages.leadtrustee.organisation.{NamePage, TelephoneNumberPage}
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import views.html.leadtrustee.organisation.TelephoneNumberView
 
@@ -63,7 +63,7 @@ class TelephoneNumberControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, name)(request, messages).toString
+        view(form, name)(using request, messages).toString
 
       application.stop()
     }
@@ -83,7 +83,7 @@ class TelephoneNumberControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill("4132"), name)(request, messages).toString
+        view(form.fill("4132"), name)(using request, messages).toString
 
       application.stop()
     }
@@ -130,7 +130,7 @@ class TelephoneNumberControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, name)(request, messages).toString
+        view(boundForm, name)(using request, messages).toString
 
       application.stop()
     }

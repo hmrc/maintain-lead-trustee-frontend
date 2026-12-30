@@ -26,7 +26,7 @@ import org.mockito.Mockito
 import pages.leadtrustee.individual.{NamePage, NonUkAddressPage}
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import utils.countryOptions.CountryOptionsNonUK
 import views.html.leadtrustee.individual.NonUkAddressView
@@ -69,7 +69,7 @@ class NonUkAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, countryOptions.options(), name.displayName)(request, messages).toString
+        view(form, countryOptions.options(), name.displayName)(using request, messages).toString
 
       application.stop()
     }
@@ -91,7 +91,7 @@ class NonUkAddressControllerSpec extends SpecBase {
           form.fill(NonUkAddress("value 1", "value 2", None, "the country")),
           countryOptions.options(),
           name.displayName
-        )(request, messages).toString
+        )(using request, messages).toString
 
       application.stop()
     }
@@ -136,7 +136,7 @@ class NonUkAddressControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, countryOptions.options(), name.displayName)(request, messages).toString
+        view(boundForm, countryOptions.options(), name.displayName)(using request, messages).toString
 
       application.stop()
     }

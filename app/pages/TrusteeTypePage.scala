@@ -16,7 +16,7 @@
 
 package pages
 
-import models.TrusteeType._
+import models.TrusteeType.*
 import models.{TrusteeType, UserAnswers}
 import play.api.libs.json.JsPath
 

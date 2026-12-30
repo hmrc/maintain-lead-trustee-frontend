@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.trustee.routes._
+@import controllers.trustee.routes.*
 @import models.IndividualOrBusiness
 @import views.html.components.{ErrorSummary, InputRadio, SubmitButton}
 
@@ -26,7 +26,7 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_])(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?])(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("trustee.individualOrBusiness.title")}",

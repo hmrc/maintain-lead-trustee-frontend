@@ -36,8 +36,8 @@ class UkCitizenViewSpec extends YesNoViewBehaviours {
 
       val view = viewFor[UkCitizenView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, name, readOnly = false)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, name, readOnly = false)(using fakeRequest, messages)
 
       behave like dynamicTitlePage(applyView(form), messageKeyPrefix, name)
 
@@ -58,8 +58,8 @@ class UkCitizenViewSpec extends YesNoViewBehaviours {
 
       val view = viewFor[UkCitizenView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, name, readOnly = true)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, name, readOnly = true)(using fakeRequest, messages)
 
       behave like dynamicTitlePage(applyView(form), messageKeyPrefix, name)
 

@@ -20,7 +20,7 @@ import forms.helpers.WhitespaceHelper.emptyToNone
 import forms.mappings.Mappings
 import models.NonUkAddress
 import play.api.data.Form
-import play.api.data.Forms._
+import play.api.data.Forms.*
 
 import javax.inject.Inject
 
@@ -64,7 +64,7 @@ class NonUkAddressFormProvider @Inject() extends Mappings {
               nonEmptyString("country", "nonUkAddress.error.country.required")
             )
           )
-    )(NonUkAddress.apply)(NonUkAddress.unapply)
+    )(NonUkAddress.apply)(value => Some(Tuple.fromProductTyped(value)))
   )
 
 }

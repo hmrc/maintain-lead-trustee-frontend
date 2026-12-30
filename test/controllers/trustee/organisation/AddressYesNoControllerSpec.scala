@@ -23,7 +23,7 @@ import navigation.Navigator
 import pages.trustee.organisation.{AddressYesNoPage, NamePage}
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.trustee.organisation.AddressYesNoView
 
 class AddressYesNoControllerSpec extends SpecBase {
@@ -55,7 +55,7 @@ class AddressYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, NormalMode, name)(request, messages).toString
+        view(form, NormalMode, name)(using request, messages).toString
 
       application.stop()
     }
@@ -81,7 +81,7 @@ class AddressYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), NormalMode, name)(request, messages).toString
+        view(form.fill(true), NormalMode, name)(using request, messages).toString
 
       application.stop()
     }
@@ -130,7 +130,7 @@ class AddressYesNoControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, NormalMode, name)(request, messages).toString
+        view(boundForm, NormalMode, name)(using request, messages).toString
 
       application.stop()
     }

@@ -17,10 +17,10 @@
 package navigation.leadtrustee
 
 import base.SpecBase
-import controllers.leadtrustee.individual.routes._
+import controllers.leadtrustee.individual.routes.*
 import models.CombinedPassportOrIdCard
 import navigation.Navigator
-import pages.leadtrustee.individual._
+import pages.leadtrustee.individual.*
 
 import java.time.LocalDate
 

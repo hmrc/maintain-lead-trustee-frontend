@@ -18,8 +18,8 @@ package mapping.mappers.leadtrustee
 
 import base.SpecBase
 import models.Constants.GB
-import models._
-import pages.leadtrustee.organisation._
+import models.*
+import pages.leadtrustee.organisation.*
 
 class LeadTrusteeOrganisationMapperSpec extends SpecBase {
 

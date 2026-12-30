@@ -38,15 +38,17 @@ class ChangeLeadTrusteeController @Inject() (
   playbackRepository: PlaybackRepository,
   view: ChangeLeadTrusteeView,
   errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
-  def onPageLoad(): Action[AnyContent] = Action { implicit request =>
+  def onPageLoad(): Action[AnyContent] = Action { request =>
+    given currentRequest: request.type = request
     Ok(view())
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
-    val logInfo = s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: ${request.userAnswers.identifier}]"
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
+    val logInfo                        = s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: ${request.userAnswers.identifier}]"
 
     trustService.getAllTrustees(request.userAnswers.identifier).flatMap { case AllTrustees(_, trustees) =>
       val eligibleToPromote: Seq[Trustee] = trustees.filter(_.isEligibleToBeLeadTrustee)

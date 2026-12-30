@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.leadtrustee.individual.routes._
+@import controllers.leadtrustee.individual.routes.*
 @import views.html.components.{ErrorSummary, InputText, SubmitButton}
 
 @this(
@@ -25,7 +25,7 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_], name: String, readOnly: Boolean)(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?], name: String, readOnly: Boolean)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("leadtrustee.individual.nationalInsuranceNumber.title")}",

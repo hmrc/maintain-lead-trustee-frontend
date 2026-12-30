@@ -16,7 +16,7 @@
 
 package controllers.leadtrustee.organisation
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.leadtrustee.actions.NameRequiredAction
 import forms.YesNoFormProvider
 import javax.inject.Inject
@@ -39,13 +39,14 @@ class EmailAddressYesNoController @Inject() (
   formProvider: YesNoFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: EmailAddressYesNoView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider.withPrefix("leadtrustee.organisation.emailAddressYesNo")
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>
-    val preparedForm = request.userAnswers.get(EmailAddressYesNoPage) match {
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(EmailAddressYesNoPage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }
@@ -53,7 +54,8 @@ class EmailAddressYesNoController @Inject() (
     Ok(view(preparedForm, request.leadTrusteeName))
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

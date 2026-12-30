@@ -42,29 +42,30 @@ class UtrController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: UtrView,
   trustsService: TrustService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
-  private def form(utrs: List[String])(implicit request: LeadTrusteeNameRequest[AnyContent]): Form[String] =
+  private def form(utrs: List[String])(using request: LeadTrusteeNameRequest[AnyContent]): Form[String] =
     formProvider.apply("leadtrustee.organisation.utr", request.userAnswers.identifier, utrs)
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async {
-    implicit request =>
-      trustsService.getBusinessUtrs(
-        request.userAnswers.identifier,
-        request.userAnswers.get(IndexPage),
-        adding = false
-      ) map { utrs =>
-        val preparedForm = request.userAnswers.get(UtrPage) match {
-          case None        => form(utrs)
-          case Some(value) => form(utrs).fill(value)
-        }
-
-        Ok(view(preparedForm, request.leadTrusteeName))
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
+    trustsService.getBusinessUtrs(
+      request.userAnswers.identifier,
+      request.userAnswers.get(IndexPage),
+      adding = false
+    ) map { utrs =>
+      val preparedForm = request.userAnswers.get(UtrPage) match {
+        case None        => form(utrs)
+        case Some(value) => form(utrs).fill(value)
       }
+
+      Ok(view(preparedForm, request.leadTrusteeName))
+    }
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     trustsService.getBusinessUtrs(
       request.userAnswers.identifier,
       request.userAnswers.get(IndexPage),
@@ -73,7 +74,7 @@ class UtrController @Inject() (
       form(utrs)
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, request.leadTrusteeName))),
+          (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, request.leadTrusteeName))),
           value =>
             for {
               updatedAnswers <- Future.fromTry(request.userAnswers.set(UtrPage, value))

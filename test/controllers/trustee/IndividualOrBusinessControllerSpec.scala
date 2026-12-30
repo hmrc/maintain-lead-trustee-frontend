@@ -26,7 +26,7 @@ import org.mockito.Mockito
 import pages.trustee.IndividualOrBusinessPage
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import views.html.trustee.IndividualOrBusinessView
 
@@ -54,7 +54,7 @@ class IndividualOrBusinessControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form)(request, messages).toString
+        view(form)(using request, messages).toString
 
       application.stop()
     }
@@ -74,7 +74,7 @@ class IndividualOrBusinessControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(Individual))(request, messages).toString
+        view(form.fill(Individual))(using request, messages).toString
 
       application.stop()
     }
@@ -119,7 +119,7 @@ class IndividualOrBusinessControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm)(request, messages).toString
+        view(boundForm)(using request, messages).toString
 
       application.stop()
     }

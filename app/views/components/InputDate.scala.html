@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import utils.DateErrorFormatter._
+@import utils.DateErrorFormatter.*
 @import viewmodels.Link
 
 @this(
@@ -31,7 +31,7 @@
     legendAsHeading: Boolean = false,
     extraText: Option[String] = None,
     readOnly: Boolean = false
-)(implicit messages: Messages)
+)(using messages: Messages)
 
 @govukDateInput(DateInput(
     fieldset = Some(Fieldset(

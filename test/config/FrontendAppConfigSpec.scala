@@ -140,7 +140,7 @@ class FrontendAppConfigSpec extends SpecBase {
       "in English mode" must {
         "return trusts helpline URL" in {
           val messages = MessagesImpl(Lang("en"), messagesApi)
-          config.helplineUrl(messages) mustBe
+          config.helplineUrl(using messages) mustBe
             "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/trusts"
         }
       }
@@ -148,7 +148,7 @@ class FrontendAppConfigSpec extends SpecBase {
       "in Welsh mode" must {
         "return Welsh language helpline URL" in {
           val messages = MessagesImpl(Lang("cy"), messagesApi)
-          config.helplineUrl(messages) mustBe
+          config.helplineUrl(using messages) mustBe
             "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/welsh-language-helplines"
         }
       }

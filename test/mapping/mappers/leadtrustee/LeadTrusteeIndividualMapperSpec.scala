@@ -19,8 +19,8 @@ package mapping.mappers.leadtrustee
 import base.SpecBase
 import models.BpMatchStatus.FullyMatched
 import models.Constants.GB
-import models._
-import pages.leadtrustee.individual._
+import models.*
+import pages.leadtrustee.individual.*
 
 import java.time.LocalDate
 

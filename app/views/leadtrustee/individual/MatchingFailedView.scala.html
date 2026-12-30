@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.leadtrustee.individual.routes._
+@import controllers.leadtrustee.individual.routes.*
 @import views.html.components.{HeadingWithCaption, SubmitButton}
 
 @this(
@@ -24,7 +24,7 @@
     submitButton: SubmitButton
 )
 
-@(numberOfFailedAttempts: Int, numberOfRemainingAttempts: Int)(implicit request: RequestHeader, messages: Messages)
+@(numberOfFailedAttempts: Int, numberOfRemainingAttempts: Int)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages("leadTrustee.individual.matching.failed.title"),

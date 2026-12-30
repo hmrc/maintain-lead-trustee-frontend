@@ -24,7 +24,7 @@ case class RemoveTrustee(`type`: String, index: Int, endDate: LocalDate)
 
 object RemoveTrustee {
 
-  implicit val formats: Format[RemoveTrustee] = Json.format[RemoveTrustee]
+  given formats: Format[RemoveTrustee] = Json.format[RemoveTrustee]
 
   def apply(`type`: String, index: Int): RemoveTrustee = RemoveTrustee(`type`, index, LocalDate.now)
 

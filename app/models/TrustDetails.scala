@@ -27,6 +27,6 @@ case class TrustDetails(startDate: LocalDate, trustTaxable: Option[Boolean]) {
 
 object TrustDetails {
 
-  implicit val formats: Format[TrustDetails] = Json.format[TrustDetails]
+  given formats: Format[TrustDetails] = Json.format[TrustDetails]
 
 }

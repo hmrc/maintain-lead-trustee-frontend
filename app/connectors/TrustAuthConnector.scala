@@ -28,15 +28,15 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @ImplementedBy(classOf[TrustAuthConnectorImpl])
 trait TrustAuthConnector {
-  def agentIsAuthorised()(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[TrustAuthResponse]
-  def authorisedForUtr(utr: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[TrustAuthResponse]
+  def agentIsAuthorised()(using hc: HeaderCarrier, ec: ExecutionContext): Future[TrustAuthResponse]
+  def authorisedForUtr(utr: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[TrustAuthResponse]
 }
 
 class TrustAuthConnectorImpl @Inject() (http: HttpClientV2, config: FrontendAppConfig) extends TrustAuthConnector {
 
   private val baseUrl: String = config.trustAuthUrl + "/trusts-auth"
 
-  override def agentIsAuthorised()(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[TrustAuthResponse] = {
+  override def agentIsAuthorised()(using hc: HeaderCarrier, ec: ExecutionContext): Future[TrustAuthResponse] = {
     val url = s"$baseUrl/agent-authorised"
     http.get(url"$url").execute[TrustAuthResponse].recoverWith { case _ =>
       Future.successful(TrustAuthInternalServerError)
@@ -45,7 +45,7 @@ class TrustAuthConnectorImpl @Inject() (http: HttpClientV2, config: FrontendAppC
 
   override def authorisedForUtr(
     utr: String
-  )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[TrustAuthResponse] = {
+  )(using hc: HeaderCarrier, ec: ExecutionContext): Future[TrustAuthResponse] = {
     val url = s"$baseUrl/authorised/$utr"
     http.get(url"$url").execute[TrustAuthResponse].recoverWith { case _ =>
       Future.successful(TrustAuthInternalServerError)

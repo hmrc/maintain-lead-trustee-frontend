@@ -16,11 +16,11 @@
 
 package controllers.leadtrustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.leadtrustee.actions.NameRequiredAction
 import forms.CombinedPassportOrIdCardDetailsFormProvider
 import models.CombinedPassportOrIdCard
-import models.DetailsType._
+import models.DetailsType.*
 import navigation.Navigator
 import pages.leadtrustee.individual.PassportOrIdCardDetailsPage
 import play.api.data.Form
@@ -44,14 +44,15 @@ class PassportOrIdCardController @Inject() (
   countryOptions: CountryOptions,
   val controllerComponents: MessagesControllerComponents,
   view: PassportOrIdCardDetailsView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[CombinedPassportOrIdCard] =
     formProvider.withPrefix("leadtrustee.individual.passportOrIdCardDetails")
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>
-    val preparedForm = request.userAnswers.get(PassportOrIdCardDetailsPage) match {
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(PassportOrIdCardDetailsPage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }
@@ -59,7 +60,8 @@ class PassportOrIdCardController @Inject() (
     Ok(view(preparedForm, request.leadTrusteeName, countryOptions.options()))
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

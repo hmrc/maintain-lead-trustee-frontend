@@ -17,10 +17,10 @@
 package utils.print.checkYourAnswers
 
 import com.google.inject.Inject
-import controllers.leadtrustee.individual.routes._
+import controllers.leadtrustee.individual.routes.*
 import models.UserAnswers
 import pages.leadtrustee.IndividualOrBusinessPage
-import pages.leadtrustee.individual._
+import pages.leadtrustee.individual.*
 import play.api.i18n.Messages
 import queries.Gettable
 import utils.print.AnswerRowConverter
@@ -28,7 +28,7 @@ import viewmodels.{AnswerRow, AnswerSection}
 
 class LeadTrusteeIndividualPrintHelper @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  def print(userAnswers: UserAnswers, trusteeName: String)(implicit messages: Messages): AnswerSection = {
+  def print(userAnswers: UserAnswers, trusteeName: String)(using messages: Messages): AnswerSection = {
 
     val bound = answerRowConverter.bind(userAnswers, trusteeName)
 

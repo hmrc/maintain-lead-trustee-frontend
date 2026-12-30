@@ -16,11 +16,11 @@
 
 package mapping.mappers.trustee
 
-import models._
+import models.*
 import pages.QuestionPage
-import pages.trustee.individual._
-import pages.trustee.individual.add._
-import play.api.libs.functional.syntax._
+import pages.trustee.individual.*
+import pages.trustee.individual.add.*
+import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsSuccess, Reads}
 
 import java.time.LocalDate
@@ -38,7 +38,7 @@ class TrusteeIndividualMapper extends TrusteeMapper[TrusteeIndividual] {
       readMentalCapacity and
       WhenAddedPage.path.read[LocalDate] and
       Reads(_ => JsSuccess(true))
-  )(TrusteeIndividual.apply _)
+  )(TrusteeIndividual.apply)
 
   private def readIdentification: Reads[Option[IndividualIdentification]] =
     NationalInsuranceNumberYesNoPage.path.readNullable[Boolean].flatMap[Option[IndividualIdentification]] {

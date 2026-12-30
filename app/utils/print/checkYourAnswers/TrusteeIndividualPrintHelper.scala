@@ -17,18 +17,18 @@
 package utils.print.checkYourAnswers
 
 import com.google.inject.Inject
-import controllers.trustee.individual.add.routes._
-import controllers.trustee.individual.routes._
+import controllers.trustee.individual.add.routes.*
+import controllers.trustee.individual.routes.*
 import models.{CheckMode, Mode, NormalMode, UserAnswers}
-import pages.trustee.individual._
-import pages.trustee.individual.add._
+import pages.trustee.individual.*
+import pages.trustee.individual.add.*
 import play.api.i18n.Messages
 import utils.print.AnswerRowConverter
 import viewmodels.{AnswerRow, AnswerSection}
 
 class TrusteeIndividualPrintHelper @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  def print(userAnswers: UserAnswers, adding: Boolean, name: String)(implicit messages: Messages): AnswerSection = {
+  def print(userAnswers: UserAnswers, adding: Boolean, name: String)(using messages: Messages): AnswerSection = {
 
     val bound = answerRowConverter.bind(userAnswers, name)
 

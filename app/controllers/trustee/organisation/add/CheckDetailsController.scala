@@ -18,7 +18,7 @@ package controllers.trustee.organisation.add
 
 import config.FrontendAppConfig
 import connectors.TrustConnector
-import controllers.actions._
+import controllers.actions.*
 import controllers.trustee.actions.NameRequiredAction
 import handlers.ErrorHandler
 import mapping.mappers.TrusteeMappers
@@ -44,16 +44,18 @@ class CheckDetailsController @Inject() (
   trustConnector: TrustConnector,
   val appConfig: FrontendAppConfig,
   errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { implicit request =>
-    val section: AnswerSection =
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    given currentRequest: request.type = request
+    val section: AnswerSection         =
       printHelper.printOrganisationTrustee(request.userAnswers, adding = true, request.trusteeName)
     Ok(view(section))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+    given currentRequest: request.type = request
     trustConnector.getTrustees(request.userAnswers.identifier).flatMap { data =>
       val mapperDetails = mapper.mapToTrusteeOrganisation(request.userAnswers)
       mapperDetails match {

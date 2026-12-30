@@ -14,7 +14,6 @@
  * limitations under the License.
  *@
 
-@import controllers.routes._
 @import viewmodels.RadioOption
 @import views.html.components.{ErrorSummary, Heading, InputRadio, SubmitButton}
 
@@ -27,16 +26,16 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_], leadTrustee: String, existingOptions: List[RadioOption], hasTrusteesLackingMentalCapacity: Boolean)(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?], leadTrustee: String, existingOptions: List[RadioOption], hasTrusteesLackingMentalCapacity: Boolean)(using request: RequestHeader, messages: Messages)
 
-@checkMentalCapacityLink = {<a id="link--checkMentalCapacity" class="govuk-link" href="@AddATrusteeController.onPageLoad().url">@messages("replacingLeadTrustee.mentalCapacity.p2.link")</a>}
+@checkMentalCapacityLink = {<a id="link--checkMentalCapacity" class="govuk-link" href="@controllers.routes.AddATrusteeController.onPageLoad().url">@messages("replacingLeadTrustee.mentalCapacity.p2.link")</a>}
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("replacingLeadTrustee.title")}",
     showBackLink = true
 ) {
 
-    @formHelper(action = ReplacingLeadTrusteeController.onSubmit(), Symbol("autoComplete") -> "off") {
+    @formHelper(action = controllers.routes.ReplacingLeadTrusteeController.onSubmit(), Symbol("autoComplete") -> "off") {
 
         @errorSummary(form.errors, existingOptions)
 

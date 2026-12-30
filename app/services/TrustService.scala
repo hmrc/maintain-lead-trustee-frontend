@@ -17,7 +17,7 @@
 package services
 
 import connectors.TrustConnector
-import models._
+import models.*
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse}
 
 import javax.inject.Inject
@@ -25,25 +25,25 @@ import scala.concurrent.{ExecutionContext, Future}
 
 trait TrustService {
 
-  def getAllTrustees(identifier: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[AllTrustees]
+  def getAllTrustees(identifier: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[AllTrustees]
 
-  def getLeadTrustee(identifier: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Option[LeadTrustee]]
+  def getLeadTrustee(identifier: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Option[LeadTrustee]]
 
-  def getTrustees(identifier: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Trustees]
+  def getTrustees(identifier: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Trustees]
 
-  def removeTrustee(identifier: String, trustee: RemoveTrustee)(implicit
+  def removeTrustee(identifier: String, trustee: RemoveTrustee)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse]
 
-  def getTrustee(identifier: String, index: Int)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Trustee]
+  def getTrustee(identifier: String, index: Int)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Trustee]
 
-  def getBusinessUtrs(identifier: String, index: Option[Int], adding: Boolean)(implicit
+  def getBusinessUtrs(identifier: String, index: Option[Int], adding: Boolean)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[List[String]]
 
-  def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(implicit
+  def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[List[String]]
@@ -54,7 +54,7 @@ class TrustServiceImpl @Inject() (connector: TrustConnector) extends TrustServic
 
   override def getAllTrustees(
     identifier: String
-  )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[AllTrustees] =
+  )(using hc: HeaderCarrier, ec: ExecutionContext): Future[AllTrustees] =
     for {
       lead     <- getLeadTrustee(identifier)
       trustees <- getTrustees(identifier)
@@ -62,19 +62,19 @@ class TrustServiceImpl @Inject() (connector: TrustConnector) extends TrustServic
 
   override def getLeadTrustee(
     identifier: String
-  )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Option[LeadTrustee]] =
+  )(using hc: HeaderCarrier, ec: ExecutionContext): Future[Option[LeadTrustee]] =
     connector.getLeadTrustee(identifier).map(Some(_))
 
-  override def getTrustees(identifier: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Trustees] =
+  override def getTrustees(identifier: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Trustees] =
     connector.getTrustees(identifier)
 
-  override def removeTrustee(identifier: String, trustee: RemoveTrustee)(implicit
+  override def removeTrustee(identifier: String, trustee: RemoveTrustee)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] =
     connector.removeTrustee(identifier, trustee)
 
-  override def getTrustee(identifier: String, index: Int)(implicit
+  override def getTrustee(identifier: String, index: Int)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[Trustee] =
@@ -85,7 +85,7 @@ class TrustServiceImpl @Inject() (connector: TrustConnector) extends TrustServic
       }
     }
 
-  override def getBusinessUtrs(identifier: String, index: Option[Int], adding: Boolean)(implicit
+  override def getBusinessUtrs(identifier: String, index: Option[Int], adding: Boolean)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[List[String]] =
@@ -104,7 +104,7 @@ class TrustServiceImpl @Inject() (connector: TrustConnector) extends TrustServic
       leadTrusteeUtr.toList ++ trusteeUtrs
     }
 
-  override def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(implicit
+  override def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[List[String]] =

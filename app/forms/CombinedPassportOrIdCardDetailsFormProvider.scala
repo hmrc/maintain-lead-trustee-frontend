@@ -71,7 +71,7 @@ class CombinedPassportOrIdCardDetailsFormProvider @Inject() (config: FrontendApp
         )
       ),
       "detailsType" -> enumerable[DetailsType]()
-    )(CombinedPassportOrIdCard.apply)(CombinedPassportOrIdCard.unapply)
+    )(CombinedPassportOrIdCard.apply)(value => Some(Tuple.fromProductTyped(value)))
   )
 
 }

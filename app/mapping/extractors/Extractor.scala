@@ -74,7 +74,7 @@ trait Extractor {
     page: QuestionPage[String]
   ): Try[UserAnswers]
 
-  def extractValue[T](optionalValue: Option[T], page: QuestionPage[T], answers: UserAnswers)(implicit
+  def extractValue[T](optionalValue: Option[T], page: QuestionPage[T], answers: UserAnswers)(using
     wts: Writes[T]
   ): Try[UserAnswers] =
     optionalValue match {
@@ -87,7 +87,7 @@ trait Extractor {
     yesNoPage: QuestionPage[Boolean],
     page: QuestionPage[T],
     answers: UserAnswers
-  )(implicit wts: Writes[T]): Try[UserAnswers] =
+  )(using wts: Writes[T]): Try[UserAnswers] =
     optionalValue match {
       case Some(value) =>
         answers

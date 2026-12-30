@@ -22,8 +22,8 @@ import forms.YesNoFormProvider
 import navigation.Navigator
 import pages.leadtrustee.organisation.CountryOfResidenceInTheUkYesNoPage
 import play.api.data.Form
-import play.api.i18n._
-import play.api.mvc._
+import play.api.i18n.*
+import play.api.mvc.*
 import repositories.PlaybackRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.leadtrustee.organisation.CountryOfResidenceInTheUkYesNoView
@@ -39,13 +39,14 @@ class CountryOfResidenceInTheUkYesNoController @Inject() (
   view: CountryOfResidenceInTheUkYesNoView,
   sessionRepository: PlaybackRepository,
   nameAction: NameRequiredAction
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private val form: Form[Boolean] = formProvider.withPrefix("leadtrustee.organisation.countryOfResidenceInTheUkYesNo")
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { implicit request =>
-    val preparedForm = request.userAnswers.get(CountryOfResidenceInTheUkYesNoPage) match {
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(CountryOfResidenceInTheUkYesNoPage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }
@@ -53,7 +54,8 @@ class CountryOfResidenceInTheUkYesNoController @Inject() (
     Ok(view(preparedForm, request.leadTrusteeName))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

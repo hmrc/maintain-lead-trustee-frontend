@@ -17,10 +17,10 @@
 package navigation.leadtrustee
 
 import base.SpecBase
-import controllers.leadtrustee.organisation.routes._
+import controllers.leadtrustee.organisation.routes.*
 import navigation.Navigator
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.leadtrustee.organisation._
+import pages.leadtrustee.organisation.*
 
 class OrganisationLeadTrusteeNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {
 

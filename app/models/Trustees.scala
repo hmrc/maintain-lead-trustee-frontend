@@ -21,5 +21,5 @@ import play.api.libs.json.{Format, Json}
 case class Trustees(trustees: List[Trustee])
 
 object Trustees {
-  implicit val trusteesFormat: Format[Trustees] = Json.format[Trustees]
+  given trusteesFormat: Format[Trustees] = Json.format[Trustees]
 }

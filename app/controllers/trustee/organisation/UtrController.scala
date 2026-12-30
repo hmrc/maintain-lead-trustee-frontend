@@ -44,15 +44,16 @@ class UtrController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: UtrView,
   trustsService: TrustService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
-  private def form(utrs: List[String])(implicit request: TrusteeNameRequest[AnyContent]): Form[String] =
+  private def form(utrs: List[String])(using request: TrusteeNameRequest[AnyContent]): Form[String] =
     formProvider.apply("trustee.organisation.utr", request.userAnswers.identifier, utrs)
 
   def onPageLoad(mode: Mode): Action[AnyContent] =
-    standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
-      val index = request.userAnswers.get(IndexPage)
+    standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+      given currentRequest: request.type = request
+      val index                          = request.userAnswers.get(IndexPage)
 
       trustsService.getBusinessUtrs(request.userAnswers.identifier, index, adding = index.isEmpty) map { utrs =>
         val preparedForm = request.userAnswers.get(UtrPage) match {
@@ -65,14 +66,15 @@ class UtrController @Inject() (
     }
 
   def onSubmit(mode: Mode): Action[AnyContent] =
-    standardActionSets.verifiedForUtr.andThen(nameAction).async { implicit request =>
-      val index = request.userAnswers.get(IndexPage)
+    standardActionSets.verifiedForUtr.andThen(nameAction).async { request =>
+      given currentRequest: request.type = request
+      val index                          = request.userAnswers.get(IndexPage)
 
       trustsService.getBusinessUtrs(request.userAnswers.identifier, index, adding = index.isEmpty) flatMap { utrs =>
         form(utrs)
           .bindFromRequest()
           .fold(
-            (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, mode, request.trusteeName))),
+            (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, mode, request.trusteeName))),
             value =>
               for {
                 updatedAnswers <- Future.fromTry(request.userAnswers.set(UtrPage, value))

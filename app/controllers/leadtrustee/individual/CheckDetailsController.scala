@@ -52,13 +52,14 @@ class CheckDetailsController @Inject() (
   repository: PlaybackRepository,
   nameAction: NameRequiredAction,
   errorHandler: ErrorHandler
-)(implicit val executionContext: ExecutionContext)
+)(using val executionContext: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
-  private def logInfo(implicit request: DataRequest[AnyContent]): String =
+  private def logInfo(using request: DataRequest[AnyContent]): String =
     s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: ${request.userAnswers.identifier}]"
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     connector.getLeadTrustee(request.userAnswers.identifier).flatMap {
       case ind: LeadTrusteeIndividual =>
         val answers: Try[UserAnswers] = extractor.extractLeadTrusteeIndividual(request.userAnswers, ind)
@@ -75,12 +76,11 @@ class CheckDetailsController @Inject() (
     }
   }
 
-  def onPageLoadUpdated(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    implicit request =>
-      renderLeadTrustee(request.userAnswers, request.leadTrusteeName)(request.request)
+  def onPageLoadUpdated(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    renderLeadTrustee(request.userAnswers, request.leadTrusteeName)(using request.request)
   }
 
-  private def renderLeadTrustee(userAnswers: UserAnswers, name: String)(implicit
+  private def renderLeadTrustee(userAnswers: UserAnswers, name: String)(using
     request: DataRequest[AnyContent]
   ): Result = {
     val section: AnswerSection = printHelper.printLeadIndividualTrustee(
@@ -91,18 +91,19 @@ class CheckDetailsController @Inject() (
     Ok(view(section))
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
-    val userAnswers = request.userAnswers
-    val identifier  = userAnswers.identifier
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
+    val userAnswers                    = request.userAnswers
+    val identifier                     = userAnswers.identifier
     mapper.mapToLeadTrusteeIndividual(userAnswers) match {
       case Some(leadTrustee) =>
         connectorCall(userAnswers, identifier, leadTrustee).flatMap {
-          case Right(response) =>
+          case Right(_)    =>
             logger.info(
               s"$logInfo [CheckDetailsController][onSubmit] redirecting to AddATrusteeController from Individual"
             )
             Future.successful(Redirect(controllers.routes.AddATrusteeController.onPageLoad()))
-          case Left(error)     =>
+          case Left(error) =>
             logger.error(
               s"$logInfo [CheckDetailsController][onSubmit] Failed to update the lead trustee due to : $error"
             )
@@ -116,7 +117,7 @@ class CheckDetailsController @Inject() (
     }
   }
 
-  private def connectorCall(userAnswers: UserAnswers, identifier: String, leadTrustee: LeadTrusteeIndividual)(implicit
+  private def connectorCall(userAnswers: UserAnswers, identifier: String, leadTrustee: LeadTrusteeIndividual)(using
     hc: HeaderCarrier,
     request: DataRequest[AnyContent]
   ): Future[Either[String, HttpResponse]] = {

@@ -16,10 +16,10 @@
 
 package mapping.mappers.leadtrustee
 
-import models._
+import models.*
 import pages.QuestionPage
-import pages.leadtrustee.individual._
-import play.api.libs.functional.syntax._
+import pages.leadtrustee.individual.*
+import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsSuccess, Reads}
 
 import java.time.LocalDate
@@ -43,7 +43,7 @@ class LeadTrusteeIndividualMapper extends LeadTrusteeMapper[LeadTrusteeIndividua
       readAddress and
       readCountryOfResidence and
       readCountryOfResidenceOrNationality(CountryOfNationalityInTheUkYesNoPage, CountryOfNationalityPage)
-  )(LeadTrusteeIndividual.apply _)
+  )(LeadTrusteeIndividual.apply)
 
   override def ukAddressYesNoPage: QuestionPage[Boolean]    = LiveInTheUkYesNoPage
   override def ukAddressPage: QuestionPage[UkAddress]       = UkAddressPage

@@ -15,7 +15,7 @@
  *@
 
 @import config.FrontendAppConfig
-@import controllers.leadtrustee.individual.routes._
+@import controllers.leadtrustee.individual.routes.*
 @import views.html.components.{HeadingWithCaption, Link}
 
 @this(
@@ -26,7 +26,7 @@
     link: Link
 )
 
-@(name: String)(implicit request: RequestHeader, messages: Messages)
+@(name: String)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages("leadTrustee.individual.matching.locked.title")

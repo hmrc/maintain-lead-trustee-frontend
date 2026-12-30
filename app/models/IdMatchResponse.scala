@@ -17,8 +17,8 @@
 package models
 
 import play.api.Logging
-import play.api.http.Status._
-import play.api.libs.json._
+import play.api.http.Status.*
+import play.api.libs.json.*
 import uk.gov.hmrc.http.{HttpReads, HttpResponse}
 
 sealed trait IdMatchResponse
@@ -27,7 +27,7 @@ case class SuccessfulOrUnsuccessfulMatchResponse(id: String, idMatch: Boolean) e
 
 object SuccessfulOrUnsuccessfulMatchResponse {
 
-  implicit val format: Format[SuccessfulOrUnsuccessfulMatchResponse] =
+  given format: Format[SuccessfulOrUnsuccessfulMatchResponse] =
     Json.format[SuccessfulOrUnsuccessfulMatchResponse]
 
 }
@@ -37,7 +37,7 @@ case class IdMatchErrorResponse(errors: Seq[String]) extends IdMatchResponse {
 }
 
 object IdMatchErrorResponse {
-  implicit val format: Format[IdMatchErrorResponse] = Json.format[IdMatchErrorResponse]
+  given format: Format[IdMatchErrorResponse] = Json.format[IdMatchErrorResponse]
 }
 
 case object InvalidIdMatchResponse extends IdMatchResponse
@@ -48,7 +48,7 @@ case object ServiceUnavailableResponse extends IdMatchResponse
 
 object IdMatchResponse extends Logging {
 
-  implicit lazy val httpReads: HttpReads[IdMatchResponse] = (_: String, _: String, response: HttpResponse) => {
+  given httpReads: HttpReads[IdMatchResponse] = (_: String, _: String, response: HttpResponse) => {
     logger.info(s"[IdMatchResponse] response status received from trusts-individual-check api: ${response.status}")
 
     lazy val errorLog: String = {

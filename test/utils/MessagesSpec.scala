@@ -26,7 +26,7 @@ class MessagesSpec extends SpecBase {
 
   private val logger = Logger(this.getClass)
 
-  implicit override lazy val messages: Messages = messagesApi.preferred(Seq(Lang("en"), Lang("cy")))
+  override given messages: Messages = messagesApi.preferred(Seq(Lang("en"), Lang("cy")))
 
   val MatchSingleQuoteOnly: Regex   = """\w+'{1}\w+""".r
   val MatchBacktickQuoteOnly: Regex = """`+""".r

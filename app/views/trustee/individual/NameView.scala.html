@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.trustee.individual.routes._
+@import controllers.trustee.individual.routes.*
 @import views.html.components.{ErrorSummary, InputText, SubmitButton}
 
 @this(
@@ -27,7 +27,7 @@
     govukHint: GovukHint
 )
 
-@(form: Form[_], mode: Mode)(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?], mode: Mode)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("trustee.individual.name.title")}",

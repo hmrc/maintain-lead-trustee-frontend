@@ -17,14 +17,14 @@
 package navigation.trustee
 
 import base.SpecBase
-import controllers.trustee.individual.add.{routes => addRts}
-import controllers.trustee.individual.amend.{routes => amendRts}
-import controllers.trustee.individual.{routes => rts}
+import controllers.trustee.individual.add.routes as addRts
+import controllers.trustee.individual.amend.routes as amendRts
+import controllers.trustee.individual.routes as rts
 import models.{CheckMode, CombinedPassportOrIdCard, NormalMode, UserAnswers, YesNoDontKnow}
 import navigation.Navigator
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.trustee.individual._
-import pages.trustee.individual.add._
+import pages.trustee.individual.*
+import pages.trustee.individual.add.*
 import pages.trustee.individual.amend.IndexPage
 
 import java.time.LocalDate

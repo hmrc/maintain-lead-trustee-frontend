@@ -26,12 +26,12 @@ class FakeDataRetrievalAction(dataToReturn: Option[UserAnswers]) extends DataRet
   override protected def transform[A](request: IdentifierRequest[A]): Future[OptionalDataRequest[A]] =
     dataToReturn match {
       case None              =>
-        Future(OptionalDataRequest(request.request, None, request.user))
+        Future.successful(OptionalDataRequest(request.request, None, request.user))
       case Some(userAnswers) =>
-        Future(OptionalDataRequest(request.request, Some(userAnswers), request.user))
+        Future.successful(OptionalDataRequest(request.request, Some(userAnswers), request.user))
     }
 
-  implicit override protected val executionContext: ExecutionContext =
+  override protected def executionContext: ExecutionContext =
     scala.concurrent.ExecutionContext.Implicits.global
 
 }

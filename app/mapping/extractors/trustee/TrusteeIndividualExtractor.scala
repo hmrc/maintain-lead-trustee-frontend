@@ -17,11 +17,11 @@
 package mapping.extractors.trustee
 
 import models.IndividualOrBusiness.Individual
-import models._
+import models.*
 import pages.QuestionPage
-import pages.trustee.individual._
+import pages.trustee.individual.*
 import pages.trustee.individual.add.WhenAddedPage
-import pages.trustee.individual.amend._
+import pages.trustee.individual.amend.*
 
 import scala.util.{Success, Try}
 

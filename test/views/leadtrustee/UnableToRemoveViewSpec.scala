@@ -30,7 +30,7 @@ class UnableToRemoveViewSpec extends OptionsViewBehaviours {
     val view = viewFor[UnableToRemoveView](Some(emptyUserAnswers))
 
     def applyView(): HtmlFormat.Appendable =
-      view.apply(name)(fakeRequest, messages)
+      view.apply(name)(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView(), messageKeyPrefix, name)
 

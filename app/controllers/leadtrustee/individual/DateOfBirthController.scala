@@ -42,17 +42,18 @@ class DateOfBirthController @Inject() (
   formProvider: DateOfBirthFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: DateOfBirthView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private def form: Form[LocalDate] =
     formProvider.withConfig("leadtrustee.individual.dateOfBirth", matchingLeadTrustee = true)
 
-  private def isLeadTrusteeMatched(implicit request: LeadTrusteeNameRequest[_]) =
+  private def isLeadTrusteeMatched(using request: LeadTrusteeNameRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { implicit request =>
-    val preparedForm = request.userAnswers.get(DateOfBirthPage) match {
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(DateOfBirthPage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }
@@ -60,7 +61,8 @@ class DateOfBirthController @Inject() (
     Ok(view(preparedForm, request.leadTrusteeName, isLeadTrusteeMatched))
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

@@ -16,7 +16,7 @@
 
 package controllers.leadtrustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.leadtrustee.actions.{LeadTrusteeNameRequest, NameRequiredAction}
 import forms.NationalInsuranceNumberFormProvider
 import handlers.ErrorHandler
@@ -52,35 +52,36 @@ class NationalInsuranceNumberController @Inject() (
   errorHandler: ErrorHandler,
   view: NationalInsuranceNumberView,
   trustsService: TrustService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   private def form(ninos: List[String]): Form[String] =
     formProvider.apply("leadtrustee.individual.nationalInsuranceNumber", ninos)
 
-  private def index(implicit request: LeadTrusteeNameRequest[AnyContent]): Option[Int] =
+  private def index(using request: LeadTrusteeNameRequest[AnyContent]): Option[Int] =
     request.userAnswers.get(IndexPage)
 
-  private def isLeadTrusteeMatched(implicit request: LeadTrusteeNameRequest[_]) =
+  private def isLeadTrusteeMatched(using request: LeadTrusteeNameRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched
 
-  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async {
-    implicit request =>
-      trustsService.getIndividualNinos(
-        request.userAnswers.identifier,
-        index,
-        adding = request.userAnswers.get(IsReplacingLeadTrusteePage).getOrElse(false)
-      ) map { ninos =>
-        val preparedForm = request.userAnswers.get(NationalInsuranceNumberPage) match {
-          case None        => form(ninos)
-          case Some(value) => form(ninos).fill(value)
-        }
-
-        Ok(view(preparedForm, request.leadTrusteeName, isLeadTrusteeMatched))
+  def onPageLoad(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
+    trustsService.getIndividualNinos(
+      request.userAnswers.identifier,
+      index,
+      adding = request.userAnswers.get(IsReplacingLeadTrusteePage).getOrElse(false)
+    ) map { ninos =>
+      val preparedForm = request.userAnswers.get(NationalInsuranceNumberPage) match {
+        case None        => form(ninos)
+        case Some(value) => form(ninos).fill(value)
       }
+
+      Ok(view(preparedForm, request.leadTrusteeName, isLeadTrusteeMatched))
+    }
   }
 
-  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { implicit request =>
+  def onSubmit(): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction).async { request =>
+    given currentRequest: request.type = request
     trustsService.getIndividualNinos(
       request.userAnswers.identifier,
       index,
@@ -112,7 +113,7 @@ class NationalInsuranceNumberController @Inject() (
   private def handleMatchResponse(
     matchResponse: TrustsIndividualCheckServiceResponse,
     updatedAnswersWithMatched: UserAnswers
-  )(implicit requestHeader: RequestHeader): Future[Result] =
+  )(using requestHeader: RequestHeader): Future[Result] =
     matchResponse match {
       case SuccessfulMatchResponse | ServiceNotIn5mldModeResponse =>
         Future.successful(Redirect(navigator.nextPage(NationalInsuranceNumberPage, updatedAnswersWithMatched)))

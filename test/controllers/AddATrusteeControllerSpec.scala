@@ -22,8 +22,8 @@ import forms.YesNoFormProvider
 import forms.trustee.AddATrusteeFormProvider
 import models.IndividualOrBusiness.Individual
 import models.TaskStatus.Completed
-import models._
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import models.*
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{reset, verify, when}
 import org.mockito.{ArgumentCaptor, Mockito}
 import org.scalatest.BeforeAndAfterEach
@@ -33,7 +33,7 @@ import play.api.data.Form
 import play.api.inject.bind
 import play.api.libs.json.Json
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustService
 import uk.gov.hmrc.auth.core.AffinityGroup.Agent
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse}
@@ -116,36 +116,36 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
 
     override def getLeadTrustee(
       identifier: String
-    )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Option[LeadTrustee]] =
+    )(using hc: HeaderCarrier, ec: ExecutionContext): Future[Option[LeadTrustee]] =
       ???
 
     override def getAllTrustees(
       identifier: String
-    )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[AllTrustees] =
+    )(using hc: HeaderCarrier, ec: ExecutionContext): Future[AllTrustees] =
       Future.successful(AllTrustees(leadTrustee, data.trustees))
 
-    override def getTrustees(identifier: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Trustees] =
+    override def getTrustees(identifier: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Trustees] =
       ???
 
-    override def getTrustee(identifier: String, index: Int)(implicit
+    override def getTrustee(identifier: String, index: Int)(using
       hc: HeaderCarrier,
       ec: ExecutionContext
     ): Future[Trustee] =
       ???
 
-    override def removeTrustee(identifier: String, trustee: RemoveTrustee)(implicit
+    override def removeTrustee(identifier: String, trustee: RemoveTrustee)(using
       hc: HeaderCarrier,
       ec: ExecutionContext
     ): Future[HttpResponse] =
       ???
 
-    override def getBusinessUtrs(identifier: String, index: Option[Int], adding: Boolean)(implicit
+    override def getBusinessUtrs(identifier: String, index: Option[Int], adding: Boolean)(using
       hc: HeaderCarrier,
       ec: ExecutionContext
     ): Future[List[String]] =
       ???
 
-    override def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(implicit
+    override def getIndividualNinos(identifier: String, index: Option[Int], adding: Boolean)(using
       hc: HeaderCarrier,
       ec: ExecutionContext
     ): Future[List[String]] =
@@ -156,7 +156,7 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
   override def beforeEach(): Unit = {
     reset(mockStoreConnector)
 
-    when(mockStoreConnector.updateTaskStatus(any(), any())(any(), any()))
+    when(mockStoreConnector.updateTaskStatus(any(), any())(using any(), any()))
       .thenReturn(Future.successful(HttpResponse.apply(OK, "")))
   }
 
@@ -221,7 +221,7 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(yesNoForm)(request, messages).toString
+          view(yesNoForm)(using request, messages).toString
 
         application.stop()
       }
@@ -266,7 +266,7 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm)(request, messages).toString
+          view(boundForm)(using request, messages).toString
 
         application.stop()
       }
@@ -291,7 +291,7 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(addTrusteeForm, TrusteeRows(None, trusteeRows, Nil), heading = "The trust has 2 trustees")(
+          view(addTrusteeForm, TrusteeRows(None, trusteeRows, Nil), heading = "The trust has 2 trustees")(using
             request,
             messages
           ).toString
@@ -341,7 +341,7 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
 
         redirectLocation(result).value mustEqual "http://localhost:9788/maintain-a-trust/overview"
 
-        verify(mockStoreConnector).updateTaskStatus(any(), eqTo(Completed))(any(), any())
+        verify(mockStoreConnector).updateTaskStatus(any(), eqTo(Completed))(using any(), any())
 
         application.stop()
       }
@@ -370,7 +370,7 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
             boundForm,
             TrusteeRows(None, trusteeRows, Nil),
             heading = "The trust has 2 trustees"
-          )(request, messages).toString
+          )(using request, messages).toString
 
         application.stop()
       }
@@ -400,7 +400,7 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
             addTrusteeForm,
             TrusteeRows(leadAndTrusteeRows.headOption, trusteeRows, Nil),
             heading = "The trust has 3 trustees"
-          )(request, messages).toString
+          )(using request, messages).toString
 
         application.stop()
       }
@@ -429,7 +429,7 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
             boundForm,
             TrusteeRows(leadAndTrusteeRows.headOption, trusteeRows, Nil),
             heading = "The trust has 3 trustees"
-          )(request, messages).toString
+          )(using request, messages).toString
 
         application.stop()
       }
@@ -454,7 +454,8 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
         .overrides(bind[TrustService].toInstance(mockTrustService))
         .build()
 
-      when(mockTrustService.getAllTrustees(any())(any(), any())).thenReturn(Future.successful(AllTrustees(None, Nil)))
+      when(mockTrustService.getAllTrustees(any())(using any(), any()))
+        .thenReturn(Future.successful(AllTrustees(None, Nil)))
       when(playbackRepository.set(any())).thenReturn(Future.successful(true))
 
       val request = FakeRequest(POST, submitAnotherRoute)
@@ -498,7 +499,7 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
 
       val content = contentAsString(result)
 
-      content mustEqual view(trusteeRows, "The trust has 26 trustees")(request, messages).toString
+      content mustEqual view(trusteeRows, "The trust has 26 trustees")(using request, messages).toString
 
       content must include("You cannot add another trustee as you have entered a maximum of 26.")
 
@@ -528,7 +529,7 @@ class AddATrusteeControllerSpec extends SpecBase with BeforeAndAfterEach {
 
       redirectLocation(result).value mustEqual "http://localhost:9788/maintain-a-trust/overview"
 
-      verify(mockStoreConnector).updateTaskStatus(any(), eqTo(Completed))(any(), any())
+      verify(mockStoreConnector).updateTaskStatus(any(), eqTo(Completed))(using any(), any())
 
       application.stop()
     }

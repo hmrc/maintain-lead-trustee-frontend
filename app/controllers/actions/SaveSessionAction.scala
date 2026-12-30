@@ -24,7 +24,7 @@ import repositories.ActiveSessionRepository
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class SaveActiveSessionImpl @Inject() (utr: String, activeSessionRepository: ActiveSessionRepository)(implicit
+class SaveActiveSessionImpl @Inject() (utr: String, activeSessionRepository: ActiveSessionRepository)(using
   override val executionContext: ExecutionContext
 ) extends SaveSessionAction {
 
@@ -40,7 +40,7 @@ class SaveActiveSessionImpl @Inject() (utr: String, activeSessionRepository: Act
 @ImplementedBy(classOf[SaveActiveSessionImpl])
 trait SaveSessionAction extends ActionFilter[IdentifierRequest]
 
-class SaveActiveSessionProvider @Inject() (activeSessionRepository: ActiveSessionRepository)(implicit
+class SaveActiveSessionProvider @Inject() (activeSessionRepository: ActiveSessionRepository)(using
   ec: ExecutionContext
 ) {
 

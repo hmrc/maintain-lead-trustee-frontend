@@ -16,7 +16,7 @@
 
 package controllers.leadtrustee.organisation
 
-import controllers.actions._
+import controllers.actions.*
 import forms.BusinessNameFormProvider
 import javax.inject.Inject
 import navigation.Navigator
@@ -37,13 +37,14 @@ class NameController @Inject() (
   formProvider: BusinessNameFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: NameView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider.withPrefix("leadtrustee.organisation.name")
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { implicit request =>
-    val preparedForm = request.userAnswers.get(NamePage) match {
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr { request =>
+    given currentRequest: request.type = request
+    val preparedForm                   = request.userAnswers.get(NamePage) match {
       case None        => form
       case Some(value) => form.fill(value)
     }
@@ -54,7 +55,8 @@ class NameController @Inject() (
 
   }
 
-  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onSubmit(): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     form
       .bindFromRequest()
       .fold(

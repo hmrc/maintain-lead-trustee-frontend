@@ -32,7 +32,8 @@ class NeedToAnswerQuestionsController @Inject() (
   view: NeedToAnswerQuestionsView
 ) extends FrontendBaseController with I18nSupport {
 
-  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { implicit request =>
+  def onPageLoad(): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) { request =>
+    given currentRequest: request.type = request
     Ok(view(request.leadTrusteeName))
   }
 

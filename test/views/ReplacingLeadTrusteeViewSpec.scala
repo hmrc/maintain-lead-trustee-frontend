@@ -35,8 +35,8 @@ class ReplacingLeadTrusteeViewSpec extends StringViewBehaviours {
 
   val radioOptions = List(RadioOption(s"$messageKeyPrefix.-1", "-1", s"$messageKeyPrefix.add-new"))
 
-  def applyView(form: Form[_], hasTrusteesLackingMentalCapacity: Boolean = false): HtmlFormat.Appendable =
-    view.apply(form, name, radioOptions, hasTrusteesLackingMentalCapacity)(fakeRequest, messages)
+  def applyView(form: Form[?], hasTrusteesLackingMentalCapacity: Boolean = false): HtmlFormat.Appendable =
+    view.apply(form, name, radioOptions, hasTrusteesLackingMentalCapacity)(using fakeRequest, messages)
 
   "ReplacingLeadTrustee view" must {
 

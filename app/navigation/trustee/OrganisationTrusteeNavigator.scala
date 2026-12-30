@@ -16,12 +16,12 @@
 
 package navigation.trustee
 
-import controllers.trustee.organisation.add.{routes => addRts}
-import controllers.trustee.organisation.amend.{routes => amendRts}
-import controllers.trustee.organisation.{routes => rts}
+import controllers.trustee.organisation.add.routes as addRts
+import controllers.trustee.organisation.amend.routes as amendRts
+import controllers.trustee.organisation.routes as rts
 import models.{Mode, NormalMode, UserAnswers}
 import pages.Page
-import pages.trustee.organisation._
+import pages.trustee.organisation.*
 import pages.trustee.organisation.add.WhenAddedPage
 import pages.trustee.organisation.amend.IndexPage
 import play.api.mvc.Call
@@ -34,7 +34,7 @@ object OrganisationTrusteeNavigator extends TrusteeNavigator {
 
   private def linearNavigation(mode: Mode): PartialFunction[Page, UserAnswers => Call] = {
     case NamePage                         => ua => navigateAwayFromNamePage(mode, ua)
-    case UtrPage                          => ua => rts.CountryOfResidenceYesNoController.onPageLoad(mode)
+    case UtrPage                          => _ => rts.CountryOfResidenceYesNoController.onPageLoad(mode)
     case CountryOfResidencePage           => ua => navigateAwayFromResidencePages(mode, ua)
     case UkAddressPage | NonUkAddressPage => ua => navigateToStartDateOrCheckDetails(mode, ua)
     case WhenAddedPage                    => _ => addRts.CheckDetailsController.onPageLoad()

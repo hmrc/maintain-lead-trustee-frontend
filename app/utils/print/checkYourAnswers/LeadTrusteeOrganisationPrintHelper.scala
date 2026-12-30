@@ -17,17 +17,17 @@
 package utils.print.checkYourAnswers
 
 import com.google.inject.Inject
-import controllers.leadtrustee.organisation.routes._
+import controllers.leadtrustee.organisation.routes.*
 import models.UserAnswers
 import pages.leadtrustee.IndividualOrBusinessPage
-import pages.leadtrustee.organisation._
+import pages.leadtrustee.organisation.*
 import play.api.i18n.Messages
 import utils.print.AnswerRowConverter
 import viewmodels.{AnswerRow, AnswerSection}
 
 class LeadTrusteeOrganisationPrintHelper @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  def print(userAnswers: UserAnswers, trusteeName: String)(implicit messages: Messages): AnswerSection = {
+  def print(userAnswers: UserAnswers, trusteeName: String)(using messages: Messages): AnswerSection = {
 
     val bound = answerRowConverter.bind(userAnswers, trusteeName)
 

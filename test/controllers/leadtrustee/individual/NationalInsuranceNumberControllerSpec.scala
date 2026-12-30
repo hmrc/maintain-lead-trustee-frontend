@@ -19,17 +19,17 @@ package controllers.leadtrustee.individual
 import base.SpecBase
 import forms.NationalInsuranceNumberFormProvider
 import models.BpMatchStatus.FullyMatched
-import models._
+import models.*
 import navigation.{FakeNavigator, Navigator}
 import org.mockito.{ArgumentCaptor, Mockito}
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{reset, verify, when}
 import org.scalatest.BeforeAndAfterEach
 import pages.leadtrustee.individual.{BpMatchStatusPage, IndexPage, NamePage, NationalInsuranceNumberPage}
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.{TrustServiceImpl, TrustsIndividualCheckService}
 import views.html.leadtrustee.individual.NationalInsuranceNumberView
 
@@ -58,7 +58,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
     reset(mockTrustsService)
 
     when(playbackRepository.set(any())).thenReturn(Future.successful(true))
-    when(mockTrustsService.getIndividualNinos(any(), any(), any())(any(), any()))
+    when(mockTrustsService.getIndividualNinos(any(), any(), any())(using any(), any()))
       .thenReturn(Future.successful(Nil))
   }
 
@@ -81,9 +81,9 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, name.displayName, readOnly = false)(request, messages).toString
+          view(form, name.displayName, readOnly = false)(using request, messages).toString
 
-        verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(false))(any(), any())
+        verify(mockTrustsService).getIndividualNinos(any(), eqTo(None), eqTo(false))(using any(), any())
 
         application.stop()
       }
@@ -107,9 +107,9 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, name.displayName, readOnly = false)(request, messages).toString
+          view(form, name.displayName, readOnly = false)(using request, messages).toString
 
-        verify(mockTrustsService).getIndividualNinos(any(), eqTo(Some(index)), eqTo(false))(any(), any())
+        verify(mockTrustsService).getIndividualNinos(any(), eqTo(Some(index)), eqTo(false))(using any(), any())
 
         application.stop()
       }
@@ -135,7 +135,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form.fill(nino), name.displayName, readOnly = false)(request, messages).toString
+            view(form.fill(nino), name.displayName, readOnly = false)(using request, messages).toString
 
           application.stop()
         }
@@ -163,7 +163,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form.fill(nino), name.displayName, readOnly = true)(request, messages).toString
+            view(form.fill(nino), name.displayName, readOnly = true)(using request, messages).toString
 
           application.stop()
         }
@@ -176,7 +176,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
 
         val mockService = Mockito.mock(classOf[TrustsIndividualCheckService])
 
-        when(mockService.matchLeadTrustee(any())(any(), any()))
+        when(mockService.matchLeadTrustee(any())(using any(), any()))
           .thenReturn(Future.successful(SuccessfulMatchResponse))
 
         val userAnswers = emptyUserAnswers
@@ -214,10 +214,10 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
 
         val mockService = Mockito.mock(classOf[TrustsIndividualCheckService])
 
-        when(mockService.matchLeadTrustee(any())(any(), any()))
+        when(mockService.matchLeadTrustee(any())(using any(), any()))
           .thenReturn(Future.successful(UnsuccessfulMatchResponse))
 
-        when(mockService.failedAttempts(any())(any(), any()))
+        when(mockService.failedAttempts(any())(using any(), any()))
           .thenReturn(Future.successful(1))
 
         val userAnswers = emptyUserAnswers
@@ -255,7 +255,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
 
         val mockService = Mockito.mock(classOf[TrustsIndividualCheckService])
 
-        when(mockService.matchLeadTrustee(any())(any(), any()))
+        when(mockService.matchLeadTrustee(any())(using any(), any()))
           .thenReturn(Future.successful(LockedMatchResponse))
 
         val userAnswers = emptyUserAnswers
@@ -294,7 +294,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
 
         val mockService = Mockito.mock(classOf[TrustsIndividualCheckService])
 
-        when(mockService.matchLeadTrustee(any())(any(), any()))
+        when(mockService.matchLeadTrustee(any())(using any(), any()))
           .thenReturn(Future.successful(IssueBuildingPayloadResponse))
 
         val userAnswers = emptyUserAnswers
@@ -327,7 +327,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
 
         val mockService = Mockito.mock(classOf[TrustsIndividualCheckService])
 
-        when(mockService.matchLeadTrustee(any())(any(), any()))
+        when(mockService.matchLeadTrustee(any())(using any(), any()))
           .thenReturn(Future.successful(ServiceUnavailableErrorResponse))
 
         val userAnswers = emptyUserAnswers
@@ -375,7 +375,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase with BeforeAndAfter
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, name.displayName, readOnly = false)(request, messages).toString
+        view(boundForm, name.displayName, readOnly = false)(using request, messages).toString
 
       application.stop()
     }

@@ -18,16 +18,16 @@ package connectors
 
 import base.SpecBase
 import com.github.tomakehurst.wiremock.WireMockServer
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig
 import generators.Generators
 import models.Constants.INDIVIDUAL_TRUSTEE
 import models.YesNoDontKnow.DontKnow
-import models._
+import models.*
 import org.scalatest.concurrent.{IntegrationPatience, ScalaFutures}
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, Inside}
 import play.api.libs.json.{JsBoolean, Json}
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 
 import java.time.LocalDate
 
@@ -132,7 +132,7 @@ class TrustConnectorSpec
 
       val result = connector.addTrustee("UTRUTRUTR", arbitraryTrusteeIndividual.arbitrary.sample.get)
 
-      result.map(response => response.status mustBe BAD_REQUEST)
+      result.futureValue.status mustBe BAD_REQUEST
 
       application.stop()
     }
@@ -295,7 +295,7 @@ class TrustConnectorSpec
 
       val result = connector.removeTrustee(identifier, trustee)
 
-      result.map(response => response.status mustBe BAD_REQUEST)
+      result.futureValue.status mustBe BAD_REQUEST
 
       application.stop()
     }
@@ -479,7 +479,7 @@ class TrustConnectorSpec
 
       val result = connector.promoteTrustee(identifier, index, newLeadTrustee)
 
-      result.map(response => response.status mustBe BAD_REQUEST)
+      result.futureValue.status mustBe BAD_REQUEST
 
       application.stop()
     }
@@ -535,7 +535,7 @@ class TrustConnectorSpec
 
       val result = connector.amendTrustee(identifier, index, arbitraryTrusteeIndividual.arbitrary.sample.get)
 
-      result.map(response => response.status mustBe BAD_REQUEST)
+      result.futureValue.status mustBe BAD_REQUEST
 
       application.stop()
     }

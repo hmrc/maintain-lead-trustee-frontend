@@ -38,7 +38,7 @@ class NameRequiredAction @Inject() (val executionContext: ExecutionContext, val 
     (indName, orgName) match {
       case (Some(name), _) => name.displayName
       case (_, Some(name)) => name
-      case _               => request.messages(messagesApi)("trusteeName.defaultText")
+      case _               => request.messages(using messagesApi)("trusteeName.defaultText")
     }
   }
 

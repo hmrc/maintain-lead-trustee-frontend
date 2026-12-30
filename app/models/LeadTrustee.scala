@@ -17,19 +17,19 @@
 package models
 
 import java.time.LocalDate
-import play.api.libs.json._
-import play.api.libs.functional.syntax._
+import play.api.libs.json.*
+import play.api.libs.functional.syntax.*
 
 sealed trait LeadTrustee
 
 object LeadTrustee {
 
-  implicit val writes: Writes[LeadTrustee] = Writes[LeadTrustee] {
-    case lti: LeadTrusteeIndividual   => Json.toJson(lti)(LeadTrusteeIndividual.writes)
-    case lto: LeadTrusteeOrganisation => Json.toJson(lto)(LeadTrusteeOrganisation.writes)
+  given writes: Writes[LeadTrustee] = Writes[LeadTrustee] {
+    case lti: LeadTrusteeIndividual   => Json.toJson(lti)(using LeadTrusteeIndividual.writes)
+    case lto: LeadTrusteeOrganisation => Json.toJson(lto)(using LeadTrusteeOrganisation.writes)
   }
 
-  implicit val reads: Reads[LeadTrustee] = Reads { (data: JsValue) =>
+  given reads: Reads[LeadTrustee] = Reads { (data: JsValue) =>
     val allErrors: Either[collection.Seq[(JsPath, collection.Seq[JsonValidationError])], LeadTrustee] = for {
       indErrs <- data.validate[LeadTrusteeIndividual].asEither.left
       orgErrs <- data.validate[LeadTrusteeOrganisation].asEither.left
@@ -58,7 +58,7 @@ case class LeadTrusteeIndividual(
 
 object LeadTrusteeIndividual {
 
-  implicit val reads: Reads[LeadTrusteeIndividual] = (
+  given reads: Reads[LeadTrusteeIndividual] = (
     (__ \ Symbol("bpMatchStatus")).readNullable[BpMatchStatus] and
       (__ \ Symbol("name")).read[Name] and
       (__ \ Symbol("dateOfBirth")).read[LocalDate] and
@@ -68,9 +68,9 @@ object LeadTrusteeIndividual {
       (__ \ Symbol("identification") \ Symbol("address")).read[Address] and
       (__ \ Symbol("countryOfResidence")).readNullable[String] and
       (__ \ Symbol("nationality")).readNullable[String]
-  )(LeadTrusteeIndividual.apply _)
+  )(LeadTrusteeIndividual.apply)
 
-  implicit val writes: Writes[LeadTrusteeIndividual] = (
+  given writes: Writes[LeadTrusteeIndividual] = (
     (__ \ Symbol("bpMatchStatus")).writeNullable[BpMatchStatus] and
       (__ \ Symbol("name")).write[Name] and
       (__ \ Symbol("dateOfBirth")).write[LocalDate] and
@@ -80,7 +80,7 @@ object LeadTrusteeIndividual {
       (__ \ Symbol("identification") \ Symbol("address")).write[Address] and
       (__ \ Symbol("countryOfResidence")).writeNullable[String] and
       (__ \ Symbol("nationality")).writeNullable[String]
-  )(unlift(LeadTrusteeIndividual.unapply))
+  )((value: LeadTrusteeIndividual) => Tuple.fromProductTyped(value))
 
 }
 
@@ -95,22 +95,22 @@ case class LeadTrusteeOrganisation(
 
 object LeadTrusteeOrganisation {
 
-  implicit val reads: Reads[LeadTrusteeOrganisation] = (
+  given reads: Reads[LeadTrusteeOrganisation] = (
     (__ \ Symbol("name")).read[String] and
       (__ \ Symbol("phoneNumber")).read[String] and
       (__ \ Symbol("email")).readNullable[String] and
       (__ \ Symbol("identification") \ Symbol("utr")).readNullable[String] and
       (__ \ Symbol("identification") \ Symbol("address")).read[Address] and
       (__ \ Symbol("countryOfResidence")).readNullable[String]
-  )(LeadTrusteeOrganisation.apply _)
+  )(LeadTrusteeOrganisation.apply)
 
-  implicit val writes: Writes[LeadTrusteeOrganisation] = (
+  given writes: Writes[LeadTrusteeOrganisation] = (
     (__ \ Symbol("name")).write[String] and
       (__ \ Symbol("phoneNumber")).write[String] and
       (__ \ Symbol("email")).writeNullable[String] and
       (__ \ Symbol("identification") \ Symbol("utr")).writeNullable[String] and
       (__ \ Symbol("identification") \ Symbol("address")).write[Address] and
       (__ \ Symbol("countryOfResidence")).writeNullable[String]
-  )(unlift(LeadTrusteeOrganisation.unapply))
+  )((value: LeadTrusteeOrganisation) => Tuple.fromProductTyped(value))
 
 }

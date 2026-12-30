@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.routes._
+@import controllers.routes.*
 @import models.Mode
 @import play.api.mvc.Call
 @import views.html.components.{ErrorSummary, InputYesNo, SubmitButton}
@@ -27,7 +27,7 @@
     submitButton: SubmitButton
 )
 
-@(prefix : String, form: Form[_], index: Int, nameOrDescription : String, route : Call)(implicit request: RequestHeader, messages: Messages)
+@(prefix : String, form: Form[?], index: Int, nameOrDescription : String, route : Call)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages(s"$prefix.title", nameOrDescription)}",

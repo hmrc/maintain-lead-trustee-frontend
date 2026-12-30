@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.trustee.individual.add.routes._
+@import controllers.trustee.individual.add.routes.*
 @import viewmodels.AnswerSection
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryList
 @import views.html.components.{Heading, CheckDetailsList, SubmitButton}
@@ -27,7 +27,7 @@
     checkDetailsList: CheckDetailsList
 )
 
-@(answersSection: AnswerSection)(implicit request: RequestHeader, messages: Messages)
+@(answersSection: AnswerSection)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages("trustee.checkDetails.title"),

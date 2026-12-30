@@ -14,7 +14,6 @@
  * limitations under the License.
  *@
 
-@import controllers.trustee.routes._
 @import viewmodels.addAnother.TrusteeRows
 @import views.html.components.{Heading, TrusteeSummary, SubmitButton}
 
@@ -26,14 +25,14 @@
     submitButton: SubmitButton
 )
 
-@(rows: TrusteeRows, heading: String)(implicit request: RequestHeader, messages: Messages)
+@(rows: TrusteeRows, heading: String)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = heading,
     showBackLink = true
 ) {
 
-    @formHelper(action = AddATrusteeController.submitComplete(), Symbol("autoComplete") -> "off") {
+    @formHelper(action = controllers.routes.AddATrusteeController.submitComplete(), Symbol("autoComplete") -> "off") {
 
         @headingComp(heading)
 

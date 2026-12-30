@@ -23,7 +23,7 @@ import navigation.Navigator
 import pages.trustee.organisation.{NamePage, UkAddressPage}
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.trustee.organisation.UkAddressView
 
 class UkAddressControllerSpec extends SpecBase {
@@ -55,7 +55,7 @@ class UkAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, NormalMode, name)(request, messages).toString
+        view(form, NormalMode, name)(using request, messages).toString
 
       application.stop()
     }
@@ -81,7 +81,7 @@ class UkAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(fakeAddress), NormalMode, name)(request, messages).toString
+        view(form.fill(fakeAddress), NormalMode, name)(using request, messages).toString
 
       application.stop()
     }
@@ -134,7 +134,7 @@ class UkAddressControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, NormalMode, name)(request, messages).toString
+        view(boundForm, NormalMode, name)(using request, messages).toString
 
       application.stop()
     }

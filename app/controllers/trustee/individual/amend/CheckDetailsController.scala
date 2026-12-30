@@ -18,7 +18,7 @@ package controllers.trustee.individual.amend
 
 import config.FrontendAppConfig
 import connectors.TrustConnector
-import controllers.actions._
+import controllers.actions.*
 import controllers.trustee.actions.NameRequiredAction
 import handlers.ErrorHandler
 import mapping.extractors.TrusteeExtractors
@@ -55,13 +55,14 @@ class CheckDetailsController @Inject() (
   nameAction: NameRequiredAction,
   val appConfig: FrontendAppConfig,
   val errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging with IndexAndGenericExceptionRecovery {
 
-  private def logInfo(implicit request: DataRequest[AnyContent]): String =
+  private def logInfo(using request: DataRequest[AnyContent]): String =
     s"[Session ID: ${utils.Session.id(hc)}][UTR/URN: ${request.userAnswers.identifier}]"
 
-  def onPageLoad(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onPageLoad(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     trustService
       .getTrustee(request.userAnswers.identifier, index)
       .flatMap {
@@ -81,11 +82,11 @@ class CheckDetailsController @Inject() (
   }
 
   def onPageLoadUpdated(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.andThen(nameAction) {
-    implicit request =>
-      renderTrustee(request.userAnswers, index, request.trusteeName)(request.request)
+    request =>
+      renderTrustee(request.userAnswers, index, request.trusteeName)(using request.request)
   }
 
-  private def renderTrustee(userAnswers: UserAnswers, index: Int, name: String)(implicit
+  private def renderTrustee(userAnswers: UserAnswers, index: Int, name: String)(using
     request: DataRequest[AnyContent]
   ): Result = {
     val section: AnswerSection =
@@ -98,7 +99,8 @@ class CheckDetailsController @Inject() (
     Ok(view(section, index))
   }
 
-  def onSubmit(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { implicit request =>
+  def onSubmit(index: Int): Action[AnyContent] = standardActionSets.verifiedForUtr.async { request =>
+    given currentRequest: request.type = request
     mapper.mapToTrusteeIndividual(request.userAnswers) match {
       case Some(t) =>
         amendTrustee(request.userAnswers, t, index)
@@ -108,7 +110,7 @@ class CheckDetailsController @Inject() (
     }
   }
 
-  private def amendTrustee(userAnswers: UserAnswers, t: Trustee, index: Int)(implicit
+  private def amendTrustee(userAnswers: UserAnswers, t: Trustee, index: Int)(using
     hc: HeaderCarrier
   ): Future[Result] =
     for {

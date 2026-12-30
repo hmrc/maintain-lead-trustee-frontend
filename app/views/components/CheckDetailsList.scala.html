@@ -21,7 +21,7 @@
     checkDetailsRow: CheckDetailsRow
 )
 
-@(answersSection: AnswerSection)(implicit messages: Messages)
+@(answersSection: AnswerSection)(using messages: Messages)
 
 <dl class="govuk-summary-list">
     @for(row <- answersSection.rows){

@@ -16,7 +16,7 @@
 
 package controllers.trustee.individual
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.trustee.actions.{NameRequiredAction, TrusteeNameRequest}
 import models.Mode
 import play.api.i18n.{I18nSupport, MessagesApi}
@@ -25,6 +25,8 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import javax.inject.Inject
 import pages.trustee.individual.amend.IndexPage
 
+import scala.annotation.unused
+
 class PassportOrIdCardDetailsController @Inject() (
   override val messagesApi: MessagesApi,
   standardActionSets: StandardActionSets,
@@ -32,7 +34,7 @@ class PassportOrIdCardDetailsController @Inject() (
   val controllerComponents: MessagesControllerComponents
 )() extends FrontendBaseController with I18nSupport {
 
-  private def route()(implicit request: TrusteeNameRequest[AnyContent]) =
+  private def route()(using request: TrusteeNameRequest[AnyContent]) =
     request.userAnswers.get(IndexPage) match {
       case Some(index) =>
         Redirect(amend.routes.CheckDetailsController.onPageLoadUpdated(index))
@@ -40,13 +42,15 @@ class PassportOrIdCardDetailsController @Inject() (
         Redirect(controllers.routes.SessionExpiredController.onPageLoad)
     }
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) {
-    implicit request =>
+  def onPageLoad(@unused mode: Mode): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) {
+    request =>
+      given currentRequest: request.type = request
       route()
   }
 
-  def onSubmit(mode: Mode): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) {
-    implicit request =>
+  def onSubmit(@unused mode: Mode): Action[AnyContent] = (standardActionSets.verifiedForUtr andThen nameAction) {
+    request =>
+      given currentRequest: request.type = request
       route()
   }
 

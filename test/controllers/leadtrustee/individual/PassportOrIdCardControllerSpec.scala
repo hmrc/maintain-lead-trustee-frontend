@@ -28,7 +28,7 @@ import pages.leadtrustee.individual.{NamePage, PassportOrIdCardDetailsPage}
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.countryOptions.CountryOptions
 import views.html.leadtrustee.individual.PassportOrIdCardDetailsView
 
@@ -72,7 +72,7 @@ class PassportOrIdCardControllerSpec extends SpecBase with BeforeAndAfterEach {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, "Lead Trustee", countryOptions.options())(request, messages).toString
+        view(form, "Lead Trustee", countryOptions.options())(using request, messages).toString
 
       application.stop()
     }
@@ -92,7 +92,7 @@ class PassportOrIdCardControllerSpec extends SpecBase with BeforeAndAfterEach {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validData), "Lead Trustee", countryOptions.options())(request, messages).toString
+        view(form.fill(validData), "Lead Trustee", countryOptions.options())(using request, messages).toString
 
       application.stop()
     }
@@ -242,7 +242,7 @@ class PassportOrIdCardControllerSpec extends SpecBase with BeforeAndAfterEach {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, "Lead Trustee", countryOptions.options())(request, messages).toString
+        view(boundForm, "Lead Trustee", countryOptions.options())(using request, messages).toString
 
       application.stop()
     }

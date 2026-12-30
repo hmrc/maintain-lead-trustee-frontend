@@ -23,7 +23,7 @@ import forms.mappings.Mappings
 import javax.inject.Inject
 import models.Name
 import play.api.data.Form
-import play.api.data.Forms._
+import play.api.data.Forms.*
 import play.api.data.validation.{Constraint, Valid}
 
 class IndividualNameFormProvider @Inject() extends Mappings {
@@ -45,7 +45,7 @@ class IndividualNameFormProvider @Inject() extends Mappings {
         text()
           .transform(trimWhitespace, identity[String])
           .verifying(
-            Constraint[String] { value: String =>
+            Constraint[String] { (value: String) =>
               if (value.nonEmpty) {
                 firstError(
                   regexp(individualNameRegex, s"$prefix.error.middleName.invalid"),
@@ -67,7 +67,7 @@ class IndividualNameFormProvider @Inject() extends Mappings {
             startsWithCapitalLetter("lastName", s"$prefix.error.lastName.capitalLetter")
           )
         )
-    )(Name.apply)(Name.unapply)
+    )(Name.apply)(value => Some(Tuple.fromProductTyped(value)))
   )
 
 }

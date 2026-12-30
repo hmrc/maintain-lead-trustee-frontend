@@ -32,14 +32,16 @@ class SessionTimeoutController @Inject() (
   mcc: MessagesControllerComponents
 ) extends FrontendController(mcc) with Logging {
 
-  val keepAlive: Action[AnyContent] = Action.async { implicit request =>
+  val keepAlive: Action[AnyContent] = Action.async { request =>
+    given currentRequest: request.type = request
     logger.info(
       s"[Session ID: ${Session.id(hc)}] user requested to extend the time remaining to maintain trustees, user has not been signed out"
     )
     Future.successful(Ok.withSession(request.session))
   }
 
-  val timeout: Action[AnyContent] = Action.async { implicit request =>
+  val timeout: Action[AnyContent] = Action.async { request =>
+    given currentRequest: request.type = request
     logger.info(s"[Session ID: ${Session.id(hc)}] user remained inactive on the service, user has been signed out")
     Future.successful(
       Redirect(

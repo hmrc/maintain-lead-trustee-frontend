@@ -17,12 +17,12 @@
 package models
 
 import java.time.{Instant, LocalDateTime, ZoneOffset, ZonedDateTime}
-import play.api.libs.json._
+import play.api.libs.json.*
 import scala.util.{Success, Try}
 
 trait MongoDateTimeFormats {
 
-  implicit val localDateTimeRead: Reads[LocalDateTime] = {
+  given localDateTimeRead: Reads[LocalDateTime] = {
     case JsObject(map) if map.contains("$date") =>
       map("$date") match {
         case JsNumber(v)            => JsSuccess(LocalDateTime.ofInstant(Instant.ofEpochMilli(v.toLong), ZoneOffset.UTC))
@@ -51,7 +51,7 @@ trait MongoDateTimeFormats {
     case _                                      => JsError("Unexpected LocalDateTime Format")
   }
 
-  implicit val localDateTimeWrite: Writes[LocalDateTime] = new Writes[LocalDateTime] {
+  given localDateTimeWrite: Writes[LocalDateTime] = new Writes[LocalDateTime] {
     def writes(dateTime: LocalDateTime): JsValue = Json.obj(
       "$date" -> dateTime.atZone(ZoneOffset.UTC).toInstant.toEpochMilli
     )

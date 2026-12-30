@@ -16,10 +16,10 @@
 
 package navigation.leadtrustee
 
-import controllers.leadtrustee.organisation.routes._
+import controllers.leadtrustee.organisation.routes.*
 import models.UserAnswers
 import pages.Page
-import pages.leadtrustee.organisation._
+import pages.leadtrustee.organisation.*
 import play.api.mvc.Call
 
 object OrganisationLeadTrusteeNavigator extends LeadTrusteeNavigator {

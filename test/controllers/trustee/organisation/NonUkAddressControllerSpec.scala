@@ -23,7 +23,7 @@ import navigation.Navigator
 import pages.trustee.organisation.{NamePage, NonUkAddressPage}
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.InputOption
 import utils.countryOptions.CountryOptionsNonUK
 import views.html.trustee.organisation.NonUkAddressView
@@ -58,7 +58,7 @@ class NonUkAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, NormalMode, countryOptions, name)(request, messages).toString
+        view(form, NormalMode, countryOptions, name)(using request, messages).toString
 
       application.stop()
     }
@@ -84,7 +84,7 @@ class NonUkAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(fakeAddress), NormalMode, countryOptions, name)(request, messages).toString
+        view(form.fill(fakeAddress), NormalMode, countryOptions, name)(using request, messages).toString
 
       application.stop()
     }
@@ -137,7 +137,7 @@ class NonUkAddressControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, NormalMode, countryOptions, name)(request, messages).toString
+        view(boundForm, NormalMode, countryOptions, name)(using request, messages).toString
 
       application.stop()
     }

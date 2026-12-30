@@ -14,16 +14,17 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import uk.gov.hmrc.govukfrontend.views.html.components.*
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.button.{Button as ButtonViewModel}
 
 @this(govukButton : GovukButton)
 
 @(
 messageKey: String = "site.continue",
 isStartButton:Boolean = false,
-)(implicit messages: Messages)
+)(using messages: Messages)
 
-@govukButton(Button(
+@govukButton(ButtonViewModel(
  isStartButton = isStartButton,
  content = Text(messages(messageKey))
 ))

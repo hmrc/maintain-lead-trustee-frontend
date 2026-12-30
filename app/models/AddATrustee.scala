@@ -34,7 +34,7 @@ object AddATrustee extends Enumerable.Implicits {
     RadioOption("addATrustee", value.toString)
   }
 
-  implicit val enumerable: Enumerable[AddATrustee] =
-    Enumerable(values.map(v => v.toString -> v): _*)
+  given enumerable: Enumerable[AddATrustee] =
+    Enumerable(values.map(v => v.toString -> v)*)
 
 }

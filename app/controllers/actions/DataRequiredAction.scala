@@ -27,7 +27,7 @@ import scala.concurrent.{ExecutionContext, Future}
 
 trait DataRequiredAction extends ActionRefiner[OptionalDataRequest, DataRequest]
 
-class DataRequiredActionImpl @Inject() (implicit val executionContext: ExecutionContext)
+class DataRequiredActionImpl @Inject() (val executionContext: ExecutionContext)
     extends DataRequiredAction with Logging {
 
   override protected def refine[A](request: OptionalDataRequest[A]): Future[Either[Result, DataRequest[A]]] =

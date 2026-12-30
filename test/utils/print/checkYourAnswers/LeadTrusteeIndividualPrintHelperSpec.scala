@@ -17,11 +17,11 @@
 package utils.print.checkYourAnswers
 
 import base.SpecBase
-import controllers.leadtrustee.individual.routes._
+import controllers.leadtrustee.individual.routes.*
 import models.BpMatchStatus.FullyMatched
 import models.DetailsType.{Combined, CombinedProvisional}
 import models.{CombinedPassportOrIdCard, Name, NonUkAddress, UkAddress, UserAnswers}
-import pages.leadtrustee.individual._
+import pages.leadtrustee.individual.*
 import play.twirl.api.Html
 import viewmodels.{AnswerRow, AnswerSection}
 

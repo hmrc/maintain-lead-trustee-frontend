@@ -16,11 +16,11 @@
 
 package mapping.mappers.leadtrustee
 
-import models._
+import models.*
 import pages.QuestionPage
-import pages.leadtrustee.organisation._
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import pages.leadtrustee.organisation.*
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 class LeadTrusteeOrganisationMapper extends LeadTrusteeMapper[LeadTrusteeOrganisation] {
 
@@ -31,7 +31,7 @@ class LeadTrusteeOrganisationMapper extends LeadTrusteeMapper[LeadTrusteeOrganis
       UtrPage.path.readNullable[String] and
       readAddress and
       readCountryOfResidence
-  )(LeadTrusteeOrganisation.apply _)
+  )(LeadTrusteeOrganisation.apply)
 
   override def ukAddressYesNoPage: QuestionPage[Boolean]    = AddressInTheUkYesNoPage
   override def ukAddressPage: QuestionPage[UkAddress]       = UkAddressPage

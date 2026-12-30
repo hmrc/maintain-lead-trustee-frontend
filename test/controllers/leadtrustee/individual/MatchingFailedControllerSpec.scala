@@ -22,7 +22,7 @@ import org.mockito.Mockito
 import org.mockito.Mockito.when
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustsIndividualCheckService
 import views.html.leadtrustee.individual.MatchingFailedView
 
@@ -46,7 +46,7 @@ class MatchingFailedControllerSpec extends SpecBase {
 
             val numberOfFailedAttempts: Int = 1
 
-            when(mockService.failedAttempts(any())(any(), any()))
+            when(mockService.failedAttempts(any())(using any(), any()))
               .thenReturn(Future.successful(numberOfFailedAttempts))
 
             val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -62,7 +62,7 @@ class MatchingFailedControllerSpec extends SpecBase {
             status(result) mustEqual OK
 
             contentAsString(result) mustEqual
-              view(numberOfFailedAttempts, frontendAppConfig.maxMatchingAttempts - numberOfFailedAttempts)(
+              view(numberOfFailedAttempts, frontendAppConfig.maxMatchingAttempts - numberOfFailedAttempts)(using
                 request,
                 messages
               ).toString
@@ -76,7 +76,7 @@ class MatchingFailedControllerSpec extends SpecBase {
 
             val numberOfFailedAttempts: Int = 3
 
-            when(mockService.failedAttempts(any())(any(), any()))
+            when(mockService.failedAttempts(any())(using any(), any()))
               .thenReturn(Future.successful(numberOfFailedAttempts))
 
             val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -99,7 +99,7 @@ class MatchingFailedControllerSpec extends SpecBase {
       "unsuccessful call to retrieve number of failed matching attempts" must {
         "return INTERNAL_SERVER_ERROR" in {
 
-          when(mockService.failedAttempts(any())(any(), any()))
+          when(mockService.failedAttempts(any())(using any(), any()))
             .thenReturn(Future.failed(new Throwable("Failed to extract session ID from header carrier.")))
 
           val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))

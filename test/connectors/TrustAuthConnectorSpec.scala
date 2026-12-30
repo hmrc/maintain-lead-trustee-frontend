@@ -18,7 +18,7 @@ package connectors
 
 import base.SpecBase
 import com.github.tomakehurst.wiremock.client.ResponseDefinitionBuilder
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import models.{TrustAuthAgentAllowed, TrustAuthAllowed, TrustAuthDenied, TrustAuthInternalServerError}
 import play.api.Application
 import play.api.http.Status
@@ -58,9 +58,7 @@ class TrustAuthConnectorSpec extends SpecBase with WireMockHelper {
 
           wiremock(authorisedUrlFor(utr), allowedResponse)
 
-          connector.authorisedForUtr(utr) map { result =>
-            result mustEqual TrustAuthAllowed()
-          }
+          connector.authorisedForUtr(utr).futureValue mustEqual TrustAuthAllowed()
         }
       }
       "returns 'Denied' when" when {
@@ -68,9 +66,7 @@ class TrustAuthConnectorSpec extends SpecBase with WireMockHelper {
 
           wiremock(authorisedUrlFor(utr), redirectResponse("redirect-url"))
 
-          connector.authorisedForUtr(utr) map { result =>
-            result mustEqual TrustAuthDenied("redirect-url")
-          }
+          connector.authorisedForUtr(utr).futureValue mustEqual TrustAuthDenied("redirect-url")
         }
       }
       "returns 'Internal server error' when" when {
@@ -78,9 +74,19 @@ class TrustAuthConnectorSpec extends SpecBase with WireMockHelper {
 
           wiremock(authorisedUrlFor(utr), aResponse().withStatus(Status.INTERNAL_SERVER_ERROR))
 
-          connector.authorisedForUtr(utr) map { result =>
-            result mustEqual TrustAuthInternalServerError
-          }
+          connector.authorisedForUtr(utr).futureValue mustEqual TrustAuthInternalServerError
+        }
+
+        "service returns an empty response" in {
+          wiremock(authorisedUrlFor(utr), responseFromJson(Json.obj()))
+
+          connector.authorisedForUtr(utr).futureValue mustEqual TrustAuthInternalServerError
+        }
+
+        "service returns an unauthorised response" in {
+          wiremock(authorisedUrlFor(utr), responseFromJson(Json.obj("authorised" -> false)))
+
+          connector.authorisedForUtr(utr).futureValue mustEqual TrustAuthInternalServerError
         }
       }
     }
@@ -91,9 +97,7 @@ class TrustAuthConnectorSpec extends SpecBase with WireMockHelper {
 
           wiremock(authorisedUrl, allowedAgentResponse)
 
-          connector.agentIsAuthorised() map { result =>
-            result mustEqual TrustAuthAgentAllowed("SomeArn")
-          }
+          connector.agentIsAuthorised().futureValue mustEqual TrustAuthAgentAllowed("SomeArn")
         }
       }
 
@@ -102,9 +106,7 @@ class TrustAuthConnectorSpec extends SpecBase with WireMockHelper {
 
           wiremock(authorisedUrl, redirectResponse("redirect-url"))
 
-          connector.agentIsAuthorised() map { result =>
-            result mustEqual TrustAuthDenied("redirect-url")
-          }
+          connector.agentIsAuthorised().futureValue mustEqual TrustAuthDenied("redirect-url")
         }
       }
       "returns 'Internal server error' when" when {
@@ -112,9 +114,13 @@ class TrustAuthConnectorSpec extends SpecBase with WireMockHelper {
 
           wiremock(authorisedUrl, aResponse().withStatus(Status.INTERNAL_SERVER_ERROR))
 
-          connector.agentIsAuthorised() map { result =>
-            result mustEqual TrustAuthInternalServerError
-          }
+          connector.agentIsAuthorised().futureValue mustEqual TrustAuthInternalServerError
+        }
+
+        "service returns an empty response" in {
+          wiremock(authorisedUrl, responseFromJson(Json.obj()))
+
+          connector.agentIsAuthorised().futureValue mustEqual TrustAuthInternalServerError
         }
       }
     }

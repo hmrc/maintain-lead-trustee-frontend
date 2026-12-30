@@ -30,7 +30,7 @@ import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.{AnyContentAsEmpty, AnyContentAsFormUrlEncoded, Call}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.PlaybackRepository
 import views.html.trustee.organisation.add.WhenAddedView
 
@@ -80,7 +80,7 @@ class WhenAddedControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, name)(getRequest, messages).toString
+        view(form, name)(using getRequest, messages).toString
 
       application.stop()
     }
@@ -101,7 +101,7 @@ class WhenAddedControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), name)(getRequest, messages).toString
+        view(form.fill(validAnswer), name)(using getRequest, messages).toString
 
       application.stop()
     }
@@ -141,7 +141,7 @@ class WhenAddedControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, name)(request, messages).toString
+        view(boundForm, name)(using request, messages).toString
 
       application.stop()
     }
